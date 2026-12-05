@@ -37,6 +37,40 @@ Required files:
 
 CSV files and generated datasets are excluded from Git.
 
+## Saved model and predictions
+
+Run `.venv/bin/python train_model.py` to train and write
+`artifacts/phase1-v1/pipeline.joblib` and `metadata.json`. Each run replaces
+these files. The metadata records feature order and units, dependency versions,
+dataset/artifact hashes, chronological split dates, metrics, calibration, and
+verification results. Evaluation uses 3,492 orientations of 1,746 distinct test
+fights; these are not 3,492 independent fights.
+
+Training also checks saved/reloaded probabilities, the reusable prediction
+function, and fighter-order symmetry across the processed dataset. Run focused
+prediction checks with `.venv/bin/python -m unittest discover -s tests -v`.
+
+```python
+from predict import load_model, predict_matchup
+
+model = load_model()  # Load once and reuse; no training occurs.
+result = predict_matchup({
+    "AGE_DIFF": 2.0,                    # years, A minus B
+    "HEIGHT_DIFF": -1.0,                # inches
+    "REACH_DIFF": 3.0,                  # inches
+    "PRIOR_FIGHTS_DIFF": 5.0,
+    "PRIOR_WIN_RATE_DIFF": 0.2,         # fraction, not percentage points
+    "DAYS_SINCE_LAST_FIGHT_DIFF": -90.0,
+}, model=model)
+print(result)  # fighter_a_probability and fighter_b_probability
+```
+
+These example differences are illustrative, not a real matchup. All six keys
+are required; use `None` or `NaN` for unknown values, which the saved imputer
+handles. Fighter-name/ID lookup and feature generation for new matchups are not
+implemented yet. Only load trusted joblib files, with the library versions
+recorded in the metadata.
+
 ## Phase 2 Plan
 
 - Perform detailed error analysis

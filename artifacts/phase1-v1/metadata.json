@@ -1,0 +1,163 @@
+{
+  "model_version": "phase1-v1",
+  "feature_version": "phase1-six-differences-v1",
+  "feature_order": [
+    "AGE_DIFF",
+    "HEIGHT_DIFF",
+    "REACH_DIFF",
+    "PRIOR_FIGHTS_DIFF",
+    "PRIOR_WIN_RATE_DIFF",
+    "DAYS_SINCE_LAST_FIGHT_DIFF"
+  ],
+  "feature_units": [
+    "years",
+    "inches",
+    "inches",
+    "fights",
+    "fraction",
+    "days"
+  ],
+  "feature_direction": "fighter A minus fighter B",
+  "target": {
+    "0": "fighter B wins",
+    "1": "fighter A wins"
+  },
+  "dependencies": {
+    "python": "3.12.3",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.0",
+    "joblib": "1.6.0"
+  },
+  "dataset": {
+    "path": "data/processed/phase1_model_data.csv",
+    "sha256": "8f85165623648bbc48f63b3f73ddb8cc76bf889304781174fc8e42bad79c7684",
+    "start": "1994-03-11",
+    "end": "2026-08-29",
+    "distinct_fights": 8705
+  },
+  "artifact": {
+    "file": "pipeline.joblib",
+    "sha256": "a717446de3159680432e756ca3e36b15258feee7f737fb20994b19bb9b44132e"
+  },
+  "split": {
+    "method": "chronological; train DATE < cutoff, test DATE >= cutoff",
+    "cutoff_date": "2023-04-22",
+    "train": {
+      "start": "1994-03-11",
+      "end": "2023-04-15",
+      "distinct_fights": 6959
+    },
+    "test": {
+      "start": "2023-04-22",
+      "end": "2026-08-29",
+      "distinct_fights": 1746
+    },
+    "training_rows_after_mirroring": 13918
+  },
+  "evaluation": {
+    "protocol": "Each test fight evaluated in both orientations; rows are not independent fights.",
+    "evaluation_rows": 3492,
+    "distinct_test_fights": 1746,
+    "decision_threshold": 0.5,
+    "accuracy": 0.5913516609392898,
+    "log_loss": 0.6628489744102704,
+    "brier_score": 0.23525538439463262,
+    "neutral_baseline": {
+      "probability": 0.5,
+      "predicted_class": 0,
+      "accuracy": 0.5,
+      "log_loss": 0.6931471805599453,
+      "brier_score": 0.25
+    },
+    "win_rate_heuristic": {
+      "accuracy": 0.5899198167239404,
+      "rule": "A wins if prior win-rate difference > 0; missing/ties predict B"
+    },
+    "win_rate_only_logistic_regression": {
+      "accuracy": 0.5899198167239404,
+      "log_loss": 0.6788101395680889,
+      "brier_score": 0.24289723960540022
+    },
+    "calibration": [
+      {
+        "probability_bin": "(0.167, 0.382]",
+        "evaluation_rows": 350,
+        "mean_prediction": 0.3373272692622399,
+        "observed_win_rate": 0.26,
+        "calibration_gap": -0.07732726926223987
+      },
+      {
+        "probability_bin": "(0.382, 0.423]",
+        "evaluation_rows": 349,
+        "mean_prediction": 0.4038771941585312,
+        "observed_win_rate": 0.37822349570200575,
+        "calibration_gap": -0.02565369845652543
+      },
+      {
+        "probability_bin": "(0.423, 0.454]",
+        "evaluation_rows": 349,
+        "mean_prediction": 0.43921480976164523,
+        "observed_win_rate": 0.4297994269340974,
+        "calibration_gap": -0.009415382827547836
+      },
+      {
+        "probability_bin": "(0.454, 0.48]",
+        "evaluation_rows": 349,
+        "mean_prediction": 0.46724969673141215,
+        "observed_win_rate": 0.4871060171919771,
+        "calibration_gap": 0.019856320460564958
+      },
+      {
+        "probability_bin": "(0.48, 0.5]",
+        "evaluation_rows": 354,
+        "mean_prediction": 0.4902513179022191,
+        "observed_win_rate": 0.4887005649717514,
+        "calibration_gap": -0.0015507529304676915
+      },
+      {
+        "probability_bin": "(0.5, 0.52]",
+        "evaluation_rows": 344,
+        "mean_prediction": 0.5100320740192281,
+        "observed_win_rate": 0.5116279069767442,
+        "calibration_gap": 0.0015958329575160857
+      },
+      {
+        "probability_bin": "(0.52, 0.546]",
+        "evaluation_rows": 349,
+        "mean_prediction": 0.532750303268588,
+        "observed_win_rate": 0.5128939828080229,
+        "calibration_gap": -0.01985632046056507
+      },
+      {
+        "probability_bin": "(0.546, 0.577]",
+        "evaluation_rows": 349,
+        "mean_prediction": 0.5607851902383548,
+        "observed_win_rate": 0.5702005730659025,
+        "calibration_gap": 0.009415382827547725
+      },
+      {
+        "probability_bin": "(0.577, 0.618]",
+        "evaluation_rows": 349,
+        "mean_prediction": 0.5961228058414689,
+        "observed_win_rate": 0.6217765042979942,
+        "calibration_gap": 0.02565369845652532
+      },
+      {
+        "probability_bin": "(0.618, 0.832]",
+        "evaluation_rows": 350,
+        "mean_prediction": 0.6626727307377601,
+        "observed_win_rate": 0.74,
+        "calibration_gap": 0.07732726926223987
+      }
+    ]
+  },
+  "verification": {
+    "checked_rows": 8705,
+    "save_reload_max_probability_error": 0.0,
+    "prediction_function_max_probability_error": 2.220446049250313e-16,
+    "swap_max_probability_error": 2.220446049250313e-16,
+    "tolerance": 1e-12
+  }
+}
