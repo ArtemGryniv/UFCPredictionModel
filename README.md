@@ -67,9 +67,61 @@ print(result)  # fighter_a_probability and fighter_b_probability
 
 These example differences are illustrative, not a real matchup. All six keys
 are required; use `None` or `NaN` for unknown values, which the saved imputer
-handles. Fighter-name/ID lookup and feature generation for new matchups are not
-implemented yet. Only load trusted joblib files, with the library versions
-recorded in the metadata.
+handles. Fighter-name/ID lookup and feature generation for new matchups are
+available through `fighters.py` as described below. Only load trusted joblib
+files, with the library versions recorded in the metadata.
+
+## Predict using real fighters
+
+Build the catalog from the local source CSVs, then search or predict:
+
+```bash
+.venv/bin/python fighters.py build
+.venv/bin/python fighters.py search "Bruno Silva"
+.venv/bin/python fighters.py predict "Jon Jones" "Daniel Cormier"
+```
+
+The build reuses the existing name corrections and profile selection rules.
+It writes `data/processed/fighter_snapshots.json` (generated, excluded from Git),
+including source hashes, coverage dates, and a report of excluded identities.
+The current source files produce 2,743 selectable profiles, of which 2,736 have
+at least one decisive recorded fight. Six unmatched names (seven appearances)
+are reported and excluded from selection; their opponents retain those results.
+
+Each fighter has a stable ID from their UFCStats profile URL. Predictions accept
+an ID or an exact name/label. Ambiguous names such as Bruno Silva require an ID
+or the distinct label returned by search. Unknown names, identical fighters,
+and fighters with no decisive recorded history are rejected.
+
+```python
+from fighters import FighterPredictor
+
+predictor = FighterPredictor()  # Load snapshots and model once.
+matches = predictor.search("Jones")
+result = predictor.predict("Jon Jones", "Daniel Cormier")
+```
+
+The output contains both probabilities, the six input differences, side-by-side
+profile/history statistics, missing-data flags, model version, and coverage dates.
+Predictions read precomputed snapshots rather than scanning fight history.
+
+Snapshots use all appearances strictly before `feature_as_of`. With the current
+files this is August 30, 2026, using data through August 29, 2026. The last recorded
+result is included; draws and no-contests affect inactivity but not decisive
+records. Age uses the snapshot date. Unknown physical attributes use the saved
+model's imputer and are flagged.
+
+These are hypothetical historical-snapshot estimates, not current or scheduled
+fight forecasts. The catalog does not filter active/retired fighters or enforce
+weight-class matching. Stats describe recorded source history, not full career
+records. Striking/grappling summaries, React, and FastAPI are still future work.
+
+`inspect_data.prepare_data()` now returns cleaned tables without writing files
+or printing by default. Running `inspect_data.py` directly still generates the
+original training CSV. `features.build_daily_history()` is shared by historical
+dataset preparation and snapshot generation. Tests check the refactor against
+the existing CSV, historical feature parity, cutoff isolation, latest-result
+inclusion, duplicate-name handling, missing profiles, and swapped predictions.
 
 ## Phase 2 Plan
 

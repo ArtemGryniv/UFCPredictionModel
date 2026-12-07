@@ -4,3 +4,4 @@ __pycache__/
 .DS_Store
 data/*.csv
 data/**/*.csv
+data/processed/fighter_snapshots.json
