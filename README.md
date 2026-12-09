@@ -114,7 +114,7 @@ model's imputer and are flagged.
 These are hypothetical historical-snapshot estimates, not current or scheduled
 fight forecasts. The catalog does not filter active/retired fighters or enforce
 weight-class matching. Stats describe recorded source history, not full career
-records. Striking/grappling summaries, React, and FastAPI are still future work.
+records. Striking/grappling summaries and React are still future work.
 
 `inspect_data.prepare_data()` now returns cleaned tables without writing files
 or printing by default. Running `inspect_data.py` directly still generates the
@@ -122,6 +122,80 @@ original training CSV. `features.build_daily_history()` is shared by historical
 dataset preparation and snapshot generation. Tests check the refactor against
 the existing CSV, historical feature parity, cutoff isolation, latest-result
 inclusion, duplicate-name handling, missing profiles, and swapped predictions.
+
+## FastAPI backend
+
+Use Python 3.12 and install the runtime dependencies:
+
+```bash
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+The API requires the saved pipeline, its matching `metadata.json`, and generated
+fighter snapshots. If these are missing, prepare them first using the local CSVs:
+
+```bash
+.venv/bin/python train_model.py
+.venv/bin/python fighters.py build
+```
+
+Start the local server:
+
+```bash
+.venv/bin/python -m uvicorn api:app --reload
+```
+
+Open http://127.0.0.1:8000/docs for interactive endpoint documentation. Use
+`GET /api/v1/fighters` to search, then copy the returned IDs into
+`POST /api/v1/predictions`. For example:
+
+```json
+{
+  "fighter_a_id": "07f72a2a7591b409",
+  "fighter_b_id": "d967f0128c323de6"
+}
+```
+
+These IDs select Jon Jones and Daniel Cormier for a hypothetical snapshot
+comparison. The API accepts IDs only; the Python/CLI interface also accepts names.
+
+Endpoints:
+
+- `GET /api/v1/health`: readiness, model version, and snapshot dates.
+- `GET /api/v1/fighters?query=Jones&limit=20`: matching fighter summaries
+  (maximum 100 results; an empty query returns the first alphabetical results).
+- `GET /api/v1/fighters/{id}`: fighter details and comparison statistics.
+- `POST /api/v1/predictions`: both probabilities, fighter statistics, six
+  differences, missing-data flags, cutoff dates, and evaluation URL.
+- `GET /api/v1/models/current`: measured evaluation, split dates, feature order,
+  dependency versions, and saved-model verification results.
+
+The server loads the model, metadata, and snapshots once per process at startup,
+checks the model hash and compatible feature versions, and refuses startup if
+required artifacts are missing or inconsistent. Requests do not train or read
+source CSVs. Restart the server after rebuilding artifacts. Training cutoff and
+snapshot coverage are separate: newer fighter histories do not imply retraining.
+
+Errors return `detail.code` and `detail.message`: unknown IDs use 404; invalid
+requests, identical fighters, and insufficient history use 422. Readiness returns
+503 if resources are not loaded. Missing statistics appear as JSON `null` with
+data-quality flags. Matchups remain hypothetical: active status and weight-class
+restrictions are not enforced.
+
+Local React origins `http://localhost:5173` and `http://127.0.0.1:5173` are allowed
+by default. Set `CORS_ORIGINS` to a comma-separated list of exact origins for
+another environment (or empty to disable cross-origin access). No frontend or
+public deployment is included yet.
+
+Install test dependencies and run all checks:
+
+```bash
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+API tests cover Python/HTTP prediction parity, startup validation, resource reuse,
+search/details, swapped fighters, input errors, missing data, CORS, and docs.
 
 ## Phase 2 Plan
 

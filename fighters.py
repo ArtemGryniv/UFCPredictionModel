@@ -7,7 +7,7 @@ from pathlib import Path
 import pandas as pd
 
 from features import build_daily_history
-from model_config import FEATURE_COLUMNS, MODEL_VERSION, PROJECT_ROOT
+from model_config import FEATURE_COLUMNS, MODEL_PATH, MODEL_VERSION, PROJECT_ROOT
 from predict import load_model, predict_matchup
 
 SNAPSHOT_PATH = PROJECT_ROOT / "data/processed/fighter_snapshots.json"
@@ -118,12 +118,12 @@ def matchup_features(fighter_a, fighter_b):
 
 class FighterPredictor:
     """Load once, then search and predict without scanning raw history."""
-    def __init__(self, snapshot_path=SNAPSHOT_PATH):
+    def __init__(self, snapshot_path=SNAPSHOT_PATH, *, model_path=MODEL_PATH):
         self.catalog = json.loads(Path(snapshot_path).read_text())
         if self.catalog["schema_version"] != 1 or self.catalog["feature_version"] != FEATURE_VERSION:
             raise ValueError("Unsupported fighter snapshot version.")
         self.fighters = {f["id"]: f for f in self.catalog["fighters"]}
-        self.model = load_model()
+        self.model = load_model(model_path)
 
     def search(self, query, limit=20):
         query = query.strip().casefold()
