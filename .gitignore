@@ -5,4 +5,3 @@ __pycache__/
 data/*.csv
 data/**/*.csv
 data/processed/fighter_snapshots.json
-tests/
