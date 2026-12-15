@@ -37,6 +37,7 @@ def predict_matchup(features: Mapping[str, float | None], *, model=None):
     values = []
     for name in FEATURE_COLUMNS:
         value = features[name]
+        
         if value is None:
             value = np.nan
         if isinstance(value, (bool, np.bool_)) or not isinstance(value, Real):
@@ -51,7 +52,7 @@ def predict_matchup(features: Mapping[str, float | None], *, model=None):
 
     row = pd.DataFrame([values], columns=list(FEATURE_COLUMNS))
     probabilities = model.predict_proba(row)[0]
-    
+
     return {
         "fighter_a_probability": float(probabilities[1]),
         "fighter_b_probability": float(probabilities[0]),
