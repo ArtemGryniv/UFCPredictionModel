@@ -1,42 +1,29 @@
 """Shared CSV cleaning for model preparation and PostgreSQL ingestion."""
+import json
+from pathlib import Path
+
 import pandas as pd
 
 
-EVENT_NAMES = {
-    "UFC Fight Night: Lopes vs. Silva": "Noche UFC: Lopes vs. Silva",
-    "UFC Fight Night: Grasso vs. Shevchenko 2": "Noche UFC: Grasso vs. Shevchenko 2",
-}
+def load_corrections(path):
+    corrections = json.loads(path.read_text(encoding="utf-8"))
 
-FIGHTER_NAMES = {
-    "Cam Nelson": "Cameron Nelson",
-    "Hector Santiago": "Hector de Sousa Santiago",
-    "Kai Kamaka III": "Kai Kamaka",
-    "Levi Rodrigues Jr.": "Levi Rodrigues",
-    "Michael Aswell Jr.": "Michael Aswell",
-    "Patricio Pitbull": "Patricio Freire",
-    "Rafael Cerquiera": "Rafael Cerqueira",
-    "Shem Rock": "Shaqueme Rock",
-    "Waldo Cortes Acosta": "Waldo Cortes-Acosta",
-    "YiSak Lee": "Yi Sak Lee",
-    "Zach Reese": "Zachary Reese"
-}
+    # Two profiles must never claim the same fighter in the same division.
+    claimed = set()
+    for rule in corrections["weight_class_identities"]:
+        for division in rule["weight_classes"]:
+            identity = (rule["name"], division)
+            if identity in claimed:
+                raise ValueError(f"Overlapping identity rules for {identity}")
+            claimed.add(identity)
 
-PROFILE_URLS = {
-    "Jean Silva":
-        "http://ufcstats.com/fighter-details/52ef95b5860fb28c",
+    return corrections
 
-    "Joey Gomez":
-        "http://ufcstats.com/fighter-details/0778f94eb5d588a5",
 
-    "Michael McDonald":
-        "http://ufcstats.com/fighter-details/d0314416a7f26527",
-
-    "Mike Davis":
-        "http://ufcstats.com/fighter-details/fb3e61720be4690c",
-
-    "Victor Valenzuela":
-        "http://ufcstats.com/fighter-details/078695e385ec2f57"
-}
+CORRECTIONS = load_corrections(Path(__file__).with_name("corrections.json"))
+EVENT_NAMES = CORRECTIONS["event_names"]
+FIGHTER_NAMES = CORRECTIONS["fighter_names"]
+PROFILE_URLS = CORRECTIONS["profile_urls"]
 
 
 def height_to_inches(height):
@@ -66,15 +53,15 @@ def clean_events(raw):
     events["EVENT"] = events["EVENT"].str.strip()
     events["DATE"] = pd.to_datetime(events["DATE"])
 
-    # The original event export omitted this card.
-    missing = {
-        "EVENT": "UFC - Road to UFC 4.6",
-        "URL": "http://ufcstats.com/event-details/8fbcd82bf7f352bf",
-        "DATE": pd.Timestamp("2025-08-22"),
-        "LOCATION": "Shanghai, Hebei, China",
-    }
-    if missing["URL"] not in set(events["URL"]):
-        events = pd.concat([events, pd.DataFrame([missing])], ignore_index=True)
+    known_urls = set(events["URL"])
+    for missing in CORRECTIONS["missing_events"]:
+        if missing["URL"] in known_urls:
+            continue
+
+        event = missing.copy()
+        event["DATE"] = pd.Timestamp(event["DATE"])
+        events = pd.concat([events, pd.DataFrame([event])], ignore_index=True)
+        known_urls.add(event["URL"])
 
     return events
 
@@ -116,16 +103,14 @@ def resolve_fighter_identities(fighters, fights):
         profiles = profiles.loc[~wrong_profile].copy()
 
     profiles["FIGHTER_KEY"] = profiles["FIGHTER"]
-    profiles.loc[profiles["URL"].str.endswith("/294aa73dbf37d281"), "FIGHTER_KEY"] = "Bruno Silva [FLW]"
-    profiles.loc[profiles["URL"].str.endswith("/12ebd7d157e91701"), "FIGHTER_KEY"] = "Bruno Silva [MW]"
+    for rule in CORRECTIONS["weight_class_identities"]:
+        profile = profiles["URL"].str.endswith("/" + rule["profile_id"])
+        profiles.loc[profile, "FIGHTER_KEY"] = rule["fighter_key"]
 
-    for side in ["A", "B"]:
-        key = f"FIGHTER_{side}_KEY"
-        bruno = fights[f"FIGHTER_{side}"].eq("Bruno Silva")
-        lower_weight = fights["WEIGHTCLASS"].isin(["Flyweight Bout", "Bantamweight Bout"])
-        middleweight = fights["WEIGHTCLASS"].eq("Middleweight Bout")
-        fights.loc[bruno & lower_weight, key] = "Bruno Silva [FLW]"
-        fights.loc[bruno & middleweight, key] = "Bruno Silva [MW]"
+        division = fights["WEIGHTCLASS"].isin(rule["weight_classes"])
+        for side in ["A", "B"]:
+            fighter = fights[f"FIGHTER_{side}"].eq(rule["name"])
+            fights.loc[fighter & division, f"FIGHTER_{side}_KEY"] = rule["fighter_key"]
 
     if profiles["FIGHTER_KEY"].duplicated().any():
         raise ValueError("Ambiguous fighter identity")

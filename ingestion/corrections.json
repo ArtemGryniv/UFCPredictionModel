@@ -1,0 +1,59 @@
+{
+  "event_names": {
+    "UFC Fight Night: Lopes vs. Silva": "Noche UFC: Lopes vs. Silva",
+    "UFC Fight Night: Grasso vs. Shevchenko 2": "Noche UFC: Grasso vs. Shevchenko 2"
+  },
+
+  "fighter_names": {
+    "Cam Nelson": "Cameron Nelson",
+    "Hector Santiago": "Hector de Sousa Santiago",
+    "Kai Kamaka III": "Kai Kamaka",
+    "Levi Rodrigues Jr.": "Levi Rodrigues",
+    "Michael Aswell Jr.": "Michael Aswell",
+    "Patricio Pitbull": "Patricio Freire",
+    "Rafael Cerquiera": "Rafael Cerqueira",
+    "Shem Rock": "Shaqueme Rock",
+    "Waldo Cortes Acosta": "Waldo Cortes-Acosta",
+    "YiSak Lee": "Yi Sak Lee",
+    "Zach Reese": "Zachary Reese"
+  },
+
+  "profile_urls": {
+    "Jean Silva": "http://ufcstats.com/fighter-details/52ef95b5860fb28c",
+    "Joey Gomez": "http://ufcstats.com/fighter-details/0778f94eb5d588a5",
+    "Michael McDonald": "http://ufcstats.com/fighter-details/d0314416a7f26527",
+    "Mike Davis": "http://ufcstats.com/fighter-details/fb3e61720be4690c",
+    "Victor Valenzuela": "http://ufcstats.com/fighter-details/078695e385ec2f57"
+  },
+
+  "missing_events": [
+    {
+      "EVENT": "UFC - Road to UFC 4.6",
+      "URL": "http://ufcstats.com/event-details/8fbcd82bf7f352bf",
+      "DATE": "2025-08-22",
+      "LOCATION": "Shanghai, Hebei, China"
+    }
+  ],
+
+  "weight_class_identities": [
+    {
+      "name": "Bruno Silva",
+      "profile_id": "294aa73dbf37d281",
+      "fighter_key": "Bruno Silva [FLW]",
+      "weight_classes": [
+        "Flyweight Bout",
+        "Bantamweight Bout"
+      ]
+    },
+
+    {
+      "name": "Bruno Silva",
+      "profile_id": "12ebd7d157e91701",
+      "fighter_key": "Bruno Silva [MW]",
+      "weight_classes": [
+        "Middleweight Bout"
+      ]
+    }
+  ]
+  
+}

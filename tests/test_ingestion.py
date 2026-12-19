@@ -1,4 +1,5 @@
 """Run with unittest discovery from the project root."""
+import json
 import tempfile
 from pathlib import Path
 import unittest
@@ -7,7 +8,7 @@ import pandas as pd
 from sqlalchemy import func, select, update
 
 from database.models import Bout, BoutFighter, Event, Fighter, ImportErrorRecord, ImportRun, RoundStats
-from ingestion.cleaning import clean_fights, read_sources
+from ingestion.cleaning import clean_events, clean_fights, load_corrections, read_sources
 from ingestion.round_stats import parse_pair, parse_round, seconds
 from ingestion.run import run_import
 from model_config import PROJECT_ROOT
@@ -20,6 +21,22 @@ else:
 
 
 class CleaningTests(unittest.TestCase):
+    def test_event_correction_is_not_applied_twice(self):
+        events = pd.read_csv(PROJECT_ROOT / "data" / "ufc_event_details.csv")
+        corrected = clean_events(events)
+        pd.testing.assert_frame_equal(clean_events(corrected), corrected)
+
+    def test_overlapping_weight_classes_are_rejected(self):
+        rules = [
+            {"name": "Example", "weight_classes": ["Flyweight Bout"]},
+            {"name": "Example", "weight_classes": ["Flyweight Bout", "Bantamweight Bout"]},
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "corrections.json"
+            path.write_text(json.dumps({"weight_class_identities": rules}))
+            with self.assertRaisesRegex(ValueError, "Overlapping identity"):
+                load_corrections(path)
+
     def test_clocks_and_pairs(self):
         self.assertEqual(seconds("1:58"), 118)
         self.assertIsNone(seconds("--"))

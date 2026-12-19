@@ -331,6 +331,16 @@ are never deleted. Conflicting duplicates or database errors roll back all histo
 changes and mark the run failed. Correcting participant identities or swapping
 sides on existing bouts can require manual reconciliation.
 
+### Historical corrections
+
+Edit `ingestion/corrections.json` to add event or fighter aliases, select a
+profile URL for a duplicate name, supply missing events, or distinguish
+same-name fighters by division. Use the exact weight class labels from the
+results CSV. Each name and division combination must identify one profile.
+Missing events are added only when the source lacks their URL. The cleaning
+and import commands read the file at startup. Rerun the relevant command
+after editing it.
+
 ### Current CSV snapshot
 
 | Table | Rows |
