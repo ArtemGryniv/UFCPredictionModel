@@ -15,7 +15,7 @@ from database.models import Base, Bout, BoutFighter, Event, Fighter, RoundStats
 
 
 @unittest.skipUnless(os.getenv("RUN_DB_TESTS") == "1", "requires local PostgreSQL")
-class DatabaseTests(unittest.TestCase):
+class TemporaryDatabase(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         url = database_url()
@@ -39,6 +39,8 @@ class DatabaseTests(unittest.TestCase):
             config.attributes["connection"] = connection
             command.upgrade(config, "head")
 
+
+class DatabaseTests(TemporaryDatabase):
     def setUp(self):
         self.connection = self.engine.connect()
         self.addCleanup(self.connection.close)

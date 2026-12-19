@@ -310,3 +310,57 @@ RUN_DB_TESTS=1 .venv/bin/python -m unittest discover -s tests
 The integration tests create a randomly named test database, exercise migrations
 and constraints, then drop that test database. The local Compose user has the
 required database creation permission. Without `RUN_DB_TESTS=1`, these tests skip.
+
+## Historical PostgreSQL import
+
+After applying the migrations, run the following from the project root.
+
+```bash
+.venv/bin/python -m ingestion.run
+```
+
+The command reads the four UFC CSVs under `data/`. It shares event corrections,
+fighter matching and appearance preparation with `inspect_data.py`. It keeps the
+full roster in PostgreSQL and uses the matched profiles to identify participants.
+The API still uses its existing snapshots. The training export is unchanged.
+
+Each run records source hashes and insert, update and rejection counts in
+`import_runs`. Repeating a successful import with the same inputs leaves history
+unchanged and creates a new audit record with its own rejection log. Absent rows
+are never deleted. Conflicting duplicates or database errors roll back all history
+changes and mark the run failed. Correcting participant identities or swapping
+sides on existing bouts can require manual reconciliation.
+
+### Current CSV snapshot
+
+| Table | Rows |
+| --- | ---: |
+| fighters | 4,614 |
+| events | 787 |
+| bouts | 8,853 |
+| bout_fighters | 17,706 |
+| round_stats | 41,572 |
+
+The event count includes the existing Road to UFC 4.6 correction. The importer
+collapses 25 duplicate results and 116 identical round records after matching
+event aliases. These duplicates do not count as rejected rows.
+
+The current import logs 93 exclusions. Six unmatched fighters account for seven
+excluded bouts and 40 associated stats rows. Another 42 rows contain no round
+data. Four rows cannot distinguish the two Sakuraba–Silveira bouts at UFC
+Ultimate Japan because the stats CSV has no bout ID. Both bouts are present.
+Overall, 23 bouts have no round statistics. Treat these as missing data.
+
+There are 8,698 decisive bouts in PostgreSQL and 8,705 in the training export.
+When building database snapshots, account for opponents whose histories include
+the seven omitted bouts. The integration tests use counts for this source snapshot.
+Review the expected totals when updating the exports.
+
+To inspect the latest run in TablePlus, use the following query.
+
+```sql
+SELECT source_file, source_row, error_message, raw_data
+FROM import_errors
+WHERE import_run_id = (SELECT max(id) FROM import_runs)
+ORDER BY source_file, source_row;
+```
