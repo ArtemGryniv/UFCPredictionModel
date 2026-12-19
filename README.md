@@ -259,3 +259,54 @@ cross-browser compatibility.
 - Improve probability calibration
 - Build a reusable pipeline for predicting new matchups
 
+
+## Local PostgreSQL setup
+
+The database runs in Docker. FastAPI still uses its existing files. The initial
+migration creates empty tables and does not import the CSVs.
+
+On a fresh checkout, install the Python requirements in your virtual environment.
+If there is no root `.env`, copy `.env.example` to `.env` and fill in
+`POSTGRES_PASSWORD` with a unique local password before the first start.
+Keep this file private. Changing it later does not reset a password stored in
+an existing PostgreSQL volume.
+
+From the project root with Docker running, use the following commands.
+
+```bash
+.venv/bin/python -m pip install -r requirements.txt
+docker compose up -d --wait db
+.venv/bin/alembic upgrade head
+.venv/bin/python -m database.connection
+.venv/bin/alembic check
+```
+
+PostgreSQL 17 listens on `127.0.0.1:55432`. Change `POSTGRES_PORT` in
+`.env` if needed. Use `docker compose stop db` to stop the service.
+The named volume keeps data across restarts.
+
+### Database structure
+
+- `fighters`, `events`, and `bouts` store identities and fight outcomes.
+- `bout_fighters` stores two rows per bout, one per fighter. Insert the bout
+  and both rows in one transaction. PostgreSQL checks their results at commit.
+- `round_stats` stores one row per participant per round.
+- `feature_snapshots` stores versioned pre-fight data. The last included date
+  must precede the snapshot date. Prior fight counts include decisive bouts only.
+- `model_versions` and `model_evaluations` track saved models and test metrics.
+- `import_runs` and `import_errors` track data loads and rejected rows.
+
+Use Alembic to create the schema. The migration includes PostgreSQL triggers
+that SQLAlchemy's table creation alone would omit.
+
+### Database tests
+
+With the local database running, run the full Python suite including integration tests.
+
+```bash
+RUN_DB_TESTS=1 .venv/bin/python -m unittest discover -s tests
+```
+
+The integration tests create a randomly named test database, exercise migrations
+and constraints, then drop that test database. The local Compose user has the
+required database creation permission. Without `RUN_DB_TESTS=1`, these tests skip.
