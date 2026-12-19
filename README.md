@@ -114,7 +114,7 @@ model's imputer and are flagged.
 These are hypothetical historical-snapshot estimates, not current or scheduled
 fight forecasts. The catalog does not filter active/retired fighters or enforce
 weight-class matching. Stats describe recorded source history, not full career
-records. Striking/grappling summaries and React are still future work.
+records. Striking and grappling summaries are still future work.
 
 `inspect_data.prepare_data()` now returns cleaned tables without writing files
 or printing by default. Running `inspect_data.py` directly still generates the
@@ -184,8 +184,7 @@ restrictions are not enforced.
 
 Local React origins `http://localhost:5173` and `http://127.0.0.1:5173` are allowed
 by default. Set `CORS_ORIGINS` to a comma-separated list of exact origins for
-another environment (or empty to disable cross-origin access). No frontend or
-public deployment is included yet.
+another environment (or empty to disable cross-origin access). The local frontend uses a Vite proxy.
 
 Install test dependencies and run all checks:
 
@@ -196,6 +195,60 @@ Install test dependencies and run all checks:
 
 API tests cover Python/HTTP prediction parity, startup validation, resource reuse,
 search/details, swapped fighters, input errors, missing data, CORS, and docs.
+
+## React frontend
+
+Octagon Analytics is a local React and TypeScript app. Start FastAPI as above,
+then run the following in a second terminal (tested with Node 20.19.2 and npm 11.6).
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Open http://localhost:5173 and select two fighters or try the Jones vs. Cormier
+example. Both flows use the real API. The model metrics page is at /metrics.
+If port 8000 is already serving this API, reuse it. For another backend address,
+copy .env.example to .env.local inside frontend and set API_TARGET before starting
+Vite. The browser uses relative /api/v1 requests. Production hosting will need
+an /api proxy and a fallback to index.html for client-side routes.
+
+### Testing the frontend
+
+Run these from frontend with the prepared backend files in place.
+
+```bash
+npm test
+npm run build
+npx playwright install chromium --only-shell
+npm run test:e2e
+```
+
+Vitest covers formatting, missing values, search interactions and stale responses.
+Playwright starts isolated Vite and FastAPI processes on ports 5187 and 8137
+using the repository's .venv/bin/python. It compares displayed probabilities to
+the HTTP response, checks swaps, navigation, error recovery and horizontal fit,
+and writes search, result and metrics screenshots under test-results/.
+The Chromium viewport checks cover 375×667, 430×932, 768×1024, 1280×720,
+1440×900 and 1920×1080. Touch input is emulated for the three narrower sizes.
+Visual inspection is manual. These checks do not establish physical-device or
+cross-browser compatibility.
+
+### UI assumptions and scope
+
+- Red is fighter A and blue is fighter B. Swapping clears the prediction.
+- Ages are completed years, heights are feet/inches, and probabilities are
+  rounded to one decimal place. Comparison bars show relative magnitude,
+  with each row scaled to its larger value. Larger does not imply better.
+- Missing values display as a dash. Fighters without decisive history are
+  disabled. No photos, active-roster filters or weight restrictions are assumed.
+- The snapshot date comes from the API. The model name and six-feature label
+  describe the current baseline. Update them if the model family changes.
+- Training and test bar lengths reflect distinct fight counts. Metrics come
+  from the saved evaluation. Example IDs assume the existing UFCStats catalog.
+- This is local development only. No model changes, hosting, CI or load tests
+  are included in the frontend work.
 
 ## Phase 2 Plan
 

@@ -5,3 +5,11 @@ __pycache__/
 data/*.csv
 data/**/*.csv
 data/processed/fighter_snapshots.json
+
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+frontend/test-results/
+frontend/playwright-report/

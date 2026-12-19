@@ -1,0 +1,124 @@
+import { test, expect, type Page } from "@playwright/test";
+
+async function layout(page: Page) {
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
+  for (const el of await page.locator("h1,h2,button,input,.chart").all()) {
+    const rect = await el.boundingBox();
+    if (rect) {
+      expect(rect.x).toBeGreaterThanOrEqual(-1);
+      expect(rect.x + rect.width).toBeLessThanOrEqual(page.viewportSize()!.width + 1);
+    }
+  }
+}
+
+for (const [width, height] of [
+  [375, 667],
+  [430, 932],
+  [768, 1024],
+  [1280, 720],
+  [1440, 900],
+  [1920, 1080],
+]) {
+  test.describe(String(width), () => {
+    test.use({
+      viewport: { width, height },
+      hasTouch: width <= 768,
+      reducedMotion: "reduce",
+    });
+    test("search, compare, swap and evaluate", async ({ page }, info) => {
+      await page.goto("/");
+      await expect(page.locator("footer")).toContainText("Data through");
+
+      const capture = async (name: string) => {
+        await layout(page);
+        await page.screenshot({
+          path: info.outputPath(name + ".png"),
+          fullPage: true,
+          animations: "disabled",
+        });
+      };
+
+      const predict = page.getByRole("button", { name: "Predict fight" });
+      await expect(predict).toBeDisabled();
+
+      for (const [color, name] of [
+        ["Red", "Jon Jones"],
+        ["Blue", "Daniel Cormier"],
+      ]) {
+        const box = page.getByRole("combobox", { name: color + " corner" });
+        await box.fill(name);
+        const option = page.getByRole("option", { name, exact: true });
+        await expect(option).toBeVisible();
+        if (color === "Red") await capture("search");
+        if (width <= 768) await option.tap();
+        else await option.click();
+        await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
+      }
+
+      const pending = page.waitForResponse((r) => r.url().endsWith("/predictions"));
+      await predict.click();
+
+      const data = await (await pending).json();
+      const probs = page.locator("em");
+      const values = [data.fighter_a_probability, data.fighter_b_probability].map(
+        (n) => (100 * n).toFixed(1) + "%",
+      );
+      await expect(probs).toHaveText(values);
+      await capture("prediction");
+
+      await page.getByLabel("Swap fighters").click();
+      await expect(probs).toHaveCount(0);
+      await predict.click();
+      await expect(probs).toHaveText([...values].reverse());
+
+      await page.getByLabel("Clear Red corner").click();
+      await expect(predict).toBeDisabled();
+      await expect(probs).toHaveCount(0);
+
+      await page.getByText("Model metrics", { exact: true }).click();
+
+      const model = await (await page.request.get("/api/v1/models/current")).json();
+      await expect(page.locator(".numbers")).toContainText((100 * model.evaluation.accuracy).toFixed(2) + "%");
+      await expect(page.locator(".chart .recharts-line-curve")).toBeVisible();
+      await capture("metrics");
+    });
+  });
+}
+
+test("offline error and recovery", async ({ page }) => {
+  await page.route("**/api/v1/**", (r) => r.abort());
+  await page.goto("/");
+  await expect(page.getByRole("alert")).toContainText("API unavailable");
+
+  await page.unrouteAll();
+
+  await page.getByText("Retry").click();
+  await expect(page.locator("footer")).toContainText("Data through");
+
+  await page.getByText("Try Jones vs. Cormier").click();
+  await expect(page.locator("em")).toHaveCount(2);
+});
+
+test("failed prediction can be retried without losing the fighters", async ({ page }) => {
+  await page.goto("/");
+
+  await page.getByText("Try Jones vs. Cormier").click();
+  await expect(page.locator("em")).toHaveCount(2);
+
+  await page.route("**/predictions", (r) =>
+    r.fulfill({
+      status: 503,
+      json: { detail: { message: "Model unavailable" } },
+    }),
+  );
+
+  await page.getByText("Predict fight", { exact: true }).click();
+  await expect(page.getByRole("alert")).toHaveText("Model unavailable");
+  await expect(page.locator("em")).toHaveCount(0);
+
+  await page.unrouteAll();
+
+  await page.getByText("Predict fight", { exact: true }).click();
+  await expect(page.locator("em")).toHaveCount(2);
+});
