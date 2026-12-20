@@ -1,12 +1,11 @@
 """Map cleaned source records to PostgreSQL and write only new or changed rows."""
 import csv
 from collections import defaultdict
-from operator import itemgetter
 
-from sqlalchemy import func, select
-from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy import select
 
 from database.models import Bout, BoutFighter, Event, Fighter, RoundStats
+from database.sync import sync
 from ingestion.cleaning import EVENT_NAMES, FIGHTER_NAMES, read_sources
 from ingestion.round_stats import parse_round, seconds
 
@@ -114,56 +113,6 @@ def round_rows(path, fights, bout_ids, fighter_ids, errors):
                     "source_file": path.name, "source_row": number,
                     "error_message": str(error), "raw_data": row,
                 })
-
-
-def sync(connection, model, rows, counts):
-    """Compare by source ID or composite key. Never delete absent records."""
-    table = model.__table__
-    keys = ["ufcstats_id"] if "ufcstats_id" in table.c else list(table.primary_key.columns.keys())
-    identity = itemgetter(*keys)
-    current = {}
-    for stored in connection.execute(select(table)).mappings():
-        current[identity(stored)] = stored
-
-    seen = {}
-    batch = []
-    for row in rows:
-        key = identity(row)
-        if key in seen:
-            # Two event aliases in the stats export describe identical rounds.
-            if seen[key] != row:
-                raise ValueError(f"Conflicting {table.name} key {key}")
-            continue
-        seen[key] = row
-
-        previous = current.get(key)
-        if previous is None:
-            counts["rows_inserted"] += 1
-        elif any(previous[field] != value for field, value in row.items()):
-            counts["rows_updated"] += 1
-        else:
-            continue
-
-        batch.append(row)
-        if len(batch) == 500:
-            upsert(connection, table, keys, batch)
-            batch = []
-
-    if batch:
-        upsert(connection, table, keys, batch)
-
-
-def upsert(connection, table, keys, batch):
-    statement = insert(table)
-    changes = {}
-    for column in batch[0]:
-        if column not in keys:
-            changes[column] = statement.excluded[column]
-
-    if "updated_at" in table.c:
-        changes["updated_at"] = func.now()
-
-    connection.execute(statement.on_conflict_do_update(index_elements=keys, set_=changes), batch)
 
 
 def load_history(connection, directory, errors):

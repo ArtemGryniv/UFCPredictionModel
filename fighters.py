@@ -6,12 +6,11 @@ from pathlib import Path
 
 import pandas as pd
 
-from features import build_daily_history
+from features import FEATURE_VERSION, build_daily_history, snapshot_stats
 from model_config import FEATURE_COLUMNS, MODEL_PATH, MODEL_VERSION, PROJECT_ROOT
 from predict import load_model, predict_matchup
 
 SNAPSHOT_PATH = PROJECT_ROOT / "data/processed/fighter_snapshots.json"
-FEATURE_VERSION = "phase1-six-differences-v1"
 
 
 def build_snapshots(profiles, appearances, *, as_of):
@@ -43,25 +42,8 @@ def build_snapshots(profiles, appearances, *, as_of):
         key = profile["FIGHTER_KEY"]
         row = current.loc[key]
 
-        def number(value):
-            return None if pd.isna(value) else float(value)
-        
         previous = row["PREVIOUS_UFC_FIGHT_DATE"]
-        dob = profile["DOB"]
-        stats = {
-            "age_years": number((as_of - dob).days / 365.2425) if pd.notna(dob) else None,
-            "height_inches": number(profile["HEIGHT_IN"]),
-            "reach_inches": number(profile["REACH_IN"]),
-            "prior_fights": int(row["PRIOR_UFC_FIGHTS"]),
-            "prior_wins": int(row["PRIOR_UFC_WINS"]),
-            "prior_losses": int(row["PRIOR_UFC_LOSSES"]),
-            "prior_win_rate": number(row["PRIOR_UFC_WIN_RATE"]),
-            "days_since_last_fight": number(row["DAYS_SINCE_LAST_FIGHT"]),
-        }
-
-        flags = [f"missing_{field}" for field, value in stats.items() if value is None]
-        if stats["prior_fights"] == 0:
-            flags.append("insufficient_history")
+        stats, flags = snapshot_stats(profile, row, as_of)
 
         records.append({
             "id": profile["URL"].rstrip("/").rsplit("/", 1)[-1],

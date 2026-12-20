@@ -374,3 +374,48 @@ FROM import_errors
 WHERE import_run_id = (SELECT max(id) FROM import_runs)
 ORDER BY source_file, source_row;
 ```
+
+## PostgreSQL feature snapshots
+
+After importing history, run the following from the project root. Repeat it
+after each successful import or whenever you need to refresh the features.
+
+```bash
+.venv/bin/python -m snapshots.run
+```
+
+The command reads PostgreSQL profiles and appearances once each. It uses
+database fighter IDs to distinguish namesakes. Both snapshot sets use the
+same daily history and statistics calculations as the JSON catalog. The
+command runs independently of CSV files, the saved model and FastAPI.
+
+- Historical rows cover each fighter on each date they fought. A fighter
+  who competed twice on one day gets one row that excludes both outcomes.
+- Latest rows cover fighters with at least one recorded appearance. The
+  cutoff is the day after the most recent recorded bout. Ineligible fighters
+  have a snapshot but need a decisive result before prediction.
+- `data_through` is the last included calendar day. `last_fight_date` is
+  the fighter's previous appearance, including draws and no-contests.
+- One transaction writes both sets. Repeating the command updates changed
+  rows and retains earlier cutoffs and other feature versions. A previous
+  latest cutoff may have rows for fighters who did not fight on that date.
+  Join against event appearances when selecting fight-day training rows.
+
+The current import produces 17,617 fighter-date rows and 2,743 latest rows
+as of August 30, 2026. The seven excluded bouts affect seven latest records
+and three subsequent fight-day records compared with the CSV history.
+FastAPI continues to use its existing JSON catalog.
+
+To view the latest snapshots in TablePlus, run this query.
+
+```sql
+WITH current_version AS (
+    SELECT * FROM feature_snapshots
+    WHERE feature_version = 'phase1-six-differences-v1'
+)
+SELECT f.name, s.*
+FROM current_version s
+JOIN fighters f ON f.id = s.fighter_id
+WHERE s.as_of_date = (SELECT max(as_of_date) FROM current_version)
+ORDER BY f.name, f.id;
+```
