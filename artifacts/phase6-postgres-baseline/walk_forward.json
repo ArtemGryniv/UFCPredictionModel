@@ -1,0 +1,2402 @@
+{
+  "model": "logistic_regression",
+  "feature_version": "phase1-six-differences-v1",
+  "feature_order": [
+    "AGE_DIFF",
+    "HEIGHT_DIFF",
+    "REACH_DIFF",
+    "PRIOR_FIGHTS_DIFF",
+    "PRIOR_WIN_RATE_DIFF",
+    "DAYS_SINCE_LAST_FIGHT_DIFF"
+  ],
+  "dataset_sha256": "ab852ed7628d1a55dee070adf772be23fd894466cf7028263e8f6a7493521ee4",
+  "development_fights": 8353,
+  "holdout_start": "2026-01-01",
+  "protocol": "Annual refits. Each bout is scored in both orientations. Annual summaries weight years equally. Pooled scores weight bouts equally.",
+  "windows": {
+    "expanding": {
+      "window_years": null,
+      "folds": [
+        {
+          "year": 2019,
+          "training_start": "1993-11-12",
+          "training_end": "2018-12-29",
+          "training_fights": 4868,
+          "validation_start": "2019-01-19",
+          "validation_end": "2019-12-21",
+          "validation_fights": 506,
+          "evaluation_rows": 1012,
+          "accuracy": 0.567193675889328,
+          "log_loss": 0.6814203285500048,
+          "brier_score": 0.2441456356490389,
+          "roc_auc": 0.5917253823681045,
+          "calibration": [
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 11,
+              "mean_prediction": 0.2745151793632339,
+              "observed_win_rate": 0.36363636363636365,
+              "calibration_gap": 0.08912118427312976
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 116,
+              "mean_prediction": 0.36455157114703973,
+              "observed_win_rate": 0.41379310344827586,
+              "calibration_gap": 0.049241532301236124
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 379,
+              "mean_prediction": 0.4545686219470334,
+              "observed_win_rate": 0.44063324538258575,
+              "calibration_gap": -0.013935376564447655
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 379,
+              "mean_prediction": 0.5454313780529667,
+              "observed_win_rate": 0.5593667546174143,
+              "calibration_gap": 0.013935376564447544
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 116,
+              "mean_prediction": 0.6354484288529603,
+              "observed_win_rate": 0.5862068965517241,
+              "calibration_gap": -0.04924153230123618
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 11,
+              "mean_prediction": 0.7254848206367661,
+              "observed_win_rate": 0.6363636363636364,
+              "calibration_gap": -0.08912118427312976
+            }
+          ]
+        },
+        {
+          "year": 2020,
+          "training_start": "1993-11-12",
+          "training_end": "2019-12-21",
+          "training_fights": 5374,
+          "validation_start": "2020-01-18",
+          "validation_end": "2020-12-19",
+          "validation_fights": 444,
+          "evaluation_rows": 888,
+          "accuracy": 0.6126126126126126,
+          "log_loss": 0.6726882160897347,
+          "brier_score": 0.2398485076097961,
+          "roc_auc": 0.6230521061602142,
+          "calibration": [
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 10,
+              "mean_prediction": 0.2644931868325767,
+              "observed_win_rate": 0.3,
+              "calibration_gap": 0.03550681316742327
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 90,
+              "mean_prediction": 0.35991139653941134,
+              "observed_win_rate": 0.4,
+              "calibration_gap": 0.04008860346058868
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 344,
+              "mean_prediction": 0.4529129052191647,
+              "observed_win_rate": 0.3866279069767442,
+              "calibration_gap": -0.06628499824242051
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 344,
+              "mean_prediction": 0.5470870947808354,
+              "observed_win_rate": 0.6133720930232558,
+              "calibration_gap": 0.0662849982424204
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 90,
+              "mean_prediction": 0.6400886034605887,
+              "observed_win_rate": 0.6,
+              "calibration_gap": -0.040088603460588734
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 10,
+              "mean_prediction": 0.7355068131674233,
+              "observed_win_rate": 0.7,
+              "calibration_gap": -0.03550681316742332
+            }
+          ]
+        },
+        {
+          "year": 2021,
+          "training_start": "1993-11-12",
+          "training_end": "2020-12-19",
+          "training_fights": 5818,
+          "validation_start": "2021-01-16",
+          "validation_end": "2021-12-18",
+          "validation_fights": 497,
+          "evaluation_rows": 994,
+          "accuracy": 0.5754527162977867,
+          "log_loss": 0.6739916419891574,
+          "brier_score": 0.24066271220610555,
+          "roc_auc": 0.6070548036711213,
+          "calibration": [
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 8,
+              "mean_prediction": 0.2825009421040326,
+              "observed_win_rate": 0.0,
+              "calibration_gap": -0.2825009421040326
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 115,
+              "mean_prediction": 0.3642595642959776,
+              "observed_win_rate": 0.391304347826087,
+              "calibration_gap": 0.027044783530109362
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 374,
+              "mean_prediction": 0.4542608667102921,
+              "observed_win_rate": 0.44385026737967914,
+              "calibration_gap": -0.010410599330612946
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 374,
+              "mean_prediction": 0.5457391332897079,
+              "observed_win_rate": 0.5561497326203209,
+              "calibration_gap": 0.010410599330612946
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 115,
+              "mean_prediction": 0.6357404357040225,
+              "observed_win_rate": 0.6086956521739131,
+              "calibration_gap": -0.027044783530109417
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 8,
+              "mean_prediction": 0.7174990578959675,
+              "observed_win_rate": 1.0,
+              "calibration_gap": 0.28250094210403254
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "training_start": "1993-11-12",
+          "training_end": "2021-12-18",
+          "training_fights": 6315,
+          "validation_start": "2022-01-15",
+          "validation_end": "2022-12-17",
+          "validation_fights": 506,
+          "evaluation_rows": 1012,
+          "accuracy": 0.6106719367588933,
+          "log_loss": 0.6674094462075981,
+          "brier_score": 0.23741434023755362,
+          "roc_auc": 0.6312510740677093,
+          "calibration": [
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 14,
+              "mean_prediction": 0.27820863879372143,
+              "observed_win_rate": 0.21428571428571427,
+              "calibration_gap": -0.06392292450800716
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 110,
+              "mean_prediction": 0.36337536904483925,
+              "observed_win_rate": 0.3,
+              "calibration_gap": -0.06337536904483926
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 382,
+              "mean_prediction": 0.45482660926189256,
+              "observed_win_rate": 0.4214659685863874,
+              "calibration_gap": -0.03336064067550515
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 382,
+              "mean_prediction": 0.5451733907381074,
+              "observed_win_rate": 0.5785340314136126,
+              "calibration_gap": 0.03336064067550515
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 110,
+              "mean_prediction": 0.636624630955161,
+              "observed_win_rate": 0.7,
+              "calibration_gap": 0.06337536904483898
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 14,
+              "mean_prediction": 0.7217913612062787,
+              "observed_win_rate": 0.7857142857142857,
+              "calibration_gap": 0.06392292450800696
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "training_start": "1993-11-12",
+          "training_end": "2022-12-17",
+          "training_fights": 6821,
+          "validation_start": "2023-01-14",
+          "validation_end": "2023-12-16",
+          "validation_fights": 504,
+          "evaluation_rows": 1008,
+          "accuracy": 0.5892857142857143,
+          "log_loss": 0.6649040253367549,
+          "brier_score": 0.23627242418267416,
+          "roc_auc": 0.6353576152683296,
+          "calibration": [
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 14,
+              "mean_prediction": 0.2740464505568151,
+              "observed_win_rate": 0.07142857142857142,
+              "calibration_gap": -0.20261787912824367
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 119,
+              "mean_prediction": 0.36571588593696747,
+              "observed_win_rate": 0.31932773109243695,
+              "calibration_gap": -0.046388154844530516
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 371,
+              "mean_prediction": 0.4566293835590831,
+              "observed_win_rate": 0.4528301886792453,
+              "calibration_gap": -0.0037991948798378194
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 371,
+              "mean_prediction": 0.543370616440917,
+              "observed_win_rate": 0.5471698113207547,
+              "calibration_gap": 0.0037991948798377084
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 119,
+              "mean_prediction": 0.6342841140630328,
+              "observed_win_rate": 0.680672268907563,
+              "calibration_gap": 0.046388154844530294
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 14,
+              "mean_prediction": 0.725953549443185,
+              "observed_win_rate": 0.9285714285714286,
+              "calibration_gap": 0.20261787912824358
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "training_start": "1993-11-12",
+          "training_end": "2023-12-16",
+          "training_fights": 7325,
+          "validation_start": "2024-01-13",
+          "validation_end": "2024-12-14",
+          "validation_fights": 513,
+          "evaluation_rows": 1026,
+          "accuracy": 0.5750487329434698,
+          "log_loss": 0.6681244250091057,
+          "brier_score": 0.2379076595326529,
+          "roc_auc": 0.618914081825747,
+          "calibration": [
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 10,
+              "mean_prediction": 0.2696103666088986,
+              "observed_win_rate": 0.1,
+              "calibration_gap": -0.16961036660889858
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 134,
+              "mean_prediction": 0.36459503155335854,
+              "observed_win_rate": 0.29850746268656714,
+              "calibration_gap": -0.0660875688667914
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 369,
+              "mean_prediction": 0.45533904489043536,
+              "observed_win_rate": 0.4796747967479675,
+              "calibration_gap": 0.024335751857532117
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 369,
+              "mean_prediction": 0.5446609551095645,
+              "observed_win_rate": 0.5203252032520326,
+              "calibration_gap": -0.024335751857531895
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 134,
+              "mean_prediction": 0.6354049684466414,
+              "observed_win_rate": 0.7014925373134329,
+              "calibration_gap": 0.06608756886679146
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 10,
+              "mean_prediction": 0.7303896333911013,
+              "observed_win_rate": 0.9,
+              "calibration_gap": 0.16961036660889872
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "training_start": "1993-11-12",
+          "training_end": "2024-12-14",
+          "training_fights": 7838,
+          "validation_start": "2025-01-11",
+          "validation_end": "2025-12-13",
+          "validation_fights": 515,
+          "evaluation_rows": 1030,
+          "accuracy": 0.5922330097087378,
+          "log_loss": 0.6575366395722612,
+          "brier_score": 0.23261127008709176,
+          "roc_auc": 0.6591987934772363,
+          "calibration": [
+            {
+              "lower_bound": 0.1,
+              "upper_bound": 0.2,
+              "evaluation_rows": 1,
+              "mean_prediction": 0.1997937406894824,
+              "observed_win_rate": 0.0,
+              "calibration_gap": -0.1997937406894824
+            },
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 25,
+              "mean_prediction": 0.2701986089693371,
+              "observed_win_rate": 0.28,
+              "calibration_gap": 0.00980139103066291
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 140,
+              "mean_prediction": 0.3597197269149297,
+              "observed_win_rate": 0.3142857142857143,
+              "calibration_gap": -0.045434012629215426
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 347,
+              "mean_prediction": 0.4548318046175137,
+              "observed_win_rate": 0.4553314121037464,
+              "calibration_gap": 0.0004996074862326783
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 351,
+              "mean_prediction": 0.5446534581131703,
+              "observed_win_rate": 0.5441595441595442,
+              "calibration_gap": -0.0004939139536261905
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 140,
+              "mean_prediction": 0.6402802730850704,
+              "observed_win_rate": 0.6857142857142857,
+              "calibration_gap": 0.045434012629215315
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 25,
+              "mean_prediction": 0.7298013910306629,
+              "observed_win_rate": 0.72,
+              "calibration_gap": -0.00980139103066291
+            },
+            {
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "evaluation_rows": 1,
+              "mean_prediction": 0.8002062593105177,
+              "observed_win_rate": 1.0,
+              "calibration_gap": 0.1997937406894823
+            }
+          ]
+        }
+      ],
+      "annual": {
+        "accuracy": {
+          "mean": 0.5889283426423633,
+          "std": 0.016437799981735755
+        },
+        "log_loss": {
+          "mean": 0.6694392461078024,
+          "std": 0.006999138341145213
+        },
+        "brier_score": {
+          "mean": 0.238408935643559,
+          "std": 0.003369605913390298
+        },
+        "roc_auc": {
+          "mean": 0.6237934081197803,
+          "std": 0.019913331818705676
+        }
+      },
+      "distinct_validation_fights": 3485,
+      "pooled": {
+        "accuracy": 0.5885222381635581,
+        "log_loss": 0.6693389119709929,
+        "brier_score": 0.23836275132481224,
+        "roc_auc": 0.6241043702360393,
+        "calibration": [
+          {
+            "lower_bound": 0.1,
+            "upper_bound": 0.2,
+            "evaluation_rows": 1,
+            "mean_prediction": 0.1997937406894824,
+            "observed_win_rate": 0.0,
+            "calibration_gap": -0.1997937406894824
+          },
+          {
+            "lower_bound": 0.2,
+            "upper_bound": 0.3,
+            "evaluation_rows": 92,
+            "mean_prediction": 0.2729048534715601,
+            "observed_win_rate": 0.20652173913043478,
+            "calibration_gap": -0.06638311434112534
+          },
+          {
+            "lower_bound": 0.3,
+            "upper_bound": 0.4,
+            "evaluation_rows": 824,
+            "mean_prediction": 0.3632012558899426,
+            "observed_win_rate": 0.3446601941747573,
+            "calibration_gap": -0.018541061715185325
+          },
+          {
+            "lower_bound": 0.4,
+            "upper_bound": 0.5,
+            "evaluation_rows": 2566,
+            "mean_prediction": 0.45478453665950047,
+            "observed_win_rate": 0.4403741231488698,
+            "calibration_gap": -0.01441041351063066
+          },
+          {
+            "lower_bound": 0.5,
+            "upper_bound": 0.6,
+            "evaluation_rows": 2570,
+            "mean_prediction": 0.5451450890784909,
+            "observed_win_rate": 0.5595330739299611,
+            "calibration_gap": 0.014387984851470192
+          },
+          {
+            "lower_bound": 0.6,
+            "upper_bound": 0.7,
+            "evaluation_rows": 824,
+            "mean_prediction": 0.6367987441100574,
+            "observed_win_rate": 0.6553398058252428,
+            "calibration_gap": 0.018541061715185325
+          },
+          {
+            "lower_bound": 0.7,
+            "upper_bound": 0.8,
+            "evaluation_rows": 92,
+            "mean_prediction": 0.7270951465284398,
+            "observed_win_rate": 0.7934782608695652,
+            "calibration_gap": 0.06638311434112543
+          },
+          {
+            "lower_bound": 0.8,
+            "upper_bound": 0.9,
+            "evaluation_rows": 1,
+            "mean_prediction": 0.8002062593105177,
+            "observed_win_rate": 1.0,
+            "calibration_gap": 0.1997937406894823
+          }
+        ]
+      }
+    },
+    "last_1_years": {
+      "window_years": 1,
+      "folds": [
+        {
+          "year": 2019,
+          "training_start": "2018-01-14",
+          "training_end": "2018-12-29",
+          "training_fights": 469,
+          "validation_start": "2019-01-19",
+          "validation_end": "2019-12-21",
+          "validation_fights": 506,
+          "evaluation_rows": 1012,
+          "accuracy": 0.5810276679841897,
+          "log_loss": 0.679960978372951,
+          "brier_score": 0.24331378338030438,
+          "roc_auc": 0.5993532159540065,
+          "calibration": [
+            {
+              "lower_bound": 0.1,
+              "upper_bound": 0.2,
+              "evaluation_rows": 1,
+              "mean_prediction": 0.19565675458066456,
+              "observed_win_rate": 0.0,
+              "calibration_gap": -0.19565675458066456
+            },
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 18,
+              "mean_prediction": 0.26007180742554203,
+              "observed_win_rate": 0.3888888888888889,
+              "calibration_gap": 0.12881708146334686
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 127,
+              "mean_prediction": 0.361867495751189,
+              "observed_win_rate": 0.4094488188976378,
+              "calibration_gap": 0.047581323146448806
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 360,
+              "mean_prediction": 0.45500594633696345,
+              "observed_win_rate": 0.425,
+              "calibration_gap": -0.030005946336963463
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 360,
+              "mean_prediction": 0.5449940536630367,
+              "observed_win_rate": 0.575,
+              "calibration_gap": 0.030005946336963296
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 127,
+              "mean_prediction": 0.638132504248811,
+              "observed_win_rate": 0.5905511811023622,
+              "calibration_gap": -0.047581323146448806
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 18,
+              "mean_prediction": 0.739928192574458,
+              "observed_win_rate": 0.6111111111111112,
+              "calibration_gap": -0.1288170814633468
+            },
+            {
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "evaluation_rows": 1,
+              "mean_prediction": 0.8043432454193354,
+              "observed_win_rate": 1.0,
+              "calibration_gap": 0.19565675458066456
+            }
+          ]
+        },
+        {
+          "year": 2020,
+          "training_start": "2019-01-19",
+          "training_end": "2019-12-21",
+          "training_fights": 506,
+          "validation_start": "2020-01-18",
+          "validation_end": "2020-12-19",
+          "validation_fights": 444,
+          "evaluation_rows": 888,
+          "accuracy": 0.6148648648648649,
+          "log_loss": 0.6739711873934747,
+          "brier_score": 0.2402480289483215,
+          "roc_auc": 0.6263138138138139,
+          "calibration": [
+            {
+              "lower_bound": 0.1,
+              "upper_bound": 0.2,
+              "evaluation_rows": 2,
+              "mean_prediction": 0.17772270237153953,
+              "observed_win_rate": 0.5,
+              "calibration_gap": 0.32227729762846047
+            },
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 10,
+              "mean_prediction": 0.2664175781773718,
+              "observed_win_rate": 0.3,
+              "calibration_gap": 0.03358242182262816
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 80,
+              "mean_prediction": 0.36505271613331597,
+              "observed_win_rate": 0.3875,
+              "calibration_gap": 0.022447283866684042
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 352,
+              "mean_prediction": 0.45384005969848995,
+              "observed_win_rate": 0.38636363636363635,
+              "calibration_gap": -0.0674764233348536
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 352,
+              "mean_prediction": 0.54615994030151,
+              "observed_win_rate": 0.6136363636363636,
+              "calibration_gap": 0.0674764233348536
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 80,
+              "mean_prediction": 0.6349472838666841,
+              "observed_win_rate": 0.6125,
+              "calibration_gap": -0.022447283866684042
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 10,
+              "mean_prediction": 0.7335824218226281,
+              "observed_win_rate": 0.7,
+              "calibration_gap": -0.03358242182262816
+            },
+            {
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "evaluation_rows": 2,
+              "mean_prediction": 0.8222772976284605,
+              "observed_win_rate": 0.5,
+              "calibration_gap": -0.32227729762846047
+            }
+          ]
+        },
+        {
+          "year": 2021,
+          "training_start": "2020-01-18",
+          "training_end": "2020-12-19",
+          "training_fights": 444,
+          "validation_start": "2021-01-16",
+          "validation_end": "2021-12-18",
+          "validation_fights": 497,
+          "evaluation_rows": 994,
+          "accuracy": 0.5653923541247485,
+          "log_loss": 0.6802755057943563,
+          "brier_score": 0.24363109286839038,
+          "roc_auc": 0.5953183892084903,
+          "calibration": [
+            {
+              "lower_bound": 0.1,
+              "upper_bound": 0.2,
+              "evaluation_rows": 1,
+              "mean_prediction": 0.1757352835519497,
+              "observed_win_rate": 0.0,
+              "calibration_gap": -0.1757352835519497
+            },
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 29,
+              "mean_prediction": 0.26432113616342784,
+              "observed_win_rate": 0.3103448275862069,
+              "calibration_gap": 0.04602369142277907
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 150,
+              "mean_prediction": 0.36016191138714143,
+              "observed_win_rate": 0.36,
+              "calibration_gap": -0.0001619113871414446
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 317,
+              "mean_prediction": 0.4518081481060796,
+              "observed_win_rate": 0.48264984227129337,
+              "calibration_gap": 0.030841694165213762
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 317,
+              "mean_prediction": 0.5481918518939204,
+              "observed_win_rate": 0.5173501577287066,
+              "calibration_gap": -0.030841694165213762
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 150,
+              "mean_prediction": 0.6398380886128585,
+              "observed_win_rate": 0.64,
+              "calibration_gap": 0.0001619113871415001
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 29,
+              "mean_prediction": 0.7356788638365721,
+              "observed_win_rate": 0.6896551724137931,
+              "calibration_gap": -0.046023691422778956
+            },
+            {
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "evaluation_rows": 1,
+              "mean_prediction": 0.8242647164480503,
+              "observed_win_rate": 1.0,
+              "calibration_gap": 0.17573528355194967
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "training_start": "2021-01-16",
+          "training_end": "2021-12-18",
+          "training_fights": 497,
+          "validation_start": "2022-01-15",
+          "validation_end": "2022-12-17",
+          "validation_fights": 506,
+          "evaluation_rows": 1012,
+          "accuracy": 0.6185770750988142,
+          "log_loss": 0.6624648331001803,
+          "brier_score": 0.23506938426267657,
+          "roc_auc": 0.6413746504397819,
+          "calibration": [
+            {
+              "lower_bound": 0.1,
+              "upper_bound": 0.2,
+              "evaluation_rows": 1,
+              "mean_prediction": 0.19924865294378422,
+              "observed_win_rate": 0.0,
+              "calibration_gap": -0.19924865294378422
+            },
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 27,
+              "mean_prediction": 0.26297414368533717,
+              "observed_win_rate": 0.2222222222222222,
+              "calibration_gap": -0.04075192146311496
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 134,
+              "mean_prediction": 0.36172279248863737,
+              "observed_win_rate": 0.3358208955223881,
+              "calibration_gap": -0.025901896966249283
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 344,
+              "mean_prediction": 0.45242174101389526,
+              "observed_win_rate": 0.4127906976744186,
+              "calibration_gap": -0.039631043339476646
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 344,
+              "mean_prediction": 0.5475782589861048,
+              "observed_win_rate": 0.5872093023255814,
+              "calibration_gap": 0.039631043339476646
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 134,
+              "mean_prediction": 0.6382772075113626,
+              "observed_win_rate": 0.664179104477612,
+              "calibration_gap": 0.025901896966249338
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 27,
+              "mean_prediction": 0.7370258563146629,
+              "observed_win_rate": 0.7777777777777778,
+              "calibration_gap": 0.040751921463114904
+            },
+            {
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "evaluation_rows": 1,
+              "mean_prediction": 0.8007513470562156,
+              "observed_win_rate": 1.0,
+              "calibration_gap": 0.19924865294378435
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "training_start": "2022-01-15",
+          "training_end": "2022-12-17",
+          "training_fights": 506,
+          "validation_start": "2023-01-14",
+          "validation_end": "2023-12-16",
+          "validation_fights": 504,
+          "evaluation_rows": 1008,
+          "accuracy": 0.5892857142857143,
+          "log_loss": 0.6620275446232461,
+          "brier_score": 0.23492277474621692,
+          "roc_auc": 0.6377984063995968,
+          "calibration": [
+            {
+              "lower_bound": 0.0,
+              "upper_bound": 0.1,
+              "evaluation_rows": 1,
+              "mean_prediction": 0.0932970691060199,
+              "observed_win_rate": 0.0,
+              "calibration_gap": -0.0932970691060199
+            },
+            {
+              "lower_bound": 0.1,
+              "upper_bound": 0.2,
+              "evaluation_rows": 12,
+              "mean_prediction": 0.16651043507972987,
+              "observed_win_rate": 0.16666666666666666,
+              "calibration_gap": 0.00015623158693678363
+            },
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 55,
+              "mean_prediction": 0.2655462270212027,
+              "observed_win_rate": 0.23636363636363636,
+              "calibration_gap": -0.029182590657566315
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 150,
+              "mean_prediction": 0.3580409159261898,
+              "observed_win_rate": 0.36666666666666664,
+              "calibration_gap": 0.008625750740476834
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 286,
+              "mean_prediction": 0.45290631162638834,
+              "observed_win_rate": 0.479020979020979,
+              "calibration_gap": 0.026114667394590674
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 286,
+              "mean_prediction": 0.5470936883736116,
+              "observed_win_rate": 0.5209790209790209,
+              "calibration_gap": -0.026114667394590674
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 150,
+              "mean_prediction": 0.6419590840738101,
+              "observed_win_rate": 0.6333333333333333,
+              "calibration_gap": -0.008625750740476779
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 55,
+              "mean_prediction": 0.7344537729787972,
+              "observed_win_rate": 0.7636363636363637,
+              "calibration_gap": 0.029182590657566454
+            },
+            {
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "evaluation_rows": 12,
+              "mean_prediction": 0.8334895649202702,
+              "observed_win_rate": 0.8333333333333334,
+              "calibration_gap": -0.00015623158693678363
+            },
+            {
+              "lower_bound": 0.9,
+              "upper_bound": 1.0,
+              "evaluation_rows": 1,
+              "mean_prediction": 0.9067029308939801,
+              "observed_win_rate": 1.0,
+              "calibration_gap": 0.09329706910601987
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "training_start": "2023-01-14",
+          "training_end": "2023-12-16",
+          "training_fights": 504,
+          "validation_start": "2024-01-13",
+          "validation_end": "2024-12-14",
+          "validation_fights": 513,
+          "evaluation_rows": 1026,
+          "accuracy": 0.594541910331384,
+          "log_loss": 0.6661478538805273,
+          "brier_score": 0.2373352471317307,
+          "roc_auc": 0.6245910422580168,
+          "calibration": [
+            {
+              "lower_bound": 0.1,
+              "upper_bound": 0.2,
+              "evaluation_rows": 8,
+              "mean_prediction": 0.16706793808459344,
+              "observed_win_rate": 0.0,
+              "calibration_gap": -0.16706793808459344
+            },
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 58,
+              "mean_prediction": 0.26069203415299674,
+              "observed_win_rate": 0.27586206896551724,
+              "calibration_gap": 0.015170034812520494
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 162,
+              "mean_prediction": 0.35126726915489176,
+              "observed_win_rate": 0.43209876543209874,
+              "calibration_gap": 0.08083149627720698
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 285,
+              "mean_prediction": 0.45294773744861433,
+              "observed_win_rate": 0.4280701754385965,
+              "calibration_gap": -0.02487756201001784
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 285,
+              "mean_prediction": 0.5470522625513857,
+              "observed_win_rate": 0.5719298245614035,
+              "calibration_gap": 0.024877562010017784
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 162,
+              "mean_prediction": 0.6487327308451083,
+              "observed_win_rate": 0.5679012345679012,
+              "calibration_gap": -0.0808314962772071
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 58,
+              "mean_prediction": 0.7393079658470033,
+              "observed_win_rate": 0.7241379310344828,
+              "calibration_gap": -0.01517003481252055
+            },
+            {
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "evaluation_rows": 8,
+              "mean_prediction": 0.8329320619154066,
+              "observed_win_rate": 1.0,
+              "calibration_gap": 0.16706793808459341
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "training_start": "2024-01-13",
+          "training_end": "2024-12-14",
+          "training_fights": 513,
+          "validation_start": "2025-01-11",
+          "validation_end": "2025-12-13",
+          "validation_fights": 515,
+          "evaluation_rows": 1030,
+          "accuracy": 0.6349514563106796,
+          "log_loss": 0.6542096357407864,
+          "brier_score": 0.23074874004849272,
+          "roc_auc": 0.667546422848525,
+          "calibration": [
+            {
+              "lower_bound": 0.0,
+              "upper_bound": 0.1,
+              "evaluation_rows": 2,
+              "mean_prediction": 0.09724044730361131,
+              "observed_win_rate": 0.0,
+              "calibration_gap": -0.09724044730361131
+            },
+            {
+              "lower_bound": 0.1,
+              "upper_bound": 0.2,
+              "evaluation_rows": 18,
+              "mean_prediction": 0.16982191623361872,
+              "observed_win_rate": 0.2222222222222222,
+              "calibration_gap": 0.052400305988603485
+            },
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 82,
+              "mean_prediction": 0.26250576677762216,
+              "observed_win_rate": 0.3902439024390244,
+              "calibration_gap": 0.12773813566140224
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 150,
+              "mean_prediction": 0.3561579759435525,
+              "observed_win_rate": 0.2866666666666667,
+              "calibration_gap": -0.0694913092768858
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 261,
+              "mean_prediction": 0.452614381235655,
+              "observed_win_rate": 0.41379310344827586,
+              "calibration_gap": -0.03882127778737915
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 265,
+              "mean_prediction": 0.546670364141487,
+              "observed_win_rate": 0.5849056603773585,
+              "calibration_gap": 0.03823529623587152
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 150,
+              "mean_prediction": 0.6438420240564474,
+              "observed_win_rate": 0.7133333333333334,
+              "calibration_gap": 0.06949130927688596
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 82,
+              "mean_prediction": 0.7374942332223778,
+              "observed_win_rate": 0.6097560975609756,
+              "calibration_gap": -0.12773813566140224
+            },
+            {
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "evaluation_rows": 18,
+              "mean_prediction": 0.8301780837663812,
+              "observed_win_rate": 0.7777777777777778,
+              "calibration_gap": -0.05240030598860346
+            },
+            {
+              "lower_bound": 0.9,
+              "upper_bound": 1.0,
+              "evaluation_rows": 2,
+              "mean_prediction": 0.9027595526963887,
+              "observed_win_rate": 1.0,
+              "calibration_gap": 0.09724044730361125
+            }
+          ]
+        }
+      ],
+      "annual": {
+        "accuracy": {
+          "mean": 0.5998058632857708,
+          "std": 0.022327553758309138
+        },
+        "log_loss": {
+          "mean": 0.6684367912722174,
+          "std": 0.009165038431927208
+        },
+        "brier_score": {
+          "mean": 0.23789557876944759,
+          "std": 0.0044078387873451525
+        },
+        "roc_auc": {
+          "mean": 0.6274708487031759,
+          "std": 0.023114744001099207
+        }
+      },
+      "distinct_validation_fights": 3485,
+      "pooled": {
+        "accuracy": 0.599713055954089,
+        "log_loss": 0.6682700970230224,
+        "brier_score": 0.23782103937206253,
+        "roc_auc": 0.6274749953170897,
+        "calibration": [
+          {
+            "lower_bound": 0.0,
+            "upper_bound": 0.1,
+            "evaluation_rows": 3,
+            "mean_prediction": 0.09592598790441416,
+            "observed_win_rate": 0.0,
+            "calibration_gap": -0.09592598790441416
+          },
+          {
+            "lower_bound": 0.1,
+            "upper_bound": 0.2,
+            "evaluation_rows": 43,
+            "mean_prediction": 0.1701755654339098,
+            "observed_win_rate": 0.16279069767441862,
+            "calibration_gap": -0.007384867759491182
+          },
+          {
+            "lower_bound": 0.2,
+            "upper_bound": 0.3,
+            "evaluation_rows": 279,
+            "mean_prediction": 0.2629452920662436,
+            "observed_win_rate": 0.30824372759856633,
+            "calibration_gap": 0.04529843553232271
+          },
+          {
+            "lower_bound": 0.3,
+            "upper_bound": 0.4,
+            "evaluation_rows": 953,
+            "mean_prediction": 0.3585431915384772,
+            "observed_win_rate": 0.3672612801678909,
+            "calibration_gap": 0.0087180886294137
+          },
+          {
+            "lower_bound": 0.4,
+            "upper_bound": 0.5,
+            "evaluation_rows": 2205,
+            "mean_prediction": 0.4531354953986805,
+            "observed_win_rate": 0.4312925170068027,
+            "calibration_gap": -0.021842978391877765
+          },
+          {
+            "lower_bound": 0.5,
+            "upper_bound": 0.6,
+            "evaluation_rows": 2209,
+            "mean_prediction": 0.5467796435699002,
+            "observed_win_rate": 0.5685830692621096,
+            "calibration_gap": 0.02180342569220939
+          },
+          {
+            "lower_bound": 0.6,
+            "upper_bound": 0.7,
+            "evaluation_rows": 953,
+            "mean_prediction": 0.6414568084615229,
+            "observed_win_rate": 0.6327387198321092,
+            "calibration_gap": -0.0087180886294137
+          },
+          {
+            "lower_bound": 0.7,
+            "upper_bound": 0.8,
+            "evaluation_rows": 279,
+            "mean_prediction": 0.7370547079337564,
+            "observed_win_rate": 0.6917562724014337,
+            "calibration_gap": -0.04529843553232271
+          },
+          {
+            "lower_bound": 0.8,
+            "upper_bound": 0.9,
+            "evaluation_rows": 43,
+            "mean_prediction": 0.8298244345660905,
+            "observed_win_rate": 0.8372093023255814,
+            "calibration_gap": 0.007384867759490987
+          },
+          {
+            "lower_bound": 0.9,
+            "upper_bound": 1.0,
+            "evaluation_rows": 3,
+            "mean_prediction": 0.9040740120955859,
+            "observed_win_rate": 1.0,
+            "calibration_gap": 0.09592598790441409
+          }
+        ]
+      }
+    },
+    "last_5_years": {
+      "window_years": 5,
+      "folds": [
+        {
+          "year": 2019,
+          "training_start": "2014-01-04",
+          "training_end": "2018-12-29",
+          "training_fights": 2356,
+          "validation_start": "2019-01-19",
+          "validation_end": "2019-12-21",
+          "validation_fights": 506,
+          "evaluation_rows": 1012,
+          "accuracy": 0.5612648221343873,
+          "log_loss": 0.682046997598299,
+          "brier_score": 0.24447248330781646,
+          "roc_auc": 0.5898311174991018,
+          "calibration": [
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 13,
+              "mean_prediction": 0.2765167860610449,
+              "observed_win_rate": 0.23076923076923078,
+              "calibration_gap": -0.045747555291814124
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 119,
+              "mean_prediction": 0.3650300514444544,
+              "observed_win_rate": 0.4369747899159664,
+              "calibration_gap": 0.071944738471512
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 374,
+              "mean_prediction": 0.4522818578202309,
+              "observed_win_rate": 0.446524064171123,
+              "calibration_gap": -0.00575779364910789
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 374,
+              "mean_prediction": 0.5477181421797691,
+              "observed_win_rate": 0.553475935828877,
+              "calibration_gap": 0.00575779364910789
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 119,
+              "mean_prediction": 0.6349699485555454,
+              "observed_win_rate": 0.5630252100840336,
+              "calibration_gap": -0.07194473847151184
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 13,
+              "mean_prediction": 0.7234832139389552,
+              "observed_win_rate": 0.7692307692307693,
+              "calibration_gap": 0.04574755529181407
+            }
+          ]
+        },
+        {
+          "year": 2020,
+          "training_start": "2015-01-03",
+          "training_end": "2019-12-21",
+          "training_fights": 2368,
+          "validation_start": "2020-01-18",
+          "validation_end": "2020-12-19",
+          "validation_fights": 444,
+          "evaluation_rows": 888,
+          "accuracy": 0.5900900900900901,
+          "log_loss": 0.6747723399704235,
+          "brier_score": 0.24087819400792945,
+          "roc_auc": 0.6130488596704813,
+          "calibration": [
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 9,
+              "mean_prediction": 0.25659041142522726,
+              "observed_win_rate": 0.2222222222222222,
+              "calibration_gap": -0.03436818920300505
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 112,
+              "mean_prediction": 0.361109992622592,
+              "observed_win_rate": 0.41964285714285715,
+              "calibration_gap": 0.05853286452026513
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 323,
+              "mean_prediction": 0.45077289140556964,
+              "observed_win_rate": 0.4117647058823529,
+              "calibration_gap": -0.03900818552321672
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 323,
+              "mean_prediction": 0.5492271085944302,
+              "observed_win_rate": 0.5882352941176471,
+              "calibration_gap": 0.03900818552321683
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 112,
+              "mean_prediction": 0.638890007377408,
+              "observed_win_rate": 0.5803571428571429,
+              "calibration_gap": -0.05853286452026507
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 9,
+              "mean_prediction": 0.7434095885747728,
+              "observed_win_rate": 0.7777777777777778,
+              "calibration_gap": 0.034368189203004995
+            }
+          ]
+        },
+        {
+          "year": 2021,
+          "training_start": "2016-01-02",
+          "training_end": "2020-12-19",
+          "training_fights": 2348,
+          "validation_start": "2021-01-16",
+          "validation_end": "2021-12-18",
+          "validation_fights": 497,
+          "evaluation_rows": 994,
+          "accuracy": 0.5674044265593562,
+          "log_loss": 0.6744063008339194,
+          "brier_score": 0.24093119989819667,
+          "roc_auc": 0.6032978555437252,
+          "calibration": [
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 17,
+              "mean_prediction": 0.27343771504203307,
+              "observed_win_rate": 0.23529411764705882,
+              "calibration_gap": -0.03814359739497425
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 130,
+              "mean_prediction": 0.3661811767341505,
+              "observed_win_rate": 0.3923076923076923,
+              "calibration_gap": 0.026126515573541786
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 350,
+              "mean_prediction": 0.45384164949205846,
+              "observed_win_rate": 0.45714285714285713,
+              "calibration_gap": 0.0033012076507986654
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 350,
+              "mean_prediction": 0.5461583505079416,
+              "observed_win_rate": 0.5428571428571428,
+              "calibration_gap": -0.0033012076507987764
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 130,
+              "mean_prediction": 0.6338188232658495,
+              "observed_win_rate": 0.6076923076923076,
+              "calibration_gap": -0.026126515573541842
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 17,
+              "mean_prediction": 0.7265622849579669,
+              "observed_win_rate": 0.7647058823529411,
+              "calibration_gap": 0.038143597394974194
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "training_start": "2017-01-15",
+          "training_end": "2021-12-18",
+          "training_fights": 2362,
+          "validation_start": "2022-01-15",
+          "validation_end": "2022-12-17",
+          "validation_fights": 506,
+          "evaluation_rows": 1012,
+          "accuracy": 0.6047430830039525,
+          "log_loss": 0.6657324036152892,
+          "brier_score": 0.2365937169985298,
+          "roc_auc": 0.6360824259088566,
+          "calibration": [
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 15,
+              "mean_prediction": 0.26800720748474316,
+              "observed_win_rate": 0.26666666666666666,
+              "calibration_gap": -0.0013405408180764966
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 117,
+              "mean_prediction": 0.35870250277651466,
+              "observed_win_rate": 0.3504273504273504,
+              "calibration_gap": -0.008275152349164261
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 374,
+              "mean_prediction": 0.4532277139272927,
+              "observed_win_rate": 0.4144385026737968,
+              "calibration_gap": -0.03878921125349594
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 374,
+              "mean_prediction": 0.5467722860727071,
+              "observed_win_rate": 0.5855614973262032,
+              "calibration_gap": 0.0387892112534961
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 117,
+              "mean_prediction": 0.6412974972234853,
+              "observed_win_rate": 0.6495726495726496,
+              "calibration_gap": 0.008275152349164316
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 15,
+              "mean_prediction": 0.7319927925152568,
+              "observed_win_rate": 0.7333333333333333,
+              "calibration_gap": 0.001340540818076441
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "training_start": "2018-01-14",
+          "training_end": "2022-12-17",
+          "training_fights": 2422,
+          "validation_start": "2023-01-14",
+          "validation_end": "2023-12-16",
+          "validation_fights": 504,
+          "evaluation_rows": 1008,
+          "accuracy": 0.5932539682539683,
+          "log_loss": 0.6623775847192941,
+          "brier_score": 0.23506715329832,
+          "roc_auc": 0.6416800516502896,
+          "calibration": [
+            {
+              "lower_bound": 0.1,
+              "upper_bound": 0.2,
+              "evaluation_rows": 2,
+              "mean_prediction": 0.1968304527906753,
+              "observed_win_rate": 0.0,
+              "calibration_gap": -0.1968304527906753
+            },
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 20,
+              "mean_prediction": 0.2673501840314162,
+              "observed_win_rate": 0.3,
+              "calibration_gap": 0.032649815968583795
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 129,
+              "mean_prediction": 0.36279419364426996,
+              "observed_win_rate": 0.3333333333333333,
+              "calibration_gap": -0.029460860310936643
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 353,
+              "mean_prediction": 0.4565969785459138,
+              "observed_win_rate": 0.44192634560906513,
+              "calibration_gap": -0.014670632936848671
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 353,
+              "mean_prediction": 0.5434030214540863,
+              "observed_win_rate": 0.5580736543909348,
+              "calibration_gap": 0.01467063293684856
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 129,
+              "mean_prediction": 0.6372058063557301,
+              "observed_win_rate": 0.6666666666666666,
+              "calibration_gap": 0.029460860310936532
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 20,
+              "mean_prediction": 0.7326498159685838,
+              "observed_win_rate": 0.7,
+              "calibration_gap": -0.03264981596858385
+            },
+            {
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "evaluation_rows": 2,
+              "mean_prediction": 0.8031695472093247,
+              "observed_win_rate": 1.0,
+              "calibration_gap": 0.19683045279067535
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "training_start": "2019-01-19",
+          "training_end": "2023-12-16",
+          "training_fights": 2457,
+          "validation_start": "2024-01-13",
+          "validation_end": "2024-12-14",
+          "validation_fights": 513,
+          "evaluation_rows": 1026,
+          "accuracy": 0.5847953216374269,
+          "log_loss": 0.662972101165725,
+          "brier_score": 0.2355143781115366,
+          "roc_auc": 0.6323693140149484,
+          "calibration": [
+            {
+              "lower_bound": 0.1,
+              "upper_bound": 0.2,
+              "evaluation_rows": 2,
+              "mean_prediction": 0.18754230165768548,
+              "observed_win_rate": 0.0,
+              "calibration_gap": -0.18754230165768548
+            },
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 21,
+              "mean_prediction": 0.2745427988538276,
+              "observed_win_rate": 0.047619047619047616,
+              "calibration_gap": -0.22692375123477998
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 149,
+              "mean_prediction": 0.35944156343835276,
+              "observed_win_rate": 0.3825503355704698,
+              "calibration_gap": 0.02310877213211704
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 341,
+              "mean_prediction": 0.4532562199895387,
+              "observed_win_rate": 0.45454545454545453,
+              "calibration_gap": 0.0012892345559158414
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 341,
+              "mean_prediction": 0.5467437800104614,
+              "observed_win_rate": 0.5454545454545454,
+              "calibration_gap": -0.0012892345559160079
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 149,
+              "mean_prediction": 0.6405584365616472,
+              "observed_win_rate": 0.6174496644295302,
+              "calibration_gap": -0.02310877213211704
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 21,
+              "mean_prediction": 0.7254572011461724,
+              "observed_win_rate": 0.9523809523809523,
+              "calibration_gap": 0.22692375123477992
+            },
+            {
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "evaluation_rows": 2,
+              "mean_prediction": 0.8124576983423145,
+              "observed_win_rate": 1.0,
+              "calibration_gap": 0.18754230165768548
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "training_start": "2020-01-18",
+          "training_end": "2024-12-14",
+          "training_fights": 2464,
+          "validation_start": "2025-01-11",
+          "validation_end": "2025-12-13",
+          "validation_fights": 515,
+          "evaluation_rows": 1030,
+          "accuracy": 0.6116504854368932,
+          "log_loss": 0.65265851137885,
+          "brier_score": 0.2302382233316926,
+          "roc_auc": 0.6700876614195495,
+          "calibration": [
+            {
+              "lower_bound": 0.1,
+              "upper_bound": 0.2,
+              "evaluation_rows": 5,
+              "mean_prediction": 0.16273020038890293,
+              "observed_win_rate": 0.0,
+              "calibration_gap": -0.16273020038890293
+            },
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 60,
+              "mean_prediction": 0.26399220405152235,
+              "observed_win_rate": 0.2833333333333333,
+              "calibration_gap": 0.019341129281810976
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 150,
+              "mean_prediction": 0.3569211224520514,
+              "observed_win_rate": 0.34,
+              "calibration_gap": -0.01692112245205135
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 298,
+              "mean_prediction": 0.4534565195197197,
+              "observed_win_rate": 0.4395973154362416,
+              "calibration_gap": -0.013859204083478127
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 302,
+              "mean_prediction": 0.5459270105401441,
+              "observed_win_rate": 0.5596026490066225,
+              "calibration_gap": 0.013675638466478346
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 150,
+              "mean_prediction": 0.6430788775479487,
+              "observed_win_rate": 0.66,
+              "calibration_gap": 0.01692112245205135
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 60,
+              "mean_prediction": 0.7360077959484776,
+              "observed_win_rate": 0.7166666666666667,
+              "calibration_gap": -0.019341129281810976
+            },
+            {
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "evaluation_rows": 5,
+              "mean_prediction": 0.8372697996110972,
+              "observed_win_rate": 1.0,
+              "calibration_gap": 0.16273020038890285
+            }
+          ]
+        }
+      ],
+      "annual": {
+        "accuracy": {
+          "mean": 0.5876003138737249,
+          "std": 0.01698633084967365
+        },
+        "log_loss": {
+          "mean": 0.6678523198974,
+          "std": 0.009114081267393801
+        },
+        "brier_score": {
+          "mean": 0.2376707641362888,
+          "std": 0.004391760383452252
+        },
+        "roc_auc": {
+          "mean": 0.6266281836724218,
+          "std": 0.024843379513197525
+        }
+      },
+      "distinct_validation_fights": 3485,
+      "pooled": {
+        "accuracy": 0.587661406025825,
+        "log_loss": 0.6676663849159399,
+        "brier_score": 0.23758325052893223,
+        "roc_auc": 0.6278754819280828,
+        "calibration": [
+          {
+            "lower_bound": 0.1,
+            "upper_bound": 0.2,
+            "evaluation_rows": 9,
+            "mean_prediction": 0.17582183453791514,
+            "observed_win_rate": 0.0,
+            "calibration_gap": -0.17582183453791514
+          },
+          {
+            "lower_bound": 0.2,
+            "upper_bound": 0.3,
+            "evaluation_rows": 155,
+            "mean_prediction": 0.2679001025113315,
+            "observed_win_rate": 0.23870967741935484,
+            "calibration_gap": -0.02919042509197667
+          },
+          {
+            "lower_bound": 0.3,
+            "upper_bound": 0.4,
+            "evaluation_rows": 906,
+            "mean_prediction": 0.3613135247198071,
+            "observed_win_rate": 0.37748344370860926,
+            "calibration_gap": 0.016169918988802157
+          },
+          {
+            "lower_bound": 0.4,
+            "upper_bound": 0.5,
+            "evaluation_rows": 2413,
+            "mean_prediction": 0.4533667419559925,
+            "observed_win_rate": 0.43804392871943637,
+            "calibration_gap": -0.015322813236556154
+          },
+          {
+            "lower_bound": 0.5,
+            "upper_bound": 0.6,
+            "evaluation_rows": 2417,
+            "mean_prediction": 0.5465560826066156,
+            "observed_win_rate": 0.5618535374431113,
+            "calibration_gap": 0.015297454836495694
+          },
+          {
+            "lower_bound": 0.6,
+            "upper_bound": 0.7,
+            "evaluation_rows": 906,
+            "mean_prediction": 0.6386864752801928,
+            "observed_win_rate": 0.6225165562913907,
+            "calibration_gap": -0.016169918988802157
+          },
+          {
+            "lower_bound": 0.7,
+            "upper_bound": 0.8,
+            "evaluation_rows": 155,
+            "mean_prediction": 0.7320998974886685,
+            "observed_win_rate": 0.7612903225806451,
+            "calibration_gap": 0.029190425091976557
+          },
+          {
+            "lower_bound": 0.8,
+            "upper_bound": 0.9,
+            "evaluation_rows": 9,
+            "mean_prediction": 0.8241781654620849,
+            "observed_win_rate": 1.0,
+            "calibration_gap": 0.1758218345379151
+          }
+        ]
+      }
+    },
+    "last_10_years": {
+      "window_years": 10,
+      "folds": [
+        {
+          "year": 2019,
+          "training_start": "2009-01-17",
+          "training_end": "2018-12-29",
+          "training_fights": 3823,
+          "validation_start": "2019-01-19",
+          "validation_end": "2019-12-21",
+          "validation_fights": 506,
+          "evaluation_rows": 1012,
+          "accuracy": 0.5612648221343873,
+          "log_loss": 0.681333865575338,
+          "brier_score": 0.24411141068085274,
+          "roc_auc": 0.5924323142058148,
+          "calibration": [
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 9,
+              "mean_prediction": 0.2728659284973596,
+              "observed_win_rate": 0.3333333333333333,
+              "calibration_gap": 0.06046740483597374
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 113,
+              "mean_prediction": 0.36566569623023776,
+              "observed_win_rate": 0.40707964601769914,
+              "calibration_gap": 0.04141394978746138
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 384,
+              "mean_prediction": 0.4529445618548991,
+              "observed_win_rate": 0.4505208333333333,
+              "calibration_gap": -0.0024237285215658044
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 384,
+              "mean_prediction": 0.5470554381451008,
+              "observed_win_rate": 0.5494791666666666,
+              "calibration_gap": 0.0024237285215658044
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 113,
+              "mean_prediction": 0.6343343037697622,
+              "observed_win_rate": 0.5929203539823009,
+              "calibration_gap": -0.04141394978746127
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 9,
+              "mean_prediction": 0.7271340715026403,
+              "observed_win_rate": 0.6666666666666666,
+              "calibration_gap": -0.06046740483597368
+            }
+          ]
+        },
+        {
+          "year": 2020,
+          "training_start": "2010-01-02",
+          "training_end": "2019-12-21",
+          "training_fights": 4116,
+          "validation_start": "2020-01-18",
+          "validation_end": "2020-12-19",
+          "validation_fights": 444,
+          "evaluation_rows": 888,
+          "accuracy": 0.6036036036036037,
+          "log_loss": 0.6746453673733138,
+          "brier_score": 0.2408229728252266,
+          "roc_auc": 0.6149967535102671,
+          "calibration": [
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 8,
+              "mean_prediction": 0.26140450100034635,
+              "observed_win_rate": 0.125,
+              "calibration_gap": -0.13640450100034635
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 99,
+              "mean_prediction": 0.3643825166284146,
+              "observed_win_rate": 0.40404040404040403,
+              "calibration_gap": 0.039657887411989445
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 337,
+              "mean_prediction": 0.45297939729692954,
+              "observed_win_rate": 0.40059347181008903,
+              "calibration_gap": -0.05238592548684051
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 337,
+              "mean_prediction": 0.5470206027030704,
+              "observed_win_rate": 0.599406528189911,
+              "calibration_gap": 0.05238592548684062
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 99,
+              "mean_prediction": 0.6356174833715854,
+              "observed_win_rate": 0.5959595959595959,
+              "calibration_gap": -0.0396578874119895
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 8,
+              "mean_prediction": 0.7385954989996537,
+              "observed_win_rate": 0.875,
+              "calibration_gap": 0.1364045010003463
+            }
+          ]
+        },
+        {
+          "year": 2021,
+          "training_start": "2011-01-01",
+          "training_end": "2020-12-19",
+          "training_fights": 4310,
+          "validation_start": "2021-01-16",
+          "validation_end": "2021-12-18",
+          "validation_fights": 497,
+          "evaluation_rows": 994,
+          "accuracy": 0.5653923541247485,
+          "log_loss": 0.675531218502671,
+          "brier_score": 0.24145836526792122,
+          "roc_auc": 0.5992210810132423,
+          "calibration": [
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 14,
+              "mean_prediction": 0.2826474196082199,
+              "observed_win_rate": 0.14285714285714285,
+              "calibration_gap": -0.13979027675107702
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 118,
+              "mean_prediction": 0.3676983194712344,
+              "observed_win_rate": 0.3813559322033898,
+              "calibration_gap": 0.013657612732155433
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 365,
+              "mean_prediction": 0.45459493142306984,
+              "observed_win_rate": 0.46301369863013697,
+              "calibration_gap": 0.008418767207067135
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 365,
+              "mean_prediction": 0.5454050685769302,
+              "observed_win_rate": 0.536986301369863,
+              "calibration_gap": -0.008418767207067135
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 118,
+              "mean_prediction": 0.6323016805287656,
+              "observed_win_rate": 0.6186440677966102,
+              "calibration_gap": -0.013657612732155378
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 14,
+              "mean_prediction": 0.7173525803917801,
+              "observed_win_rate": 0.8571428571428571,
+              "calibration_gap": 0.13979027675107702
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "training_start": "2012-01-14",
+          "training_end": "2021-12-18",
+          "training_fights": 4512,
+          "validation_start": "2022-01-15",
+          "validation_end": "2022-12-17",
+          "validation_fights": 506,
+          "evaluation_rows": 1012,
+          "accuracy": 0.5988142292490118,
+          "log_loss": 0.6682545811753933,
+          "brier_score": 0.23784361467711357,
+          "roc_auc": 0.6272360136855755,
+          "calibration": [
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 15,
+              "mean_prediction": 0.27200398618901594,
+              "observed_win_rate": 0.2,
+              "calibration_gap": -0.07200398618901593
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 117,
+              "mean_prediction": 0.3614465358561347,
+              "observed_win_rate": 0.3504273504273504,
+              "calibration_gap": -0.011019185428784273
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 374,
+              "mean_prediction": 0.45473685245003226,
+              "observed_win_rate": 0.42513368983957217,
+              "calibration_gap": -0.029603162610460088
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 374,
+              "mean_prediction": 0.5452631475499677,
+              "observed_win_rate": 0.5748663101604278,
+              "calibration_gap": 0.029603162610460032
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 117,
+              "mean_prediction": 0.6385534641438653,
+              "observed_win_rate": 0.6495726495726496,
+              "calibration_gap": 0.011019185428784328
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 15,
+              "mean_prediction": 0.727996013810984,
+              "observed_win_rate": 0.8,
+              "calibration_gap": 0.07200398618901604
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "training_start": "2013-01-19",
+          "training_end": "2022-12-17",
+          "training_fights": 4685,
+          "validation_start": "2023-01-14",
+          "validation_end": "2023-12-16",
+          "validation_fights": 504,
+          "evaluation_rows": 1008,
+          "accuracy": 0.5873015873015873,
+          "log_loss": 0.6655193058684592,
+          "brier_score": 0.23657955894507202,
+          "roc_auc": 0.632464096749811,
+          "calibration": [
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 17,
+              "mean_prediction": 0.26610385796416897,
+              "observed_win_rate": 0.17647058823529413,
+              "calibration_gap": -0.08963326972887484
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 129,
+              "mean_prediction": 0.36554077239567445,
+              "observed_win_rate": 0.3488372093023256,
+              "calibration_gap": -0.01670356309334886
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 358,
+              "mean_prediction": 0.4573664092349845,
+              "observed_win_rate": 0.44692737430167595,
+              "calibration_gap": -0.010439034933308555
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 358,
+              "mean_prediction": 0.5426335907650155,
+              "observed_win_rate": 0.553072625698324,
+              "calibration_gap": 0.010439034933308555
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 129,
+              "mean_prediction": 0.6344592276043255,
+              "observed_win_rate": 0.6511627906976745,
+              "calibration_gap": 0.016703563093348972
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 17,
+              "mean_prediction": 0.733896142035831,
+              "observed_win_rate": 0.8235294117647058,
+              "calibration_gap": 0.08963326972887486
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "training_start": "2014-01-04",
+          "training_end": "2023-12-16",
+          "training_fights": 4813,
+          "validation_start": "2024-01-13",
+          "validation_end": "2024-12-14",
+          "validation_fights": 513,
+          "evaluation_rows": 1026,
+          "accuracy": 0.5789473684210527,
+          "log_loss": 0.6658361184960667,
+          "brier_score": 0.23675057600942578,
+          "roc_auc": 0.6292344463063659,
+          "calibration": [
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 11,
+              "mean_prediction": 0.2721788151070831,
+              "observed_win_rate": 0.09090909090909091,
+              "calibration_gap": -0.18126972419799217
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 145,
+              "mean_prediction": 0.362628135472048,
+              "observed_win_rate": 0.3103448275862069,
+              "calibration_gap": -0.05228330788584107
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 357,
+              "mean_prediction": 0.45520579831999897,
+              "observed_win_rate": 0.47619047619047616,
+              "calibration_gap": 0.020984677870477197
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 357,
+              "mean_prediction": 0.5447942016800008,
+              "observed_win_rate": 0.5238095238095238,
+              "calibration_gap": -0.020984677870476975
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 145,
+              "mean_prediction": 0.6373718645279519,
+              "observed_win_rate": 0.6896551724137931,
+              "calibration_gap": 0.052283307885841235
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 11,
+              "mean_prediction": 0.7278211848929168,
+              "observed_win_rate": 0.9090909090909091,
+              "calibration_gap": 0.18126972419799225
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "training_start": "2015-01-03",
+          "training_end": "2024-12-14",
+          "training_fights": 4832,
+          "validation_start": "2025-01-11",
+          "validation_end": "2025-12-13",
+          "validation_fights": 515,
+          "evaluation_rows": 1030,
+          "accuracy": 0.6155339805825243,
+          "log_loss": 0.6536149288646206,
+          "brier_score": 0.23071147799025077,
+          "roc_auc": 0.6681723065321896,
+          "calibration": [
+            {
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "evaluation_rows": 36,
+              "mean_prediction": 0.26515490057532803,
+              "observed_win_rate": 0.25,
+              "calibration_gap": -0.015154900575328034
+            },
+            {
+              "lower_bound": 0.3,
+              "upper_bound": 0.4,
+              "evaluation_rows": 146,
+              "mean_prediction": 0.35668024023427847,
+              "observed_win_rate": 0.3082191780821918,
+              "calibration_gap": -0.048461062152086676
+            },
+            {
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "evaluation_rows": 331,
+              "mean_prediction": 0.4532084005628382,
+              "observed_win_rate": 0.43202416918429004,
+              "calibration_gap": -0.021184231378548135
+            },
+            {
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "evaluation_rows": 335,
+              "mean_prediction": 0.5462328937722406,
+              "observed_win_rate": 0.5671641791044776,
+              "calibration_gap": 0.020931285332236982
+            },
+            {
+              "lower_bound": 0.6,
+              "upper_bound": 0.7,
+              "evaluation_rows": 146,
+              "mean_prediction": 0.6433197597657215,
+              "observed_win_rate": 0.6917808219178082,
+              "calibration_gap": 0.048461062152086676
+            },
+            {
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "evaluation_rows": 36,
+              "mean_prediction": 0.734845099424672,
+              "observed_win_rate": 0.75,
+              "calibration_gap": 0.015154900575327979
+            }
+          ]
+        }
+      ],
+      "annual": {
+        "accuracy": {
+          "mean": 0.5872654207738451,
+          "std": 0.018605207205968255
+        },
+        "log_loss": {
+          "mean": 0.6692479122651233,
+          "std": 0.008328972200135957
+        },
+        "brier_score": {
+          "mean": 0.23832542519940897,
+          "std": 0.004022494216280326
+        },
+        "roc_auc": {
+          "mean": 0.6233938588576095,
+          "std": 0.023144592152032416
+        }
+      },
+      "distinct_validation_fights": 3485,
+      "pooled": {
+        "accuracy": 0.5870875179340028,
+        "log_loss": 0.6690905767796023,
+        "brier_score": 0.238251077380149,
+        "roc_auc": 0.6246595678548565,
+        "calibration": [
+          {
+            "lower_bound": 0.2,
+            "upper_bound": 0.3,
+            "evaluation_rows": 110,
+            "mean_prediction": 0.2695223818555447,
+            "observed_win_rate": 0.2,
+            "calibration_gap": -0.06952238185554471
+          },
+          {
+            "lower_bound": 0.3,
+            "upper_bound": 0.4,
+            "evaluation_rows": 867,
+            "mean_prediction": 0.36318672845409106,
+            "observed_win_rate": 0.35409457900807384,
+            "calibration_gap": -0.009092149446017217
+          },
+          {
+            "lower_bound": 0.4,
+            "upper_bound": 0.5,
+            "evaluation_rows": 2506,
+            "mean_prediction": 0.45444578073413505,
+            "observed_win_rate": 0.44253790901835593,
+            "calibration_gap": -0.011907871715779117
+          },
+          {
+            "lower_bound": 0.5,
+            "upper_bound": 0.6,
+            "evaluation_rows": 2510,
+            "mean_prediction": 0.545481622900501,
+            "observed_win_rate": 0.5573705179282868,
+            "calibration_gap": 0.011888895027785895
+          },
+          {
+            "lower_bound": 0.6,
+            "upper_bound": 0.7,
+            "evaluation_rows": 867,
+            "mean_prediction": 0.6368132715459089,
+            "observed_win_rate": 0.6459054209919262,
+            "calibration_gap": 0.009092149446017217
+          },
+          {
+            "lower_bound": 0.7,
+            "upper_bound": 0.8,
+            "evaluation_rows": 110,
+            "mean_prediction": 0.7304776181444551,
+            "observed_win_rate": 0.8,
+            "calibration_gap": 0.06952238185554493
+          }
+        ]
+      }
+    }
+  }
+}

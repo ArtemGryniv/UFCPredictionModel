@@ -39,7 +39,7 @@ CSV files and generated datasets are excluded from Git.
 
 ## Saved model and predictions
 
-Run `.venv/bin/python train_model.py` to train and write
+Run `.venv/bin/python train_model.py --legacy-csv` to rebuild the original serving model and write
 `artifacts/phase1-v1/pipeline.joblib` and `metadata.json`. Each run replaces
 these files. The metadata records feature order and units, dependency versions,
 dataset/artifact hashes, chronological split dates, metrics, calibration, and
@@ -144,7 +144,7 @@ docker compose up -d --wait db
 
 For an already populated database, start Docker and run
 `docker compose up -d --wait db`. Generate the model with
-`.venv/bin/python train_model.py` only if its artifacts are missing.
+`.venv/bin/python train_model.py --legacy-csv` only if its artifacts are missing.
 The offline fighter CLI still uses the JSON catalog.
 
 Start the local server:
@@ -497,3 +497,64 @@ It loaded 9,032 bouts through December 12, 2026. Of 142 rejected source rows,
 stats, 42 were empty placeholders and four were ambiguous historical stats.
 These totals include the original exclusions. The latest December 13 batch
 had 2,776 fighters. Earlier latest batches remain available as dated snapshots.
+
+## Phase 6.1 and 6.2 training and validation
+
+With PostgreSQL running and historical snapshots populated, run these from
+the project root. Neither command modifies the database or the serving model.
+
+```bash
+.venv/bin/python train_model.py
+.venv/bin/python -m training.walk_forward
+```
+
+The first command fits a logistic regression baseline. Its pipeline and
+metadata go in `artifacts/phase6-postgres-baseline/`. The second command
+writes `walk_forward.json` there, with per-year and pooled scores, annual
+means and standard deviations, and calibration by probability band. Each
+command records a hash of the ordered development rows. Compare the hashes
+before comparing runs if ingestion has updated historical records.
+
+### Training data
+
+`training/data.py` selects one row per decisive bout and joins both fighters
+to the required snapshot version on their exact event date. Missing snapshots
+stop training. Missing measurements remain null until the training-fold
+imputer is fitted. Debuts are retained. Results define the target only.
+The query excludes all bouts from January 1, 2026 onward.
+
+On the original import, all 8,345 pre-2026 rows matched the legacy CSV and
+the refitted model reproduced the serving model's probabilities within
+1e-12. The updated database adds eight UFC 1 bouts dated November 12, 1993.
+They change 29 later rows. All 8,353 database rows were cross-checked
+against a separate chronological calculation from raw appearances.
+
+The fixed April 22, 2023 split uses 6,967 fights for training and 1,386
+for development validation through 2025. Its accuracy was 58.95%, log loss
+0.66335 and Brier score 0.23549. The legacy report used a different evaluation
+period that extended into 2026. Some 2026 outcomes have therefore already
+contributed to previous project metrics. Use a prospective period for a
+strictly unseen final assessment.
+
+### Walk-forward comparison
+
+Each year from 2019 through 2025 gets its own fresh model trained only on
+earlier years. The rolling alternatives restrict training examples to the
+previous 1, 5 or 10 full years. Fighter statistics always use the full
+available history strictly before the bout, including earlier events in the
+validation year. Each fold fits preprocessing on its own training data.
+Mirroring happens after splitting. Both orientations of a bout remain together.
+
+Pooled results cover 3,485 distinct validation fights and 6,970 orientations
+per window. Annual standard deviations measure year-to-year variation in
+percentage points. They are not confidence intervals.
+
+| Training history | Pooled accuracy | Annual accuracy SD | Log loss | Brier | ROC-AUC |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Expanding | 58.85% | 1.64 | 0.66934 | 0.23836 | 0.62410 |
+| Previous year | 59.97% | 2.23 | 0.66827 | 0.23782 | 0.62747 |
+| Previous 5 years | 58.77% | 1.70 | 0.66767 | 0.23758 | 0.62788 |
+| Previous 10 years | 58.71% | 1.86 | 0.66909 | 0.23825 | 0.62466 |
+
+Window comparisons are for model selection only. No window is promoted
+automatically. The weekly updater continues to refresh data without training.

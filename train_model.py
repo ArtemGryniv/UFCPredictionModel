@@ -1,3 +1,4 @@
+import argparse
 import hashlib
 import json
 import platform
@@ -6,11 +7,6 @@ from importlib.metadata import version
 import joblib
 import numpy as np
 import pandas as pd
-
-from sklearn.impute import SimpleImputer
-from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import Pipeline
 
 from sklearn.metrics import (
     accuracy_score,
@@ -21,31 +17,41 @@ from sklearn.metrics import (
 
 from model_config import FEATURE_COLUMNS, MODEL_PATH, MODEL_VERSION, PROJECT_ROOT
 from predict import load_model, predict_matchup
+from database.connection import get_engine
+from features import FEATURE_VERSION
+from training.baseline import both_orders, fit_baseline, make_pipeline
+from training.data import HOLDOUT_START, dataset_hash, get_training_data
 
 
 def main():
-    # Load data
+    parser = argparse.ArgumentParser(description="Train a separate PostgreSQL baseline by default.")
+    parser.add_argument("--legacy-csv", action="store_true", help="Rebuild the original serving artifacts")
+    args = parser.parse_args()
 
-    data_path = PROJECT_ROOT / "data/processed/phase1_model_data.csv"
-
-    data = pd.read_csv(
-        data_path,
-        parse_dates=["DATE"]
-    )
-
-    data = data.sort_values(
-        ["DATE", "URL"]
-    ).reset_index(drop=True)
-
+    if args.legacy_csv:
+        data_path = PROJECT_ROOT / "data/processed/phase1_model_data.csv"
+        data = pd.read_csv(data_path, parse_dates=["DATE"]).sort_values(["DATE", "URL"])
+        cutoff_date = data.iloc[int(len(data) * 0.80)]["DATE"]
+        model_path = MODEL_PATH
+        model_version = MODEL_VERSION
+        source = {
+            "path": str(data_path.relative_to(PROJECT_ROOT)),
+            "sha256": hashlib.sha256(data_path.read_bytes()).hexdigest(),
+        }
+    else:
+        with get_engine().connect() as connection:
+            data = get_training_data(connection)
+        # Match the serving model's training interval for a like-for-like check.
+        cutoff_date = pd.Timestamp("2023-04-22")
+        model_version = "phase6-postgres-baseline"
+        model_path = PROJECT_ROOT / "artifacts" / model_version / "pipeline.joblib"
+        source = {
+            "source": "PostgreSQL historical snapshots",
+            "before": HOLDOUT_START.isoformat(),
+            "sha256": dataset_hash(data),
+        }
 
     feature_columns = list(FEATURE_COLUMNS)
-
-
-    # Chronologically split train/test data
-
-    split_position = int(len(data) * 0.80)
-    cutoff_date = data.iloc[split_position]["DATE"]
-
     train_data = data.loc[
         data["DATE"] < cutoff_date
     ].copy()
@@ -64,91 +70,14 @@ def main():
     print("Latest training date:", train_data["DATE"].max().date())
     print("Earliest test date:", test_data["DATE"].min().date())
 
-    X_train = train_data[feature_columns].reset_index(drop=True)
-    y_train = train_data["TARGET"].reset_index(drop=True)
-
     X_test = test_data[feature_columns].reset_index(drop=True)
-    y_test = test_data["TARGET"].reset_index(drop=True)
-
-
-
-    ########## Add mirrored training rows #############
-
-    # Every feature is Fighter A minus Fighter B.
-    # Swapping the fighters therefore changes every feature's sign.
-
-    X_train_mirrored = -X_train
-    y_train_mirrored = 1 - y_train
-
-    X_train_augmented = pd.concat(
-        [X_train, X_train_mirrored],
-        ignore_index=True
-    )
-
-    y_train_augmented = pd.concat(
-        [y_train, y_train_mirrored],
-        ignore_index=True
-    )
-
-    assert y_train_augmented.mean() == 0.5
-
-    print("\nOriginal training rows:", len(X_train))
-    print("Training rows after mirroring:", len(X_train_augmented))
-
-
-    # Logistic Regression Pipeline
-
-    model = Pipeline(
-        steps=[
-            (
-                "imputer",
-                SimpleImputer(strategy="median")
-            ),
-            (
-                "scaler",
-                StandardScaler()
-            ),
-            (
-                "classifier",
-                LogisticRegression(
-                    max_iter=2000,
-                    random_state=42
-                )
-            )
-        ]
-    )
-
-
-    # Train model
-    model.fit(
-        X_train_augmented,
-        y_train_augmented
-    )
+    model = fit_baseline(train_data)
+    X_test_evaluation, y_test_evaluation = both_orders(test_data)
 
     # Save all fitted preprocessing steps and the classifier together.
-    model_path = MODEL_PATH
     model_path.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(model, model_path)
     print("\nSaved trained pipeline to:", model_path)
-
-
-    ########## Create order-neutral test evaluation #############
-
-    # Evaluate every test fight in both orientations.
-    # This produces a perfectly balanced evaluation set.
-
-    X_test_mirrored = -X_test
-    y_test_mirrored = 1 - y_test
-
-    X_test_evaluation = pd.concat(
-        [X_test, X_test_mirrored],
-        ignore_index=True
-    )
-
-    y_test_evaluation = pd.concat(
-        [y_test, y_test_mirrored],
-        ignore_index=True
-    )
 
 
     # Make predictions
@@ -254,25 +183,8 @@ def main():
 
     ### Probabilistic win-rate-only baseline ###
 
-    win_rate_only_model = Pipeline(
-        steps=[
-            (
-                "imputer",
-                SimpleImputer(strategy="median")
-            ),
-            (
-                "scaler",
-                StandardScaler()
-            ),
-            (
-                "classifier",
-                LogisticRegression(
-                    max_iter=2000,
-                    random_state=42
-                )
-            )
-        ]
-    )
+    X_train_augmented, y_train_augmented = both_orders(train_data)
+    win_rate_only_model = make_pipeline()
 
     win_rate_only_model.fit(
         X_train_augmented[["PRIOR_WIN_RATE_DIFF"]],
@@ -423,8 +335,8 @@ def main():
             "calibration_gap": float(row["CALIBRATION_GAP"]),
         })
     metadata = {
-        "model_version": MODEL_VERSION,
-        "feature_version": "phase1-six-differences-v1",
+        "model_version": model_version,
+        "feature_version": FEATURE_VERSION,
         "feature_order": feature_columns,
         "feature_units": ["years", "inches", "inches", "fights", "fraction", "days"],
         "feature_direction": "fighter A minus fighter B",
@@ -434,8 +346,7 @@ def main():
             ["numpy", "pandas", "scipy", "scikit-learn", "joblib"]
         }},
         "dataset": {
-            "path": str(data_path.relative_to(PROJECT_ROOT)),
-            "sha256": hashlib.sha256(data_path.read_bytes()).hexdigest(),
+            **source,
             **date_range(data),
         },
         "artifact": {"file": model_path.name,
@@ -445,6 +356,7 @@ def main():
             "cutoff_date": cutoff_date.date().isoformat(),
             "train": date_range(train_data),
             "test": date_range(test_data),
+            "role": "legacy test" if args.legacy_csv else "development validation",
             "training_rows_after_mirroring": len(X_train_augmented),
         },
         "evaluation": {

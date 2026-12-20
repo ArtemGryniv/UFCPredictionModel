@@ -84,6 +84,15 @@ class DatabaseSnapshotTests(TemporaryDatabase):
                 label = cls.labels[row["profile_url"]]
                 cls.rows[label, row["as_of_date"]] = row
 
+    def test_training_pipeline_parity(self):
+        if __package__:
+            from .test_training import verify_baseline
+        else:
+            from test_training import verify_baseline
+
+        with self.engine.connect() as connection:
+            verify_baseline(connection)
+
     def test_counts_and_repeated_generation(self):
         self.assertEqual(self.report["historical"], 17617)
         self.assertEqual(self.report["latest"], 2743)
