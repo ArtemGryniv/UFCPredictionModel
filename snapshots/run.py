@@ -11,10 +11,14 @@ def run_snapshots(engine):
     with engine.begin() as connection:
         # Share the import lock so both queries see the same completed import.
         connection.execute(text("SELECT pg_advisory_xact_lock(67530809)"))
-        profiles = get_fighter_profiles(connection)
-        appearances = get_fighter_appearances(connection)
-        historical, latest = generate_snapshots(profiles, appearances)
-        counts = save_snapshots(connection, historical, latest)
+        return refresh_snapshots(connection)
+
+
+def refresh_snapshots(connection):
+    profiles = get_fighter_profiles(connection)
+    appearances = get_fighter_appearances(connection)
+    historical, latest = generate_snapshots(profiles, appearances)
+    counts = save_snapshots(connection, historical, latest)
 
     return {
         "historical": len(historical),

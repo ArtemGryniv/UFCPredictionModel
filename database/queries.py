@@ -1,8 +1,8 @@
-"""Read the two inputs to the snapshot calculation, keyed by database ID."""
+"""Read fighter history and serving snapshots from PostgreSQL."""
 import pandas as pd
-from sqlalchemy import select
+from sqlalchemy import and_, func, select
 
-from database.models import Bout, BoutFighter, Event, Fighter
+from database.models import Bout, BoutFighter, Event, FeatureSnapshot, Fighter, ImportRun
 
 
 def get_fighter_profiles(connection):
@@ -31,3 +31,37 @@ def get_fighter_appearances(connection):
     appearances["WIN"] = appearances["RESULT"].eq("WIN").astype(int)
     appearances["DECISIVE"] = appearances["RESULT"].isin(["WIN", "LOSS"]).astype(int)
     return appearances
+
+
+def published_revision():
+    # Only the automated job commits history and snapshots together.
+    return select(func.max(ImportRun.id)).where(
+        ImportRun.status == "COMPLETED",
+        ImportRun.source_hashes["github_commit"].as_string().is_not(None),
+    )
+
+
+def get_latest_snapshots(connection, feature_version):
+    # The batch date is one day after the last recorded bout. A per-fighter
+    # maximum could silently mix historical rows with a partial refresh.
+    last_event = (
+        select(func.max(Event.event_date))
+        .select_from(Event)
+        .join(Bout)
+        .scalar_subquery()
+    )
+    query = (
+        select(
+            Fighter.ufcstats_id, Fighter.name, Fighter.profile_url, FeatureSnapshot.__table__,
+            published_revision().scalar_subquery().label("revision"),
+        )
+        .select_from(Fighter)
+        .outerjoin(FeatureSnapshot, and_(
+            FeatureSnapshot.fighter_id == Fighter.id,
+            FeatureSnapshot.feature_version == feature_version,
+            FeatureSnapshot.as_of_date == last_event + 1,
+        ))
+        .where(Fighter.appearances.any())
+        .order_by(Fighter.ufcstats_id)
+    )
+    return connection.execute(query).mappings().all()

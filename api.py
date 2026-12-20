@@ -2,7 +2,9 @@
 FastAPI interface for current saved UFC predictor
 Run: python -m uvicorn api:app --reload
 """
-from contextlib import asynccontextmanager
+import asyncio
+import logging
+from contextlib import asynccontextmanager, suppress
 from datetime import date
 import hashlib
 import json
@@ -16,7 +18,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
-from fighters import FEATURE_VERSION, SNAPSHOT_PATH, FighterPredictor
+from sqlalchemy.exc import SQLAlchemyError
+
+from database.catalog import build_catalog_from_db
+from database.connection import get_engine
+from database.queries import published_revision
+from fighters import FEATURE_VERSION, FighterPredictor
 from model_config import FEATURE_COLUMNS, MODEL_PATH, MODEL_VERSION
 
 API_PREFIX = "/api/v1"
@@ -112,7 +119,51 @@ def fail(status, code, message):
     raise HTTPException(status_code=status, detail={"code": code, "message": message})
 
 
-def create_app(*, snapshot_path=SNAPSHOT_PATH, model_path=MODEL_PATH, metadata_path=None, allowed_origins=None):
+def load_database_catalog(*, current=None):
+    engine = get_engine()
+    try:
+        with engine.connect() as connection:
+            if current is not None and connection.scalar(published_revision()) == current.catalog["revision"]:
+                return None
+            return build_catalog_from_db(connection)
+    finally:
+        engine.dispose()
+
+
+def validate_predictor(predictor):
+    coverage = Coverage(**predictor.catalog)
+    if coverage.data_through >= coverage.feature_as_of:
+        raise ValueError("Snapshot must exclude results on or after feature_as_of.")
+    if not predictor.fighters or len(predictor.fighters) != len(predictor.catalog["fighters"]):
+        raise ValueError("Snapshot is empty or contains duplicate fighter IDs.")
+
+    for fighter in predictor.fighters.values():
+        Fighter.model_validate(fighter)
+    return coverage
+
+
+def refreshed_predictor(current):
+    catalog = load_database_catalog(current=current)
+    if catalog is None:
+        return current
+
+    candidate = FighterPredictor(catalog=catalog, model=current.model)
+    validate_predictor(candidate)
+    return candidate
+
+
+async def watch_updates(app, interval):
+    while True:
+        await asyncio.sleep(interval)
+        try:
+            # Swap one reference. In-flight requests keep their original predictor.
+            app.state.predictor = await asyncio.to_thread(refreshed_predictor, app.state.predictor)
+        except Exception:
+            logging.exception("Snapshot refresh failed. Keeping the previous catalog and retrying.")
+
+
+def create_app(*, snapshot_path=None, model_path=MODEL_PATH, metadata_path=None,
+               allowed_origins=None, refresh_seconds=60):
     model_path = Path(model_path)
     metadata_path = Path(metadata_path) if metadata_path is not None else model_path.with_name("metadata.json")
 
@@ -128,31 +179,38 @@ def create_app(*, snapshot_path=SNAPSHOT_PATH, model_path=MODEL_PATH, metadata_p
             if hashlib.sha256(model_path.read_bytes()).hexdigest() != metadata["artifact"]["sha256"]:
                 raise ValueError("Model artifact does not match metadata. Regenerate them together.")
             
-            predictor = FighterPredictor(snapshot_path, model_path=model_path)
-            coverage = Coverage(**predictor.catalog)
+            if snapshot_path is None:
+                catalog = load_database_catalog()
+                predictor = FighterPredictor(catalog=catalog, model_path=model_path)
+            else:
+                # Explicit offline fixture for tests. Never fall back on a failed DB read.
+                predictor = FighterPredictor(snapshot_path, model_path=model_path)
 
-            if coverage.data_through >= coverage.feature_as_of:
-                raise ValueError("Snapshot must exclude results on or after feature_as_of.")
-            if not predictor.fighters or len(predictor.fighters) != len(predictor.catalog["fighters"]):
-                raise ValueError("Snapshot is empty or contains duplicate fighter IDs.")
-            
-            for fighter in predictor.fighters.values():
-                Fighter.model_validate(fighter) # Validate the public evaluation response before declaring readiness
-            
+            coverage = validate_predictor(predictor)
             public_model = ModelResponse(**metadata, **coverage.model_dump())
 
+        except SQLAlchemyError as error:
+            raise RuntimeError(
+                "Unable to load PostgreSQL snapshots. Check Docker, .env and Alembic migrations."
+            ) from error
         except (OSError, ValueError, KeyError) as error:
             raise RuntimeError(
-                "Unable to load serving artifacts. Run train_model.py and fighters.py build; "
+                "Unable to load serving artifacts. "
                 f"check matching model, metadata, and snapshots. Cause: {error}"
             ) from error
         
         app.state.predictor = predictor
         app.state.model_info = public_model
-        app.state.coverage = coverage.model_dump()
+        watcher = None
+        if snapshot_path is None:
+            watcher = asyncio.create_task(watch_updates(app, refresh_seconds))
         try:
             yield
         finally:
+            if watcher is not None:
+                watcher.cancel()
+                with suppress(asyncio.CancelledError):
+                    await watcher
             app.state.predictor = None
             app.state.model_info = None
 
@@ -184,6 +242,9 @@ def create_app(*, snapshot_path=SNAPSHOT_PATH, model_path=MODEL_PATH, metadata_p
 
         return predictor
 
+    def coverage_for(predictor):
+        return Coverage(**predictor.catalog).model_dump()
+
     def fighter_by_id(predictor, fighter_id):
         fighter = predictor.fighters.get(fighter_id)
         if fighter is None:
@@ -193,16 +254,18 @@ def create_app(*, snapshot_path=SNAPSHOT_PATH, model_path=MODEL_PATH, metadata_p
 
     @app.get(API_PREFIX + "/health", response_model=HealthResponse)
     def health():
-        service()
-        return {"status": "ready", "model_version": MODEL_VERSION, **app.state.coverage}
+        predictor = service()
+        return {"status": "ready", "model_version": MODEL_VERSION, **coverage_for(predictor)}
 
     @app.get(API_PREFIX + "/fighters", response_model=SearchResponse)
     def search_fighters(query: Annotated[str, Query(max_length=100)] = "", limit: Annotated[int, Query(ge=1, le=100)] = 20):
-        return {"items": service().search(query, limit), **app.state.coverage}
+        predictor = service()
+        return {"items": predictor.search(query, limit), **coverage_for(predictor)}
 
     @app.get(API_PREFIX + "/fighters/{fighter_id}", response_model=FighterResponse)
     def fighter_details(fighter_id: FighterId):
-        return {"fighter": fighter_by_id(service(), fighter_id), **app.state.coverage}
+        predictor = service()
+        return {"fighter": fighter_by_id(predictor, fighter_id), **coverage_for(predictor)}
 
     @app.post(API_PREFIX + "/predictions", response_model=PredictionResponse)
     def predict(body: PredictionRequest):
@@ -221,8 +284,8 @@ def create_app(*, snapshot_path=SNAPSHOT_PATH, model_path=MODEL_PATH, metadata_p
 
     @app.get(API_PREFIX + "/models/current", response_model=ModelResponse)
     def current_model():
-        service()
-        return app.state.model_info
+        predictor = service()
+        return app.state.model_info.model_copy(update=coverage_for(predictor))
 
     return app
 

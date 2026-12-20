@@ -9,6 +9,16 @@ from ingestion.load import load_history
 from model_config import PROJECT_ROOT
 
 
+def import_history(connection, directory, errors, *, require_complete=False):
+    counts = load_history(connection, directory, errors, require_complete=require_complete)
+    connection.execute(text("SET CONSTRAINTS ALL IMMEDIATE"))
+    if counts["rows_inserted"]:
+        # Newly loaded tables can still have empty-table planner estimates.
+        connection.execute(text("ANALYZE fighters, events, bouts, bout_fighters, round_stats"))
+
+    return counts
+
+
 def run_import(engine, directory=PROJECT_ROOT / "data"):
     hashes = {}
     for path in sorted(directory.glob("ufc_*.csv")):
@@ -25,12 +35,7 @@ def run_import(engine, directory=PROJECT_ROOT / "data"):
         with engine.begin() as connection:
             # Serialize imports so the change counts use a consistent starting state.
             connection.execute(text("SELECT pg_advisory_xact_lock(67530809)"))
-            counts = load_history(connection, directory, errors)
-            connection.execute(text("SET CONSTRAINTS ALL IMMEDIATE"))
-            if counts["rows_inserted"]:
-                # Newly loaded tables can still have empty-table planner estimates.
-                connection.execute(text("ANALYZE fighters, events, bouts, bout_fighters, round_stats"))
-
+            counts = import_history(connection, directory, errors)
             counts["rows_rejected"] = len(errors)
             if errors:
                 connection.execute(insert(ImportErrorRecord).values(import_run_id=run_id), errors)

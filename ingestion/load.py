@@ -115,11 +115,14 @@ def round_rows(path, fights, bout_ids, fighter_ids, errors):
                 })
 
 
-def load_history(connection, directory, errors):
+def load_history(connection, directory, errors, *, require_complete=False):
+    def write(model, rows):
+        sync(connection, model, rows, counts, require_complete=require_complete)
+
     sources = read_sources(directory)
     counts = {"rows_inserted": 0, "rows_updated": 0}
-    sync(connection, Fighter, fighter_rows(sources["fighters"]), counts)
-    sync(connection, Event, event_rows(sources["events"]), counts)
+    write(Fighter, fighter_rows(sources["fighters"]))
+    write(Event, event_rows(sources["events"]))
 
     profiles = dict(connection.execute(select(Fighter.profile_url, Fighter.id)).all())
     fighter_ids = {}
@@ -150,12 +153,12 @@ def load_history(connection, directory, errors):
         else:
             valid.append(fight)
 
-    sync(connection, Bout, bout_rows(valid, event_ids), counts)
+    write(Bout, bout_rows(valid, event_ids))
     stored = dict(connection.execute(select(Bout.fight_url, Bout.id)).all())
     bout_ids = {fight["URL"]: stored[fight["URL"]] for fight in valid}
     participants = participant_rows(sources["appearances"], bout_ids, fighter_ids)
-    sync(connection, BoutFighter, participants, counts)
+    write(BoutFighter, participants)
 
     stats = round_rows(directory / "ufc_fight_stats.csv", fights, bout_ids, fighter_ids, errors)
-    sync(connection, RoundStats, stats, counts)
+    write(RoundStats, stats)
     return counts

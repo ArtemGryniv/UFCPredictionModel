@@ -121,13 +121,19 @@ def matchup_features(fighter_a, fighter_b):
 class FighterPredictor:
     # Load once, then search and predict without scanning raw history #
     
-    def __init__(self, snapshot_path=SNAPSHOT_PATH, *, model_path=MODEL_PATH):
-        self.catalog = json.loads(Path(snapshot_path).read_text())
+    def __init__(self, snapshot_path=None, *, catalog=None, model_path=MODEL_PATH, model=None):
+        if catalog is not None and snapshot_path is not None:
+            raise ValueError("Choose one fighter catalog source.")
+        if catalog is None:
+            path = SNAPSHOT_PATH if snapshot_path is None else Path(snapshot_path)
+            catalog = json.loads(path.read_text())
+
+        self.catalog = catalog
         if self.catalog["schema_version"] != 1 or self.catalog["feature_version"] != FEATURE_VERSION:
             raise ValueError("Unsupported fighter snapshot version.")
         
         self.fighters = {f["id"]: f for f in self.catalog["fighters"]}
-        self.model = load_model(model_path)
+        self.model = load_model(model_path) if model is None else model
 
     def search(self, query, limit=20):
         query = query.strip().casefold()

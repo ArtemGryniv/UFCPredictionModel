@@ -96,6 +96,8 @@ def resolve_fighter_identities(fighters, fights):
     """Keep the full roster separate from the profiles used for matchup joins."""
     fights = fights.copy()
     names = set(fights["FIGHTER_A"]) | set(fights["FIGHTER_B"])
+    # Preserve the full roster, but don't guess between unresolved namesakes.
+    names.difference_update(CORRECTIONS["unresolved_names"])
     profiles = fighters.loc[fighters["FIGHTER"].isin(names)].copy()
 
     for name, url in PROFILE_URLS.items():

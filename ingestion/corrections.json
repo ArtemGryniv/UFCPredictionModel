@@ -26,6 +26,8 @@
     "Victor Valenzuela": "http://ufcstats.com/fighter-details/078695e385ec2f57"
   },
 
+  "unresolved_names": ["Anthony Romero"],
+
   "missing_events": [
     {
       "EVENT": "UFC - Road to UFC 4.6",

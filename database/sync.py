@@ -5,7 +5,7 @@ from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert
 
 
-def sync(connection, model, rows, counts):
+def sync(connection, model, rows, counts, *, require_complete=False):
     """Compare by source ID or composite key. Never delete absent records."""
     table = model.__table__
     keys = ["ufcstats_id"] if "ufcstats_id" in table.c else list(table.primary_key.columns.keys())
@@ -36,6 +36,9 @@ def sync(connection, model, rows, counts):
         if len(batch) == 500:
             upsert(connection, table, keys, batch)
             batch = []
+
+    if require_complete and not current.keys() <= seen.keys():
+        raise ValueError(f"Export would omit existing {table.name} records")
 
     if batch:
         upsert(connection, table, keys, batch)

@@ -131,13 +131,21 @@ Use Python 3.12 and install the runtime dependencies:
 .venv/bin/python -m pip install -r requirements.txt
 ```
 
-The API requires the saved pipeline, its matching `metadata.json`, and generated
-fighter snapshots. If these are missing, prepare them first using the local CSVs:
+The API requires PostgreSQL, the saved pipeline and its matching
+`metadata.json`. Follow the local PostgreSQL setup below to configure
+`.env`. For a fresh database with the four CSV exports available, run
 
 ```bash
-.venv/bin/python train_model.py
-.venv/bin/python fighters.py build
+docker compose up -d --wait db
+.venv/bin/alembic upgrade head
+.venv/bin/python -m ingestion.run
+.venv/bin/python -m snapshots.run
 ```
+
+For an already populated database, start Docker and run
+`docker compose up -d --wait db`. Generate the model with
+`.venv/bin/python train_model.py` only if its artifacts are missing.
+The offline fighter CLI still uses the JSON catalog.
 
 Start the local server:
 
@@ -170,11 +178,18 @@ Endpoints:
 - `GET /api/v1/models/current`: measured evaluation, split dates, feature order,
   dependency versions, and saved-model verification results.
 
-The server loads the model, metadata, and snapshots once per process at startup,
-checks the model hash and compatible feature versions, and refuses startup if
-required artifacts are missing or inconsistent. Requests do not train or read
-source CSVs. Restart the server after rebuilding artifacts. Training cutoff and
-snapshot coverage are separate: newer fighter histories do not imply retraining.
+At startup each FastAPI worker checks the saved model and metadata, then
+loads the current feature version for the day after the latest recorded bout.
+One query retrieves all fighters with appearances and their matching snapshots.
+If the database is unavailable or the batch is incomplete, startup fails.
+The server closes its database connections once it has loaded the catalog.
+
+Search, details, predictions and health checks use memory only. Health reports
+the loaded snapshot dates. Each worker checks PostgreSQL for a newly published
+GitHub update every 60 seconds in the background. It validates the new catalog
+before swapping it into memory and keeps the existing catalog if refresh fails.
+Requests never query PostgreSQL. Restart workers after a manual, separate
+snapshot rebuild. The trained model stays unchanged.
 
 Errors return `detail.code` and `detail.message`: unknown IDs use 404; invalid
 requests, identical fighters, and insufficient history use 422. Readiness returns
@@ -186,7 +201,7 @@ Local React origins `http://localhost:5173` and `http://127.0.0.1:5173` are allo
 by default. Set `CORS_ORIGINS` to a comma-separated list of exact origins for
 another environment (or empty to disable cross-origin access). The local frontend uses a Vite proxy.
 
-Install test dependencies and run all checks:
+Install test dependencies and run the Python tests that do not require PostgreSQL.
 
 ```bash
 .venv/bin/python -m pip install -r requirements-dev.txt
@@ -227,7 +242,7 @@ npm run test:e2e
 
 Vitest covers formatting, missing values, search interactions and stale responses.
 Playwright starts isolated Vite and FastAPI processes on ports 5187 and 8137
-using the repository's .venv/bin/python. It compares displayed probabilities to
+using the repository's .venv/bin/python and the populated local PostgreSQL database. It compares displayed probabilities to
 the HTTP response, checks swaps, navigation, error recovery and horizontal fit,
 and writes search, result and metrics screenshots under test-results/.
 The Chromium viewport checks cover 375×667, 430×932, 768×1024, 1280×720,
@@ -262,7 +277,7 @@ cross-browser compatibility.
 
 ## Local PostgreSQL setup
 
-The database runs in Docker. FastAPI still uses its existing files. The initial
+The database runs in Docker. The initial
 migration creates empty tables and does not import the CSVs.
 
 On a fresh checkout, install the Python requirements in your virtual environment.
@@ -322,7 +337,7 @@ After applying the migrations, run the following from the project root.
 The command reads the four UFC CSVs under `data/`. It shares event corrections,
 fighter matching and appearance preparation with `inspect_data.py`. It keeps the
 full roster in PostgreSQL and uses the matched profiles to identify participants.
-The API still uses its existing snapshots. The training export is unchanged.
+The training export is unchanged.
 
 Each run records source hashes and insert, update and rejection counts in
 `import_runs`. Repeating a successful import with the same inputs leaves history
@@ -341,7 +356,7 @@ Missing events are added only when the source lacks their URL. The cleaning
 and import commands read the file at startup. Rerun the relevant command
 after editing it.
 
-### Current CSV snapshot
+### Original training CSV snapshot
 
 | Table | Rows |
 | --- | ---: |
@@ -377,8 +392,8 @@ ORDER BY source_file, source_row;
 
 ## PostgreSQL feature snapshots
 
-After importing history, run the following from the project root. Repeat it
-after each successful import or whenever you need to refresh the features.
+After the original manual import, run this command from the project root.
+The weekly updater runs this step automatically inside its transaction.
 
 ```bash
 .venv/bin/python -m snapshots.run
@@ -401,10 +416,10 @@ command runs independently of CSV files, the saved model and FastAPI.
   latest cutoff may have rows for fighters who did not fight on that date.
   Join against event appearances when selecting fight-day training rows.
 
-The current import produces 17,617 fighter-date rows and 2,743 latest rows
+The original import produces 17,617 fighter-date rows and 2,743 latest rows
 as of August 30, 2026. The seven excluded bouts affect seven latest records
 and three subsequent fight-day records compared with the CSV history.
-FastAPI continues to use its existing JSON catalog.
+These differences also affect the API. Restart FastAPI after regenerating snapshots.
 
 To view the latest snapshots in TablePlus, run this query.
 
@@ -419,3 +434,66 @@ JOIN fighters f ON f.id = s.fighter_id
 WHERE s.as_of_date = (SELECT max(as_of_date) FROM current_version)
 ORDER BY f.name, f.id;
 ```
+
+## Saturday GitHub updates
+
+Run the initial historical import and snapshot generation once before enabling
+updates. The scheduled job reads the public Greco1899 repository. It checks
+the current GitHub commit, then downloads all four CSVs from that exact
+revision only when the commit changes. The temporary downloads are removed
+after the run. Files in `data/`, the original offline JSON, and the saved model
+stay unchanged. PostgreSQL holds the live history and API snapshots.
+
+### macOS setup and operation
+
+Run these commands from the checkout with Docker Desktop running. Install the
+per-user LaunchAgent once. Keep the checkout and its virtual environment in
+place. The job runs on Saturdays at 11:55 p.m. in the Mac's local time zone.
+
+```bash
+.venv/bin/python -m ingestion.schedule
+launchctl print "gui/$(id -u)/local.ufcprediction.weekly"
+tail -n 30 ~/Library/Logs/local.ufcprediction.weekly.log
+```
+
+The job starts the Compose database and waits for its health check. The Mac
+must be logged in with Docker Desktop available and have internet access.
+If asleep at the scheduled time, launchd can run the job on wake. An upstream
+update published after the check waits until the following Saturday. To run a
+check immediately, use `.venv/bin/python -m ingestion.weekly`. With PostgreSQL
+already running, use `.venv/bin/python -m ingestion.update --force` to retry the
+same revision after a correction. No automatic model training occurs.
+
+To disable the job, run
+`launchctl bootout "gui/$(id -u)/local.ufcprediction.weekly"` and move
+`~/Library/LaunchAgents/local.ufcprediction.weekly.plist` out of LaunchAgents
+before logging in again.
+
+### Validation and recovery
+
+The importer checks headers, row widths, IDs, previously imported keys and
+round coverage. Known missing profiles and historical stat gaps are logged.
+Anthony Romero is listed in `unresolved_names` because the export has two
+profiles and no verified fighter ID in the fight results. Remove that entry
+when the correct identity is established and add a profile mapping before
+reprocessing. Future unknown duplicate identities stop the update for review.
+
+History, generated snapshots and the completed revision are committed together.
+A failed update leaves the last successful revision active. Check the job log
+for network or Docker errors and inspect `import_errors` for row details. A
+failed revision remains eligible for retry. No changes produce no new run row.
+
+```sql
+SELECT id, status, finished_at, source_hashes ->> 'github_commit' AS github_commit,
+       rows_inserted, rows_updated, rows_rejected
+FROM import_runs
+ORDER BY id DESC
+LIMIT 10;
+```
+
+The first scheduled-job test used commit `32a944381ee622963a979cc40fa6a9c12d401f4e`.
+It loaded 9,032 bouts through December 12, 2026. Of 142 rejected source rows,
+18 were bouts without a confirmed profile for both fighters, 78 were their
+stats, 42 were empty placeholders and four were ambiguous historical stats.
+These totals include the original exclusions. The latest December 13 batch
+had 2,776 fighters. Earlier latest batches remain available as dated snapshots.
