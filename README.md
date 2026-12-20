@@ -593,3 +593,31 @@ suffered, takedowns faced and conceded, and opponent control time.
 These are post-fight observations. Only use rows from strictly earlier dates
 when generating pre-fight features. The aggregation reads the original
 `round_stats` table and creates no permanent table or v2 snapshots.
+
+## Phase 6.3.4 pre-fight striking and grappling
+
+```python
+import pandas as pd
+from database.connection import get_engine
+from training.aggregation import build_fighter_bout_stats
+from training.performance import build_performance_history, performance_rates
+
+with get_engine().connect() as connection:
+    bouts = build_fighter_bout_stats(connection)
+
+cutoff = bouts["event_date"].max() + pd.Timedelta(days=1)
+history = build_performance_history(bouts, as_of=cutoff)
+rates = performance_rates(history)
+```
+
+Omit `as_of` for fight dates only. With a cutoff, the function excludes bouts
+on and after that date and adds a cutoff row for each fighter seen before it.
+Both frames use `fighter_id` and `as_of_date` as their keys. A fighter with
+multiple bouts on a date has one pre-day record. Every appearance, including
+draws and no-contests, contributes its observed performance to later dates.
+
+The history frame supplies the 20 counts and durations for later snapshot
+assembly. The rates frame previews the 17 unsmoothed PostgreSQL outputs.
+A zero denominator produces a missing rate. A round without control clocks
+can still contribute strikes and takedowns. Neither function writes to the
+database. Keep generated rates out of snapshot inserts.
