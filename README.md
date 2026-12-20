@@ -564,3 +564,32 @@ automatically. The weekly updater continues to refresh data without training.
 See the [Phase 6.3.2 schema and feature definitions](docs/feature-snapshots-v2.md)
 for the 40 candidate features, supporting totals, exposure rules and migration
 notes. The existing model, serving catalog and scheduled writer still use v1.
+
+## Phase 6.3.3 fighter-bout aggregation
+
+With PostgreSQL running, build an in-memory DataFrame from the imported history.
+
+```python
+from database.connection import get_engine
+from training.aggregation import build_fighter_bout_stats
+
+with get_engine().connect() as connection:
+    fighter_bout_stats = build_fighter_bout_stats(connection)
+```
+
+Each row represents one fighter in one bout. The unique key is
+`(bout_id, fighter_id)`. The `fight_id` field contains the UFCStats identifier.
+Draws, no-contests and appearances with no measurements remain in the frame.
+Opponent totals include significant strikes faced and absorbed, knockdowns
+suffered, takedowns faced and conceded, and opponent control time.
+
+- `fight_seconds` includes every completed round and the elapsed final round.
+- `stats_seconds` includes rounds with complete non-control counts for both
+  fighters. Missing or one-sided rounds contribute no measurements for either side.
+- `control_measured_seconds` covers the subset with both control clocks present.
+- `measured_rounds` and `control_measured_rounds` count those two sets of rounds.
+  Totals without observations stay null. Measured zeros stay zero.
+
+These are post-fight observations. Only use rows from strictly earlier dates
+when generating pre-fight features. The aggregation reads the original
+`round_stats` table and creates no permanent table or v2 snapshots.

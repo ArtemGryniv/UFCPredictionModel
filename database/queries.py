@@ -2,7 +2,7 @@
 import pandas as pd
 from sqlalchemy import and_, func, select
 
-from database.models import Bout, BoutFighter, Event, FeatureSnapshot, Fighter, ImportRun
+from database.models import Bout, BoutFighter, Event, FeatureSnapshot, Fighter, ImportRun, RoundStats
 
 
 def get_fighter_profiles(connection):
@@ -71,3 +71,27 @@ def get_latest_snapshots(connection, feature_version):
         .order_by(Fighter.ufcstats_id)
     )
     return connection.execute(query).mappings().all()
+
+
+def get_bout_rounds(connection):
+    """Yield consecutive rows per bout, including participants without recorded rounds."""
+    measurements = [column for column in RoundStats.__table__.columns if not column.primary_key]
+    query = (
+        select(
+            Bout.id.label("bout_id"), Bout.ufcstats_id.label("fight_id"),
+            Bout.event_id, Event.event_date, Bout.weight_class, Bout.outcome_type,
+            Bout.method, Bout.time_format, Bout.ending_round, Bout.ending_time_seconds,
+            BoutFighter.fighter_id, BoutFighter.side, BoutFighter.result,
+            RoundStats.round_number, *measurements,
+        )
+        .select_from(Bout)
+        .join(Event, Event.id == Bout.event_id)
+        .join(BoutFighter, BoutFighter.bout_id == Bout.id)
+        .outerjoin(RoundStats, and_(
+            RoundStats.bout_id == BoutFighter.bout_id,
+            RoundStats.fighter_id == BoutFighter.fighter_id,
+        ))
+        .order_by(Event.event_date, Bout.id, BoutFighter.side, RoundStats.round_number)
+    )
+    with connection.execute(query.execution_options(yield_per=1000)) as result:
+        yield from result.mappings()
