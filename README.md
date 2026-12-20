@@ -558,3 +558,9 @@ percentage points. They are not confidence intervals.
 
 Window comparisons are for model selection only. No window is promoted
 automatically. The weekly updater continues to refresh data without training.
+
+## Expanded snapshot design
+
+See the [Phase 6.3.2 schema and feature definitions](docs/feature-snapshots-v2.md)
+for the 40 candidate features, supporting totals, exposure rules and migration
+notes. The existing model, serving catalog and scheduled writer still use v1.

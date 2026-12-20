@@ -1,4 +1,5 @@
 """Shared PostgreSQL batch writes for history and snapshots."""
+from itertools import chain
 from operator import itemgetter
 
 from sqlalchemy import func, select
@@ -10,13 +11,21 @@ def sync(connection, model, rows, counts, *, require_complete=False):
     table = model.__table__
     keys = ["ufcstats_id"] if "ufcstats_id" in table.c else list(table.primary_key.columns.keys())
     identity = itemgetter(*keys)
+    # Read only fields supplied by this writer. In particular, v1 snapshot
+    # generation needs neither expanded inputs nor generated columns.
+    rows = iter(rows)
+    first = next(rows, None)
+    columns = list(first) if first is not None else keys
     current = {}
-    for stored in connection.execute(select(table)).mappings():
+    query = select(*(table.c[name] for name in columns))
+    for stored in connection.execute(query).mappings():
         current[identity(stored)] = stored
 
     seen = {}
     batch = []
-    for row in rows:
+    for row in chain([first] if first is not None else [], rows):
+        if row.keys() != first.keys():
+            raise ValueError(f"Inconsistent fields in {table.name} batch")
         key = identity(row)
         if key in seen:
             if seen[key] != row:

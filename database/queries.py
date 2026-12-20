@@ -52,7 +52,13 @@ def get_latest_snapshots(connection, feature_version):
     )
     query = (
         select(
-            Fighter.ufcstats_id, Fighter.name, Fighter.profile_url, FeatureSnapshot.__table__,
+            Fighter.ufcstats_id, Fighter.name, Fighter.profile_url,
+            FeatureSnapshot.as_of_date, FeatureSnapshot.data_through,
+            FeatureSnapshot.age_years, FeatureSnapshot.height_inches, FeatureSnapshot.reach_inches,
+            FeatureSnapshot.prior_fights, FeatureSnapshot.prior_wins, FeatureSnapshot.prior_losses,
+            FeatureSnapshot.prior_win_rate, FeatureSnapshot.last_fight_date,
+            FeatureSnapshot.days_since_last_fight, FeatureSnapshot.prediction_eligible,
+            FeatureSnapshot.data_quality_flags,
             published_revision().scalar_subquery().label("revision"),
         )
         .select_from(Fighter)

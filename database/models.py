@@ -2,7 +2,7 @@
 from datetime import date, datetime
 
 from sqlalchemy import (
-    BigInteger, CheckConstraint, DateTime, ForeignKey, ForeignKeyConstraint, Identity,
+    BigInteger, CheckConstraint, Computed, DateTime, ForeignKey, ForeignKeyConstraint, Identity,
     Index, MetaData, String, UniqueConstraint, func, text,
 )
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
@@ -198,6 +198,17 @@ class RoundStats(Base):
     )
 
 
+EXPANDED_VERSION = "phase6-expanded-v2"
+
+
+def expanded_value(expression):
+    """Only expanded snapshots materialize raw rates. Earlier versions stay unchanged."""
+    return mapped_column(Computed(
+        f"CASE WHEN feature_version = '{EXPANDED_VERSION}' THEN {expression} END",
+        persisted=True,
+    ))
+
+
 class FeatureSnapshot(Base):
     __tablename__ = "feature_snapshots"
 
@@ -218,6 +229,149 @@ class FeatureSnapshot(Base):
     data_quality_flags: Mapped[list[str]] = mapped_column(ARRAY(String), server_default="{}")
     created_at: Mapped[datetime] = timestamp()
 
+    # Experience
+    prior_appearances: Mapped[int | None]
+    fight_seconds: Mapped[int | None]
+    stats_seconds: Mapped[int | None]
+
+    # Significant strikes
+    sig_strikes_landed: Mapped[int | None]
+    sig_strikes_attempted: Mapped[int | None]
+    sig_strikes_absorbed: Mapped[int | None]
+    sig_strikes_faced: Mapped[int | None]
+    head_landed: Mapped[int | None]
+    head_attempted: Mapped[int | None]
+    knockdowns: Mapped[int | None]
+    knockdowns_suffered: Mapped[int | None]
+
+    # Grappling
+    takedowns_landed: Mapped[int | None]
+    takedowns_attempted: Mapped[int | None]
+    takedowns_conceded: Mapped[int | None]
+    takedowns_faced: Mapped[int | None]
+    control_seconds: Mapped[int | None]
+    opponent_control_seconds: Mapped[int | None]
+    control_measured_seconds: Mapped[int | None]
+    submission_attempts: Mapped[int | None]
+    reversals: Mapped[int | None]
+
+    # Recent form
+    last_3_wins: Mapped[int | None]
+    last_5_wins: Mapped[int | None]
+    win_streak: Mapped[int | None]
+    loss_streak: Mapped[int | None]
+    last_3_stats_seconds: Mapped[int | None]
+    last_3_sig_landed: Mapped[int | None]
+    last_3_sig_absorbed: Mapped[int | None]
+    last_3_takedowns_faced: Mapped[int | None]
+    last_3_takedowns_conceded: Mapped[int | None]
+    fights_last_365_days: Mapped[int | None]
+
+    # Finish counts
+    ko_wins: Mapped[int | None]
+    submission_wins: Mapped[int | None]
+    ko_losses: Mapped[int | None]
+    submission_losses: Mapped[int | None]
+    doctor_stoppage_wins: Mapped[int | None]
+    doctor_stoppage_losses: Mapped[int | None]
+
+    # Pre-fight ratings
+    elo_rating: Mapped[float | None]
+    opponent_elo_sum: Mapped[float | None]
+    rated_opponents: Mapped[int | None]
+
+    # Stored generated columns. Write only the supporting totals above.
+    age_squared_centered: Mapped[float | None] = expanded_value(
+        "(age_years - 30) * (age_years - 30)"
+    )
+    octagon_minutes: Mapped[float | None] = expanded_value(
+        "fight_seconds / 60.0"
+    )
+    sig_strikes_landed_per_min: Mapped[float | None] = expanded_value(
+        "(60.0 * (sig_strikes_landed))::double precision / NULLIF(stats_seconds, 0)"
+    )
+    sig_strikes_absorbed_per_min: Mapped[float | None] = expanded_value(
+        "(60.0 * (sig_strikes_absorbed))::double precision / NULLIF(stats_seconds, 0)"
+    )
+    sig_strike_differential: Mapped[float | None] = expanded_value(
+        "(60.0 * (sig_strikes_landed - sig_strikes_absorbed))::double precision / NULLIF(stats_seconds, 0)"
+    )
+    sig_strike_accuracy: Mapped[float | None] = expanded_value(
+        "(sig_strikes_landed)::double precision / NULLIF(sig_strikes_attempted, 0)"
+    )
+    sig_strike_defense: Mapped[float | None] = expanded_value(
+        "(sig_strikes_faced - sig_strikes_absorbed)::double precision / NULLIF(sig_strikes_faced, 0)"
+    )
+    knockdowns_per_15: Mapped[float | None] = expanded_value(
+        "(900.0 * (knockdowns))::double precision / NULLIF(stats_seconds, 0)"
+    )
+    knockdowns_suffered_per_15: Mapped[float | None] = expanded_value(
+        "(900.0 * (knockdowns_suffered))::double precision / NULLIF(stats_seconds, 0)"
+    )
+    sig_strikes_attempted_per_min: Mapped[float | None] = expanded_value(
+        "(60.0 * (sig_strikes_attempted))::double precision / NULLIF(stats_seconds, 0)"
+    )
+    head_strike_accuracy: Mapped[float | None] = expanded_value(
+        "(head_landed)::double precision / NULLIF(head_attempted, 0)"
+    )
+    takedowns_per_15: Mapped[float | None] = expanded_value(
+        "(900.0 * (takedowns_landed))::double precision / NULLIF(stats_seconds, 0)"
+    )
+    takedown_attempts_per_15: Mapped[float | None] = expanded_value(
+        "(900.0 * (takedowns_attempted))::double precision / NULLIF(stats_seconds, 0)"
+    )
+    takedown_accuracy: Mapped[float | None] = expanded_value(
+        "(takedowns_landed)::double precision / NULLIF(takedowns_attempted, 0)"
+    )
+    takedown_defense: Mapped[float | None] = expanded_value(
+        "(takedowns_faced - takedowns_conceded)::double precision / NULLIF(takedowns_faced, 0)"
+    )
+    control_fraction: Mapped[float | None] = expanded_value(
+        "(control_seconds)::double precision / NULLIF(control_measured_seconds, 0)"
+    )
+    control_differential: Mapped[float | None] = expanded_value(
+        "(control_seconds - opponent_control_seconds)::double precision / NULLIF(control_measured_seconds, 0)"
+    )
+    submission_attempts_per_15: Mapped[float | None] = expanded_value(
+        "(900.0 * (submission_attempts))::double precision / NULLIF(stats_seconds, 0)"
+    )
+    reversals_per_15: Mapped[float | None] = expanded_value(
+        "(900.0 * (reversals))::double precision / NULLIF(stats_seconds, 0)"
+    )
+    last_3_win_rate: Mapped[float | None] = expanded_value(
+        "(last_3_wins)::double precision / NULLIF(LEAST(prior_fights, 3), 0)"
+    )
+    last_5_win_rate: Mapped[float | None] = expanded_value(
+        "(last_5_wins)::double precision / NULLIF(LEAST(prior_fights, 5), 0)"
+    )
+    last_3_sig_differential: Mapped[float | None] = expanded_value(
+        "(60.0 * (last_3_sig_landed - last_3_sig_absorbed))::double precision / NULLIF(last_3_stats_seconds, 0)"
+    )
+    last_3_takedown_defense: Mapped[float | None] = expanded_value(
+        "(last_3_takedowns_faced - last_3_takedowns_conceded)::double precision / NULLIF(last_3_takedowns_faced, 0)"
+    )
+    ko_win_rate: Mapped[float | None] = expanded_value(
+        "(ko_wins)::double precision / NULLIF(prior_fights, 0)"
+    )
+    submission_win_rate: Mapped[float | None] = expanded_value(
+        "(submission_wins)::double precision / NULLIF(prior_fights, 0)"
+    )
+    finish_rate: Mapped[float | None] = expanded_value(
+        "(ko_wins + submission_wins)::double precision / NULLIF(prior_fights, 0)"
+    )
+    ko_loss_rate: Mapped[float | None] = expanded_value(
+        "(ko_losses)::double precision / NULLIF(prior_fights, 0)"
+    )
+    submission_loss_rate: Mapped[float | None] = expanded_value(
+        "(submission_losses)::double precision / NULLIF(prior_fights, 0)"
+    )
+    avg_fight_seconds: Mapped[float | None] = expanded_value(
+        "(fight_seconds)::double precision / NULLIF(prior_appearances, 0)"
+    )
+    avg_opponent_elo: Mapped[float | None] = expanded_value(
+        "(opponent_elo_sum)::double precision / NULLIF(rated_opponents, 0)"
+    )
+
     fighter: Mapped[Fighter] = relationship(back_populates="snapshots")
 
     __table_args__ = (
@@ -237,6 +391,104 @@ class FeatureSnapshot(Base):
             name="inactivity",
         ),
         CheckConstraint("age_years > 0 AND height_inches > 0 AND reach_inches > 0", name="measurements"),
+        CheckConstraint(
+            "num_nonnulls(prior_appearances, fight_seconds, stats_seconds, sig_strikes_landed, "
+            "sig_strikes_attempted, sig_strikes_absorbed, sig_strikes_faced, head_landed, "
+            "head_attempted, knockdowns, knockdowns_suffered, takedowns_landed, "
+            "takedowns_attempted, takedowns_conceded, takedowns_faced, control_seconds, "
+            "opponent_control_seconds, control_measured_seconds, submission_attempts, reversals, "
+            "last_3_wins, last_5_wins, win_streak, loss_streak, last_3_stats_seconds, "
+            "last_3_sig_landed, last_3_sig_absorbed, last_3_takedowns_faced, "
+            "last_3_takedowns_conceded, fights_last_365_days, ko_wins, submission_wins, "
+            "ko_losses, submission_losses, doctor_stoppage_wins, doctor_stoppage_losses, "
+            "elo_rating, opponent_elo_sum, rated_opponents)"
+            f" = CASE WHEN feature_version = '{EXPANDED_VERSION}' THEN 39 ELSE 0 END",
+            name="v2_inputs",
+        ),
+        CheckConstraint(
+            "prior_appearances >= prior_fights AND stats_seconds <= fight_seconds AND "
+            "((prior_fights = 0) OR abs(prior_win_rate - prior_wins::float8 / NULLIF(prior_fights, 0)) < 1e-12 "
+            "OR prior_appearances IS NULL) AND "
+            "control_measured_seconds <= stats_seconds AND last_3_stats_seconds <= stats_seconds "
+            "AND fights_last_365_days <= prior_appearances AND (prior_appearances = 0) = "
+            "(fight_seconds = 0) AND (prior_appearances = 0) = (last_fight_date IS NULL)",
+            name="v2_exposure",
+        ),
+        CheckConstraint(
+            "sig_strikes_landed <= sig_strikes_attempted AND sig_strikes_absorbed <= "
+            "sig_strikes_faced AND head_landed <= head_attempted AND head_landed <= "
+            "sig_strikes_landed AND head_attempted <= sig_strikes_attempted AND "
+            "last_3_sig_landed <= sig_strikes_landed AND last_3_sig_absorbed <= "
+            "sig_strikes_absorbed",
+            name="v2_striking",
+        ),
+        CheckConstraint(
+            "takedowns_landed <= takedowns_attempted AND takedowns_conceded <= takedowns_faced "
+            "AND control_seconds + opponent_control_seconds <= control_measured_seconds AND "
+            "last_3_takedowns_conceded <= last_3_takedowns_faced AND last_3_takedowns_conceded "
+            "<= takedowns_conceded AND last_3_takedowns_faced <= takedowns_faced",
+            name="v2_grappling",
+        ),
+        CheckConstraint(
+            "last_3_wins <= LEAST(3, prior_wins) AND last_5_wins <= LEAST(5, prior_wins) AND "
+            "last_3_wins <= last_5_wins AND last_5_wins - last_3_wins <= 2 AND LEAST(3, "
+            "prior_fights) - last_3_wins <= prior_losses AND LEAST(5, prior_fights) - "
+            "last_5_wins <= prior_losses AND win_streak <= prior_wins AND loss_streak <= "
+            "prior_losses AND (win_streak = 0 OR loss_streak = 0)",
+            name="v2_form",
+        ),
+        CheckConstraint(
+            "ko_wins + submission_wins + doctor_stoppage_wins <= prior_wins AND ko_losses + "
+            "submission_losses + doctor_stoppage_losses <= prior_losses",
+            name="v2_finishes",
+        ),
+        CheckConstraint(
+            "rated_opponents <= prior_appearances AND (rated_opponents > 0 OR opponent_elo_sum = "
+            "0) AND abs(elo_rating) < 'Infinity'::float8 AND abs(opponent_elo_sum) < "
+            "'Infinity'::float8 AND (prior_appearances > 0 OR elo_rating = 1500)",
+            name="v2_ratings",
+        ),
+        CheckConstraint(
+            "prior_appearances >= 0 AND fight_seconds >= 0 AND stats_seconds >= 0",
+            name="v2_experience_counts",
+        ),
+        CheckConstraint(
+            "sig_strikes_landed >= 0 AND sig_strikes_attempted >= 0 AND sig_strikes_absorbed >= "
+            "0 AND sig_strikes_faced >= 0 AND head_landed >= 0 AND head_attempted >= 0 AND "
+            "knockdowns >= 0 AND knockdowns_suffered >= 0",
+            name="v2_significant_counts",
+        ),
+        CheckConstraint(
+            "takedowns_landed >= 0 AND takedowns_attempted >= 0 AND takedowns_conceded >= 0 AND "
+            "takedowns_faced >= 0 AND control_seconds >= 0 AND opponent_control_seconds >= 0 AND "
+            "control_measured_seconds >= 0 AND submission_attempts >= 0 AND reversals >= 0",
+            name="v2_grappling_counts",
+        ),
+        CheckConstraint(
+            "last_3_wins >= 0 AND last_5_wins >= 0 AND win_streak >= 0 AND loss_streak >= 0 AND "
+            "last_3_stats_seconds >= 0 AND last_3_sig_landed >= 0 AND last_3_sig_absorbed >= 0 "
+            "AND last_3_takedowns_faced >= 0 AND last_3_takedowns_conceded >= 0 AND "
+            "fights_last_365_days >= 0",
+            name="v2_recent_counts",
+        ),
+        CheckConstraint(
+            "ko_wins >= 0 AND submission_wins >= 0 AND ko_losses >= 0 AND submission_losses >= 0 "
+            "AND doctor_stoppage_wins >= 0 AND doctor_stoppage_losses >= 0",
+            name="v2_finish_counts",
+        ),
+        CheckConstraint(
+            "rated_opponents >= 0",
+            name="v2_rating_counts",
+        ),
+        CheckConstraint(
+            "(stats_seconds > 0 OR (sig_strikes_landed = 0 AND sig_strikes_attempted = 0 AND "
+            "sig_strikes_absorbed = 0 AND sig_strikes_faced = 0 AND head_landed = 0 AND "
+            "head_attempted = 0 AND knockdowns = 0 AND knockdowns_suffered = 0 AND "
+            "takedowns_attempted = 0 AND takedowns_faced = 0 AND submission_attempts = 0 AND "
+            "reversals = 0)) AND (last_3_stats_seconds > 0 OR (last_3_sig_landed = 0 AND "
+            "last_3_sig_absorbed = 0 AND last_3_takedowns_faced = 0))",
+            name="v2_zero_exposure",
+        ),
     )
 
 

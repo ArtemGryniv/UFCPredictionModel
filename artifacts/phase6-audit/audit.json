@@ -1,0 +1,504 @@
+{
+  "all_history": {
+    "any_debut": 2240,
+    "appearances_prior_1": 14928,
+    "appearances_prior_3": 10738,
+    "appearances_prior_5": 7861,
+    "both_debut": 541,
+    "both_prior_1": 6604,
+    "both_prior_3": 3954,
+    "both_prior_5": 2527,
+    "debut_appearances": 2781,
+    "decisive_bouts": 8874,
+    "fighters": 2776,
+    "fighters_with_1": 2769,
+    "fighters_with_3": 1889,
+    "fighters_with_5": 1283,
+    "multi_bout_fighter_days": 71
+  },
+  "decisive_method_groups": {
+    "decision": 4122,
+    "disqualification": 23,
+    "doctor_stoppage": 100,
+    "ko_tko": 2883,
+    "submission": 1746
+  },
+  "development_before": "2026-01-01",
+  "development_coverage": {
+    "any_control_history": 6146,
+    "both_experienced": 6218,
+    "full_control_history": 6007,
+    "known_age": 8148,
+    "striking_accuracy": 6202,
+    "striking_defense": 6206,
+    "takedown_accuracy": 5153,
+    "takedown_defense": 5383
+  },
+  "development_history": {
+    "any_debut": 2135,
+    "appearances_prior_1": 14013,
+    "appearances_prior_3": 10006,
+    "appearances_prior_5": 7288,
+    "both_debut": 520,
+    "both_prior_1": 6188,
+    "both_prior_3": 3670,
+    "both_prior_5": 2330,
+    "debut_appearances": 2655,
+    "decisive_bouts": 8353,
+    "fighters": 2649,
+    "fighters_with_1": 2642,
+    "fighters_with_3": 1809,
+    "fighters_with_5": 1218,
+    "multi_bout_fighter_days": 71
+  },
+  "end": "2026-12-12",
+  "formats": {
+    "1 Rnd (10)": 7,
+    "1 Rnd (12)": 6,
+    "1 Rnd (15)": 12,
+    "1 Rnd (18)": 2,
+    "1 Rnd (20)": 25,
+    "1 Rnd (30)": 1,
+    "1 Rnd + 2OT (15-3-3)": 20,
+    "1 Rnd + 2OT (24-3-3)": 1,
+    "1 Rnd + OT (12-3)": 88,
+    "1 Rnd + OT (15-3)": 2,
+    "1 Rnd + OT (27-3)": 1,
+    "1 Rnd + OT (30-3)": 1,
+    "1 Rnd + OT (30-5)": 3,
+    "1 Rnd + OT (31-5)": 1,
+    "2 Rnd (5-5)": 14,
+    "3 Rnd (5-5-5)": 7958,
+    "3 Rnd + OT (5-5-5-5)": 43,
+    "5 Rnd (5-5-5-5-5)": 808,
+    "No Time Limit": 39
+  },
+  "issues": {},
+  "methods": {
+    "DECISIVE": {
+      "DQ": 23,
+      "Decision - Majority": 66,
+      "Decision - Split": 824,
+      "Decision - Unanimous": 3232,
+      "KO/TKO": 2883,
+      "Submission": 1746,
+      "TKO - Doctor's Stoppage": 100
+    },
+    "DRAW": {
+      "Decision - Majority": 40,
+      "Decision - Split": 17,
+      "Decision - Unanimous": 7,
+      "Other": 2,
+      "Overturned": 1
+    },
+    "NO_CONTEST": {
+      "Could Not Continue": 34,
+      "Overturned": 57
+    }
+  },
+  "missing_by_field": {
+    "body_attempted": 0,
+    "body_landed": 0,
+    "clinch_attempted": 0,
+    "clinch_landed": 0,
+    "control_seconds": 444,
+    "distance_attempted": 0,
+    "distance_landed": 0,
+    "ground_attempted": 0,
+    "ground_landed": 0,
+    "head_attempted": 0,
+    "head_landed": 0,
+    "knockdowns": 0,
+    "leg_attempted": 0,
+    "leg_landed": 0,
+    "reversals": 0,
+    "sig_strikes_attempted": 0,
+    "sig_strikes_landed": 0,
+    "submission_attempts": 0,
+    "takedowns_attempted": 0,
+    "takedowns_landed": 0,
+    "total_strikes_attempted": 0,
+    "total_strikes_landed": 0
+  },
+  "no_round_stats": [
+    {
+      "date": "1994-12-16",
+      "id": "a1db4c917777aa79"
+    },
+    {
+      "date": "1994-12-16",
+      "id": "b80e6a799c95d499"
+    },
+    {
+      "date": "1995-07-14",
+      "id": "8e03db41687d9132"
+    },
+    {
+      "date": "1995-07-14",
+      "id": "b297c3e938e1005e"
+    },
+    {
+      "date": "1995-09-08",
+      "id": "4b334c9727eee450"
+    },
+    {
+      "date": "1995-09-08",
+      "id": "e4fe950846b51bdf"
+    },
+    {
+      "date": "1995-12-16",
+      "id": "6449a1a9a69a830c"
+    },
+    {
+      "date": "1995-12-16",
+      "id": "7ffcc3a72e082ace"
+    },
+    {
+      "date": "1996-02-16",
+      "id": "5701dbbbfa4f8313"
+    },
+    {
+      "date": "1996-07-12",
+      "id": "f59b1215176636f6"
+    },
+    {
+      "date": "1996-09-20",
+      "id": "3badedeb2c5533f4"
+    },
+    {
+      "date": "1996-09-20",
+      "id": "c413b0abc04358c3"
+    },
+    {
+      "date": "1996-12-07",
+      "id": "2f449bd58b3d9a99"
+    },
+    {
+      "date": "1996-12-07",
+      "id": "a5c90086fb65f58e"
+    },
+    {
+      "date": "1996-12-07",
+      "id": "d93c8c77e1091a16"
+    },
+    {
+      "date": "1997-02-07",
+      "id": "565ecefd8a37ad7e"
+    },
+    {
+      "date": "1997-02-07",
+      "id": "77bf1e37929b0d59"
+    },
+    {
+      "date": "1997-12-21",
+      "id": "2750ac5854e8b28b"
+    },
+    {
+      "date": "1997-12-21",
+      "id": "ec1bda9a4c2aab42"
+    },
+    {
+      "date": "1998-03-13",
+      "id": "4bce0ce561a65288"
+    },
+    {
+      "date": "1998-03-13",
+      "id": "b80872821bc4f6ba"
+    },
+    {
+      "date": "1998-05-15",
+      "id": "8b258bbb37f74a66"
+    },
+    {
+      "date": "1998-10-16",
+      "id": "635fbf57001897c7"
+    }
+  ],
+  "start": "1993-11-12",
+  "totals": {
+    "all_values_present": 8822,
+    "bouts": 9032,
+    "complete": 9009,
+    "duration_known": 9032,
+    "expected_rows": 42456,
+    "missing_control": 444,
+    "no_round_stats": 23,
+    "rows": 42406,
+    "sig_strikes_zero_attempt_rows": 216,
+    "takedowns_zero_attempt_rows": 19771
+  },
+  "years": {
+    "1993": {
+      "all_values_present": 0,
+      "bouts": 8,
+      "complete": 8,
+      "expected_rows": 16,
+      "missing_control": 16,
+      "rows": 16
+    },
+    "1994": {
+      "all_values_present": 0,
+      "bouts": 31,
+      "complete": 29,
+      "expected_rows": 62,
+      "missing_control": 58,
+      "rows": 58
+    },
+    "1995": {
+      "all_values_present": 0,
+      "bouts": 40,
+      "complete": 34,
+      "expected_rows": 86,
+      "missing_control": 74,
+      "rows": 74
+    },
+    "1996": {
+      "all_values_present": 0,
+      "bouts": 43,
+      "complete": 36,
+      "expected_rows": 94,
+      "missing_control": 78,
+      "rows": 78
+    },
+    "1997": {
+      "all_values_present": 0,
+      "bouts": 41,
+      "complete": 37,
+      "expected_rows": 100,
+      "missing_control": 92,
+      "rows": 92
+    },
+    "1998": {
+      "all_values_present": 0,
+      "bouts": 25,
+      "complete": 21,
+      "expected_rows": 70,
+      "missing_control": 60,
+      "rows": 60
+    },
+    "1999": {
+      "all_values_present": 22,
+      "bouts": 44,
+      "complete": 44,
+      "expected_rows": 158,
+      "missing_control": 66,
+      "rows": 158
+    },
+    "2000": {
+      "all_values_present": 43,
+      "bouts": 43,
+      "complete": 43,
+      "expected_rows": 182,
+      "missing_control": 0,
+      "rows": 182
+    },
+    "2001": {
+      "all_values_present": 40,
+      "bouts": 40,
+      "complete": 40,
+      "expected_rows": 184,
+      "missing_control": 0,
+      "rows": 184
+    },
+    "2002": {
+      "all_values_present": 53,
+      "bouts": 53,
+      "complete": 53,
+      "expected_rows": 232,
+      "missing_control": 0,
+      "rows": 232
+    },
+    "2003": {
+      "all_values_present": 41,
+      "bouts": 41,
+      "complete": 41,
+      "expected_rows": 176,
+      "missing_control": 0,
+      "rows": 176
+    },
+    "2004": {
+      "all_values_present": 39,
+      "bouts": 39,
+      "complete": 39,
+      "expected_rows": 146,
+      "missing_control": 0,
+      "rows": 146
+    },
+    "2005": {
+      "all_values_present": 80,
+      "bouts": 80,
+      "complete": 80,
+      "expected_rows": 308,
+      "missing_control": 0,
+      "rows": 308
+    },
+    "2006": {
+      "all_values_present": 158,
+      "bouts": 158,
+      "complete": 158,
+      "expected_rows": 640,
+      "missing_control": 0,
+      "rows": 640
+    },
+    "2007": {
+      "all_values_present": 171,
+      "bouts": 171,
+      "complete": 171,
+      "expected_rows": 724,
+      "missing_control": 0,
+      "rows": 724
+    },
+    "2008": {
+      "all_values_present": 201,
+      "bouts": 201,
+      "complete": 201,
+      "expected_rows": 834,
+      "missing_control": 0,
+      "rows": 834
+    },
+    "2009": {
+      "all_values_present": 215,
+      "bouts": 215,
+      "complete": 215,
+      "expected_rows": 960,
+      "missing_control": 0,
+      "rows": 960
+    },
+    "2010": {
+      "all_values_present": 253,
+      "bouts": 253,
+      "complete": 253,
+      "expected_rows": 1220,
+      "missing_control": 0,
+      "rows": 1220
+    },
+    "2011": {
+      "all_values_present": 300,
+      "bouts": 300,
+      "complete": 300,
+      "expected_rows": 1396,
+      "missing_control": 0,
+      "rows": 1396
+    },
+    "2012": {
+      "all_values_present": 341,
+      "bouts": 341,
+      "complete": 341,
+      "expected_rows": 1576,
+      "missing_control": 0,
+      "rows": 1576
+    },
+    "2013": {
+      "all_values_present": 386,
+      "bouts": 386,
+      "complete": 386,
+      "expected_rows": 1800,
+      "missing_control": 0,
+      "rows": 1800
+    },
+    "2014": {
+      "all_values_present": 503,
+      "bouts": 503,
+      "complete": 503,
+      "expected_rows": 2402,
+      "missing_control": 0,
+      "rows": 2402
+    },
+    "2015": {
+      "all_values_present": 473,
+      "bouts": 473,
+      "complete": 473,
+      "expected_rows": 2256,
+      "missing_control": 0,
+      "rows": 2256
+    },
+    "2016": {
+      "all_values_present": 493,
+      "bouts": 493,
+      "complete": 493,
+      "expected_rows": 2418,
+      "missing_control": 0,
+      "rows": 2418
+    },
+    "2017": {
+      "all_values_present": 457,
+      "bouts": 457,
+      "complete": 457,
+      "expected_rows": 2220,
+      "missing_control": 0,
+      "rows": 2220
+    },
+    "2018": {
+      "all_values_present": 474,
+      "bouts": 474,
+      "complete": 474,
+      "expected_rows": 2300,
+      "missing_control": 0,
+      "rows": 2300
+    },
+    "2019": {
+      "all_values_present": 516,
+      "bouts": 516,
+      "complete": 516,
+      "expected_rows": 2546,
+      "missing_control": 0,
+      "rows": 2546
+    },
+    "2020": {
+      "all_values_present": 456,
+      "bouts": 456,
+      "complete": 456,
+      "expected_rows": 2228,
+      "missing_control": 0,
+      "rows": 2228
+    },
+    "2021": {
+      "all_values_present": 509,
+      "bouts": 509,
+      "complete": 509,
+      "expected_rows": 2540,
+      "missing_control": 0,
+      "rows": 2540
+    },
+    "2022": {
+      "all_values_present": 511,
+      "bouts": 511,
+      "complete": 511,
+      "expected_rows": 2476,
+      "missing_control": 0,
+      "rows": 2476
+    },
+    "2023": {
+      "all_values_present": 520,
+      "bouts": 520,
+      "complete": 520,
+      "expected_rows": 2496,
+      "missing_control": 0,
+      "rows": 2496
+    },
+    "2024": {
+      "all_values_present": 517,
+      "bouts": 517,
+      "complete": 517,
+      "expected_rows": 2652,
+      "missing_control": 0,
+      "rows": 2652
+    },
+    "2025": {
+      "all_values_present": 522,
+      "bouts": 522,
+      "complete": 522,
+      "expected_rows": 2494,
+      "missing_control": 0,
+      "rows": 2494
+    },
+    "2026": {
+      "all_values_present": 528,
+      "bouts": 528,
+      "complete": 528,
+      "expected_rows": 2464,
+      "missing_control": 0,
+      "rows": 2464
+    }
+  }
+}
