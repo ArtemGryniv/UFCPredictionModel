@@ -95,10 +95,10 @@ def aggregate_bout(rows):
     return totals["A"], totals["B"]
 
 
-def build_fighter_bout_stats(connection):
+def build_fighter_bout_stats(connection, *, before=None):
     """Read PostgreSQL once. Never use a bout's own totals to predict its outcome."""
     records = []
-    for _, rows in groupby(get_bout_rounds(connection), key=itemgetter("bout_id")):
+    for _, rows in groupby(get_bout_rounds(connection, before=before), key=itemgetter("bout_id")):
         records.extend(aggregate_bout(list(rows)))
 
     columns = [*DETAILS, "opponent_id", *EXPOSURE, *MEASURES, *OPPONENT_FIELDS]

@@ -73,7 +73,7 @@ def get_latest_snapshots(connection, feature_version):
     return connection.execute(query).mappings().all()
 
 
-def get_bout_rounds(connection):
+def get_bout_rounds(connection, *, before=None):
     """Yield consecutive rows per bout, including participants without recorded rounds."""
     measurements = [column for column in RoundStats.__table__.columns if not column.primary_key]
     query = (
@@ -93,5 +93,7 @@ def get_bout_rounds(connection):
         ))
         .order_by(Event.event_date, Bout.id, BoutFighter.side, RoundStats.round_number)
     )
+    if before is not None:
+        query = query.where(Event.event_date < before)
     with connection.execute(query.execution_options(yield_per=1000)) as result:
         yield from result.mappings()

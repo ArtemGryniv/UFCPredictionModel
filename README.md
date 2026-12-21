@@ -960,3 +960,123 @@ across five tests. See [annual results](artifacts/phase6-alternatives/yearly_met
 [ensemble parameters](artifacts/phase6-alternatives/weights.csv),
 [error correlations](artifacts/phase6-alternatives/diversity.csv) and
 [paired comparisons](artifacts/phase6-alternatives/comparisons.csv).
+
+## Phase 6.7 opponent-adjusted performance
+
+Use the Phase 6.5 T01 predictions and matching PostgreSQL development data.
+
+```bash
+scripts/python-training -m training.adjusted_experiments
+scripts/python-training -m unittest discover -s tests -p 'test_adjusted*.py'
+```
+
+The runner excludes 2026 in SQL and checks the cumulative totals of all
+16,913 fighter-day snapshots against 8,504 earlier bouts. Of these bouts,
+23 lacked measured statistics and 210 lacked measured control time. Only
+measured rounds contribute to the relevant exposure. The eight extra
+features exist in memory for training. No schema migration is required.
+
+For each historical bout, estimate the opponent's usual rate from their
+snapshot before that day. Shrink the rate toward the pooled rate across
+earlier fight days, then multiply by the bout's measured exposure to
+estimate an expected count. Offense uses actual minus expected. Defense
+uses expected minus actual so higher values always favor the fighter.
+
+| Adjusted metric | Opponent reference | Exposure |
+|---|---|---|
+| Significant strikes landed per minute | Absorbed | Measured seconds |
+| Significant strikes absorbed per minute | Landed | Measured seconds |
+| Significant strike accuracy | Fraction of strikes faced that landed | Attempts |
+| Significant strike defense | Accuracy | Strikes faced |
+| Knockdowns per 15 minutes | Knockdowns suffered | Measured seconds |
+| Takedown accuracy | Fraction of takedowns faced that succeeded | Attempts |
+| Takedown defense | Takedown accuracy | Takedowns faced |
+| Control fraction | Control conceded | Seconds with control data |
+
+Sum each fighter's signed count differences strictly before the prediction
+day. Divide by cumulative eligible exposure plus the smoothing strength,
+then convert to the stated units. Both smoothing steps use 1,200 seconds,
+100 strike attempts or 10 takedown attempts. With no population history,
+use an observed opponent rate if available. Skip the contribution when
+neither rate exists. Fighters with no eligible exposure start at zero.
+Same-day appearances cannot inform one another.
+
+Each experiment reuses T01's annual regularization choices. The runner
+checks both orders of all 3,485 validation fights against T01 before
+testing changes. A04 replaces only the eight corresponding rates and
+retains the other 32 features, including related differentials.
+
+| ID | Experiment | Inputs | Accuracy | Log loss | Brier |
+|---|---|---:|---:|---:|---:|
+| T01 | Tuned logistic | 40 | 62.73% | 0.64836 | 0.22841 |
+| A01 | Add striking | 45 | 62.53% | 0.64621 | 0.22736 |
+| A02 | Add grappling | 43 | 62.24% | 0.64800 | 0.22825 |
+| A03 | Add all eight | 48 | 62.90% | 0.64630 | 0.22741 |
+| A04 | Replace eight rates | 40 | 62.55% | 0.64609 | 0.22734 |
+
+A03 gained six correct picks. Its paired 95% accuracy interval spans
+−0.52 to +0.86 percentage points. No accuracy comparison passed Holm
+correction. A01, A03 and A04 lowered log loss with individual 95%
+intervals below zero. These intervals resample event dates within each
+year and do not correct for multiple experiments. Keep T01 as the
+development benchmark and A03 as a candidate for further testing.
+
+See [summary](artifacts/phase6-adjusted/summary.csv),
+[annual metrics](artifacts/phase6-adjusted/yearly_metrics.csv),
+[paired differences](artifacts/phase6-adjusted/comparisons.csv),
+[predictions](artifacts/phase6-adjusted/predictions.csv) and
+[feature definitions and settings](artifacts/phase6-adjusted/results.json).
+
+## Phase 6.8 recency and performance trends
+
+Use the matching Phase 6.7 development database and saved predictions.
+
+```bash
+scripts/python-training -m training.recency_experiments
+scripts/python-training -m unittest tests.test_recency
+```
+
+The runner reproduces both fighter orders for T01 (40 inputs) and A03
+(48 inputs) and reuses their annual logistic regularization. Each reference
+has five variants on the same 3,485 validation bouts from 2019–2025.
+The SQL cutoff excludes 2026. All new features are training-only.
+
+The nine measures are decisive win rate, significant strike differential
+per minute, significant strike accuracy and defense, knockdowns per 15
+minutes, takedown accuracy and defense, control differential and submission
+attempts per 15 minutes. Existing short-window and opponent-adjusted
+features stay fixed. Thus the reference models already capture some form.
+
+- **Decay** replaces those nine rates with weighted estimates. Each prior
+  count and exposure receives weight 2 raised to the power of negative
+  elapsed years divided by the half-life. A year is 365.25 days. The
+  estimates shrink toward each fighter's fold-specific smoothed career
+  rate using four decisive fights, 1,200 seconds, 100 strike attempts or
+  ten takedown attempts. A long layoff pulls the estimate toward career form.
+- **Trends** adds nine annual slopes. Each slope uses exposure-weighted
+  linear regression with a three-year half-life. The denominator adds
+  the same smoothing exposure times one year squared to shrink noisy
+  slopes toward zero. Fewer than two measured fight dates give zero.
+- **Timing** groups all same-day appearances before shifting cumulative
+  sums. Missing measurements contribute no exposure. Draws and no contests
+  contribute measured performance but no decisive win-rate observation.
+
+| Variant | T01 accuracy | T01 log loss | A03 accuracy | A03 log loss |
+|---|---:|---:|---:|---:|
+| Reference | 62.73% | 0.64836 | 62.90% | 0.64630 |
+| Trends | 62.35% | 0.64917 | 62.81% | 0.64711 |
+| One-year decay | 62.04% | 0.64815 | 62.44% | 0.64624 |
+| One-year decay and trends | 62.27% | 0.64904 | 62.35% | 0.64707 |
+| Three-year decay | 62.32% | 0.64824 | 62.64% | 0.64651 |
+| Three-year decay and trends | 62.21% | 0.64911 | 62.44% | 0.64733 |
+
+Every variant picked fewer winners than its matching reference. No
+accuracy change passed Holm correction across the ten paired tests.
+Both one-year log loss improvements had individual 95% intervals
+spanning zero. Keep the earlier features for subsequent experiments.
+
+See [scores](artifacts/phase6-recency/summary.csv),
+[annual results](artifacts/phase6-recency/yearly_metrics.csv),
+[paired tests](artifacts/phase6-recency/comparisons.csv),
+[predictions](artifacts/phase6-recency/predictions.csv) and
+[settings](artifacts/phase6-recency/results.json).
