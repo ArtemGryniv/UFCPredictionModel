@@ -17,8 +17,8 @@ function example(reason: WeightAdjustment["reason"]) {
       reason,
       division_gap: -7,
       threshold: 2,
-      strength: 0.2,
-      log_odds_shift: -7.2,
+      strength: 2,
+      log_odds_shift: -1.6,
     },
   } as Prediction;
 }

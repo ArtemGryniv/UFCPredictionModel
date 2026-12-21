@@ -153,7 +153,7 @@ for (const width of [375, 1280]) {
     await page.getByRole("button", { name: "Predict fight" }).click();
     await expect(notice).toContainText("5 divisions apart");
     await expect(notice).toContainText("favors Jon Jones");
-    await expect(page.locator(".manual-factor")).toContainText("+3.20");
+    await expect(page.locator(".manual-factor")).toContainText("+1.28");
     const original = await page.locator(".original-odds b").allTextContents();
     const adjusted = await probabilities.allTextContents();
     expect(original).toHaveLength(2);
@@ -166,7 +166,7 @@ for (const width of [375, 1280]) {
     await page.getByRole("button", { name: "Predict fight" }).click();
     await expect(probabilities).toHaveText(adjusted.reverse());
     await expect(page.locator(".original-odds b")).toHaveText(original.reverse());
-    await expect(page.locator(".manual-factor")).toContainText("-3.20");
+    await expect(page.locator(".manual-factor")).toContainText("-1.28");
     await layout(page);
   });
 }

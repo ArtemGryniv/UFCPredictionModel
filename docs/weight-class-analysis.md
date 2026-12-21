@@ -57,12 +57,14 @@ bonus for the heavier fighter. A five-step matchup lies outside this sample.
 
 For offline sensitivity tests, `weight_adjustment.adjust_probability` accepts
 fighter A's probability and two explicit division labels. It adds
-`sign(gap) × strength × max(0, abs(gap) - threshold + 1)²` to A's log-odds.
+`sign(gap) × strength × s² / (9 + s²)` to A's log odds, where
+`s = max(0, abs(gap) - threshold + 1)`. At three steps the shift reaches
+half its maximum magnitude. Larger gaps have diminishing influence.
 Threshold can be 2 or 3. Strength defaults to zero. Unknown or incompatible
 divisions leave the input unchanged. Swapping fighters reverses the shift.
 ## Phase 7.8 simulator
 
-The live simulator explicitly chooses strength 0.2 and threshold 2 for
+The live simulator explicitly chooses a maximum shift of 2 and threshold 2 for
 hypothetical fights. It displays the unadjusted probabilities and warns
 that the adjustment is a manual assumption. The 48-feature pipeline and
 reported evaluation scores exclude this rule. The simulator looks back

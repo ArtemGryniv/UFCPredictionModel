@@ -31,7 +31,7 @@ class WeightServingTests(unittest.TestCase):
         for gap, label in enumerate(["Flyweight", "Bantamweight", "Featherweight", "Lightweight",
                                      "Welterweight", "Middleweight", "Light Heavyweight", "Heavyweight"]):
             p, rule = adjust_matchup(0.5, label, "Flyweight")
-            shift = 0.2 * max(0, gap - 1)**2
+            shift = [0, 0, 0.2, 8 / 13, 1, 1.28, 25 / 17, 1.6][gap]
             self.assertAlmostEqual(p, 1 / (1 + math.exp(-shift)))
             self.assertEqual(rule["applied"], gap >= 2)
             self.assertEqual(rule["division_gap"], gap)
@@ -62,7 +62,7 @@ class WeightServingTests(unittest.TestCase):
                 self.assertEqual(response.status_code, 200)
                 result = response.json()
                 rule = result["weight_adjustment"]
-                shift = 3.2 if first == "1" else -3.2
+                shift = 1.28 if first == "1" else -1.28
                 self.assertAlmostEqual(rule["log_odds_shift"], shift)
                 self.assertTrue(rule["applied"])
                 self.assertEqual(len(result["features"]), 48)

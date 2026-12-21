@@ -100,7 +100,7 @@ class WeightAdjustment(BaseModel):
     reason: Literal["applied", "below_threshold", "unknown", "incompatible", "boundary"]
     division_gap: int | None = Field(description="Signed division difference, positive when A is heavier")
     log_odds_shift: float = Field(description="Manual addition to fighter A's calibrated log odds")
-    strength: float
+    strength: float = Field(description="Upper limit on the absolute manual log-odds shift")
     threshold: int
 
 

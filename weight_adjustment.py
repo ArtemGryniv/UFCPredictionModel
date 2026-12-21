@@ -6,7 +6,8 @@ from scipy.special import expit, logit
 
 
 # Assumptions for the live simulator, never fitted or applied during evaluation.
-STRENGTH = 0.2
+STRENGTH = 2.0  # Upper limit on the absolute log-odds shift.
+HALF_STRENGTH_STEPS = 3
 THRESHOLD = 2
 
 DIVISIONS = [
@@ -69,7 +70,8 @@ def log_odds_shift(gap, strength, threshold):
     if gap is None or abs(gap) < threshold or strength == 0:
         return 0.0
     steps = abs(gap) - threshold + 1
-    return math.copysign(strength * steps ** 2, gap)
+    fraction = steps**2 / (HALF_STRENGTH_STEPS**2 + steps**2)
+    return math.copysign(strength * fraction, gap)
 
 
 def adjust_probability(probability, first, second, *, strength=0.0, threshold=THRESHOLD):

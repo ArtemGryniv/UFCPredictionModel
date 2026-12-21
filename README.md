@@ -71,9 +71,10 @@ These are historical bout labels, not current measurements.
 
 For fighters on the same division ladder separated by at least two steps,
 [the simulator](weight_adjustment.py) adds a signed shift to fighter A's
-calibrated log odds. The magnitude is `0.2 × (gap − 1)²` using the absolute
-gap. The sign favors the heavier division. An even matchup becomes 55.0%
-for the heavier fighter at two divisions and 96.1% at five. Same or adjacent
+calibrated log odds. For an absolute gap of two or more, let `s = gap − 1`.
+The magnitude is `2 × s² / (9 + s²)`, with the sign favoring the heavier
+division. The shift approaches two log-odds units as the gap grows. An even matchup becomes 55.0%
+for the heavier fighter at two divisions and 78.2% at five. Same or adjacent
 divisions, unknown classes and different ladders retain the model estimate.
 
 - `fighter_a_probability` and `fighter_b_probability` contain the final estimates.
