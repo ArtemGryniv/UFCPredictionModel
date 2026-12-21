@@ -34,7 +34,7 @@ def metrics(y, p):
 
 
 def paired_probabilities(model, x, *, symmetrize):
-    probabilities = model.predict_proba(x)[:, 1]
+    probabilities = model.predict_proba(x)[:, 1].astype(float, copy=False)
     if not symmetrize:
         return probabilities
 
@@ -45,7 +45,7 @@ def paired_probabilities(model, x, *, symmetrize):
 
 
 def evaluate(folds, fields, *, C=1.0, variance=None, out_of_fold=None,
-             orient=mirrored, symmetrize=False):
+             orient=mirrored, symmetrize=False, estimator=None):
     """A mapping of year to fields supports selection using previous years only."""
     yearly = []
     targets = []
@@ -53,7 +53,8 @@ def evaluate(folds, fields, *, C=1.0, variance=None, out_of_fold=None,
     for year, train, valid in folds:
         columns = fields[year] if isinstance(fields, dict) else fields
         x, y = orient(train, columns)
-        model = pipeline(C=C, variance=variance).fit(x, y)
+        model = estimator() if estimator is not None else pipeline(C=C, variance=variance)
+        model.fit(x, y)
         test, actual = orient(valid, columns)
         p = paired_probabilities(model, test, symmetrize=symmetrize)
         np.testing.assert_allclose(p[:len(valid)] + p[len(valid):], 1, atol=1e-8)
@@ -76,7 +77,8 @@ def evaluate(folds, fields, *, C=1.0, variance=None, out_of_fold=None,
         })
 
     pooled = metrics(np.concatenate(targets), np.concatenate(predictions))
-    return {"fields": fields, "C": C, "variance": variance, "yearly": yearly, **pooled}
+    settings = {"C": C, "variance": variance} if estimator is None else {}
+    return {"fields": fields, **settings, "yearly": yearly, **pooled}
 
 
 def verify_baseline(raw, original, result):

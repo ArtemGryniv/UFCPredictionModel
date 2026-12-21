@@ -815,3 +815,47 @@ Vulnerability is one minus the corresponding defense rate. The three
 accuracy comparisons against R00 form a separate Holm family. All paired
 95% intervals for accuracy and log loss include zero. Keep R00 as the
 linear reference. Test individual stats again with nonlinear models.
+
+## Phase 6.4 model comparison
+
+With the development snapshots and E068 predictions in place, run
+
+```bash
+.venv/bin/python -m pip install -r requirements-training.txt
+scripts/python-training -m training.model_comparison
+scripts/python-training -m unittest tests.test_comparison_models tests.test_model_comparison_parity
+```
+
+The launcher uses the project virtual environment. On macOS it can use
+scikit-learn's bundled OpenMP library when Homebrew's libomp is absent.
+XGBoost is only required for training comparisons.
+
+Each model uses the same 3,485 validation bouts across seven expanding
+2019–2025 folds, double smoothing and no PCA. Each fold fits its own
+imputer on earlier fights. The runner verifies both logistic probabilities
+against E068. For trees it averages the forward estimate with one minus
+the reversed estimate to make predictions consistent when fighters swap.
+Scores average both orders, so an exact 50% tie receives half credit.
+
+| ID | Model | Inputs | Accuracy | Log loss | Mean train − validation accuracy |
+|---|---|---|---:|---:|---:|
+| M01 | Logistic regression | 40 differences | 62.41% | 0.64937 | 0.52 pp |
+| M02 | Random forest | 40 differences | 60.75% | 0.65703 | 11.10 pp |
+| M03 | Random forest | 80 individual | 61.55% | 0.66155 | 15.35 pp |
+| M04 | Random forest | 120 combined | 60.89% | 0.65820 | 14.48 pp |
+| M05 | XGBoost | 40 differences | 61.33% | 0.65348 | 4.14 pp |
+| M06 | XGBoost | 80 individual | 61.87% | 0.65631 | 6.88 pp |
+| M07 | XGBoost | 120 combined | 61.26% | 0.65320 | 6.85 pp |
+
+Accuracy and log loss pool all bouts. Gaps weight years equally.
+M01 led on both metrics with these fixed settings. No accuracy difference
+from M01 passed the 5% threshold after Holm correction across six tests.
+The paired 95% intervals resample event dates within years and apply
+to each comparison individually. Keep M01 as the reference for tuning.
+
+See the [summary](artifacts/phase6-comparison/summary.csv),
+[annual metrics](artifacts/phase6-comparison/yearly_metrics.csv),
+[paired comparisons](artifacts/phase6-comparison/comparisons.csv),
+[per-bout probabilities](artifacts/phase6-comparison/predictions.csv)
+and [settings and feature order](artifacts/phase6-comparison/results.json).
+The runner excludes 2026 and leaves the served pipeline unchanged.
