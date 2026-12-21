@@ -1,0 +1,446 @@
+{
+  "settings": {
+    "C40_0": {
+      "family": "CatBoost",
+      "layout": "Differences",
+      "parameters": {
+        "depth": 2,
+        "iterations": 200,
+        "l2_leaf_reg": 5
+      }
+    },
+    "C40_1": {
+      "family": "CatBoost",
+      "layout": "Differences",
+      "parameters": {
+        "depth": 4,
+        "iterations": 150,
+        "l2_leaf_reg": 10
+      }
+    },
+    "C40_2": {
+      "family": "CatBoost",
+      "layout": "Differences",
+      "parameters": {
+        "depth": 6,
+        "iterations": 120,
+        "l2_leaf_reg": 20
+      }
+    },
+    "C80_0": {
+      "family": "CatBoost",
+      "layout": "Individual",
+      "parameters": {
+        "depth": 2,
+        "iterations": 200,
+        "l2_leaf_reg": 5
+      }
+    },
+    "C80_1": {
+      "family": "CatBoost",
+      "layout": "Individual",
+      "parameters": {
+        "depth": 4,
+        "iterations": 150,
+        "l2_leaf_reg": 10
+      }
+    },
+    "C80_2": {
+      "family": "CatBoost",
+      "layout": "Individual",
+      "parameters": {
+        "depth": 6,
+        "iterations": 120,
+        "l2_leaf_reg": 20
+      }
+    },
+    "C120_0": {
+      "family": "CatBoost",
+      "layout": "Combined",
+      "parameters": {
+        "depth": 2,
+        "iterations": 200,
+        "l2_leaf_reg": 5
+      }
+    },
+    "C120_1": {
+      "family": "CatBoost",
+      "layout": "Combined",
+      "parameters": {
+        "depth": 4,
+        "iterations": 150,
+        "l2_leaf_reg": 10
+      }
+    },
+    "C120_2": {
+      "family": "CatBoost",
+      "layout": "Combined",
+      "parameters": {
+        "depth": 6,
+        "iterations": 120,
+        "l2_leaf_reg": 20
+      }
+    },
+    "G40_0": {
+      "family": "GAM",
+      "layout": "Differences",
+      "parameters": {
+        "n_knots": 3,
+        "C": 0.001
+      }
+    },
+    "G40_1": {
+      "family": "GAM",
+      "layout": "Differences",
+      "parameters": {
+        "n_knots": 3,
+        "C": 0.01
+      }
+    },
+    "G40_2": {
+      "family": "GAM",
+      "layout": "Differences",
+      "parameters": {
+        "n_knots": 5,
+        "C": 0.001
+      }
+    },
+    "G40_3": {
+      "family": "GAM",
+      "layout": "Differences",
+      "parameters": {
+        "n_knots": 5,
+        "C": 0.01
+      }
+    },
+    "G80_0": {
+      "family": "GAM",
+      "layout": "Individual",
+      "parameters": {
+        "n_knots": 3,
+        "C": 0.001
+      }
+    },
+    "G80_1": {
+      "family": "GAM",
+      "layout": "Individual",
+      "parameters": {
+        "n_knots": 3,
+        "C": 0.01
+      }
+    },
+    "G80_2": {
+      "family": "GAM",
+      "layout": "Individual",
+      "parameters": {
+        "n_knots": 5,
+        "C": 0.001
+      }
+    },
+    "G80_3": {
+      "family": "GAM",
+      "layout": "Individual",
+      "parameters": {
+        "n_knots": 5,
+        "C": 0.01
+      }
+    },
+    "G120_0": {
+      "family": "GAM",
+      "layout": "Combined",
+      "parameters": {
+        "n_knots": 3,
+        "C": 0.001
+      }
+    },
+    "G120_1": {
+      "family": "GAM",
+      "layout": "Combined",
+      "parameters": {
+        "n_knots": 3,
+        "C": 0.01
+      }
+    },
+    "G120_2": {
+      "family": "GAM",
+      "layout": "Combined",
+      "parameters": {
+        "n_knots": 5,
+        "C": 0.001
+      }
+    },
+    "G120_3": {
+      "family": "GAM",
+      "layout": "Combined",
+      "parameters": {
+        "n_knots": 5,
+        "C": 0.01
+      }
+    }
+  },
+  "cat_defaults": {
+    "random_seed": 42,
+    "thread_count": 2,
+    "verbose": false,
+    "allow_writing_files": false,
+    "loss_function": "Logloss",
+    "learning_rate": 0.05
+  },
+  "layouts": {
+    "Differences": [
+      "age_years",
+      "height_inches",
+      "reach_inches",
+      "prior_fights",
+      "prior_win_rate",
+      "days_since_last_fight",
+      "age_squared_centered",
+      "octagon_minutes",
+      "sig_strikes_landed_per_min",
+      "sig_strikes_absorbed_per_min",
+      "sig_strike_differential",
+      "sig_strike_accuracy",
+      "sig_strike_defense",
+      "knockdowns_per_15",
+      "knockdowns_suffered_per_15",
+      "sig_strikes_attempted_per_min",
+      "head_strike_accuracy",
+      "takedowns_per_15",
+      "takedown_attempts_per_15",
+      "takedown_accuracy",
+      "takedown_defense",
+      "control_fraction",
+      "control_differential",
+      "submission_attempts_per_15",
+      "reversals_per_15",
+      "last_3_win_rate",
+      "last_5_win_rate",
+      "win_streak",
+      "loss_streak",
+      "last_3_sig_differential",
+      "last_3_takedown_defense",
+      "fights_last_365_days",
+      "ko_win_rate",
+      "submission_win_rate",
+      "finish_rate",
+      "ko_loss_rate",
+      "submission_loss_rate",
+      "avg_fight_seconds",
+      "elo_rating",
+      "avg_opponent_elo"
+    ],
+    "Individual": [
+      "a_age_years",
+      "a_height_inches",
+      "a_reach_inches",
+      "a_prior_fights",
+      "a_prior_win_rate",
+      "a_days_since_last_fight",
+      "a_age_squared_centered",
+      "a_octagon_minutes",
+      "a_sig_strikes_landed_per_min",
+      "a_sig_strikes_absorbed_per_min",
+      "a_sig_strike_differential",
+      "a_sig_strike_accuracy",
+      "a_sig_strike_defense",
+      "a_knockdowns_per_15",
+      "a_knockdowns_suffered_per_15",
+      "a_sig_strikes_attempted_per_min",
+      "a_head_strike_accuracy",
+      "a_takedowns_per_15",
+      "a_takedown_attempts_per_15",
+      "a_takedown_accuracy",
+      "a_takedown_defense",
+      "a_control_fraction",
+      "a_control_differential",
+      "a_submission_attempts_per_15",
+      "a_reversals_per_15",
+      "a_last_3_win_rate",
+      "a_last_5_win_rate",
+      "a_win_streak",
+      "a_loss_streak",
+      "a_last_3_sig_differential",
+      "a_last_3_takedown_defense",
+      "a_fights_last_365_days",
+      "a_ko_win_rate",
+      "a_submission_win_rate",
+      "a_finish_rate",
+      "a_ko_loss_rate",
+      "a_submission_loss_rate",
+      "a_avg_fight_seconds",
+      "a_elo_rating",
+      "a_avg_opponent_elo",
+      "b_age_years",
+      "b_height_inches",
+      "b_reach_inches",
+      "b_prior_fights",
+      "b_prior_win_rate",
+      "b_days_since_last_fight",
+      "b_age_squared_centered",
+      "b_octagon_minutes",
+      "b_sig_strikes_landed_per_min",
+      "b_sig_strikes_absorbed_per_min",
+      "b_sig_strike_differential",
+      "b_sig_strike_accuracy",
+      "b_sig_strike_defense",
+      "b_knockdowns_per_15",
+      "b_knockdowns_suffered_per_15",
+      "b_sig_strikes_attempted_per_min",
+      "b_head_strike_accuracy",
+      "b_takedowns_per_15",
+      "b_takedown_attempts_per_15",
+      "b_takedown_accuracy",
+      "b_takedown_defense",
+      "b_control_fraction",
+      "b_control_differential",
+      "b_submission_attempts_per_15",
+      "b_reversals_per_15",
+      "b_last_3_win_rate",
+      "b_last_5_win_rate",
+      "b_win_streak",
+      "b_loss_streak",
+      "b_last_3_sig_differential",
+      "b_last_3_takedown_defense",
+      "b_fights_last_365_days",
+      "b_ko_win_rate",
+      "b_submission_win_rate",
+      "b_finish_rate",
+      "b_ko_loss_rate",
+      "b_submission_loss_rate",
+      "b_avg_fight_seconds",
+      "b_elo_rating",
+      "b_avg_opponent_elo"
+    ],
+    "Combined": [
+      "a_age_years",
+      "a_height_inches",
+      "a_reach_inches",
+      "a_prior_fights",
+      "a_prior_win_rate",
+      "a_days_since_last_fight",
+      "a_age_squared_centered",
+      "a_octagon_minutes",
+      "a_sig_strikes_landed_per_min",
+      "a_sig_strikes_absorbed_per_min",
+      "a_sig_strike_differential",
+      "a_sig_strike_accuracy",
+      "a_sig_strike_defense",
+      "a_knockdowns_per_15",
+      "a_knockdowns_suffered_per_15",
+      "a_sig_strikes_attempted_per_min",
+      "a_head_strike_accuracy",
+      "a_takedowns_per_15",
+      "a_takedown_attempts_per_15",
+      "a_takedown_accuracy",
+      "a_takedown_defense",
+      "a_control_fraction",
+      "a_control_differential",
+      "a_submission_attempts_per_15",
+      "a_reversals_per_15",
+      "a_last_3_win_rate",
+      "a_last_5_win_rate",
+      "a_win_streak",
+      "a_loss_streak",
+      "a_last_3_sig_differential",
+      "a_last_3_takedown_defense",
+      "a_fights_last_365_days",
+      "a_ko_win_rate",
+      "a_submission_win_rate",
+      "a_finish_rate",
+      "a_ko_loss_rate",
+      "a_submission_loss_rate",
+      "a_avg_fight_seconds",
+      "a_elo_rating",
+      "a_avg_opponent_elo",
+      "b_age_years",
+      "b_height_inches",
+      "b_reach_inches",
+      "b_prior_fights",
+      "b_prior_win_rate",
+      "b_days_since_last_fight",
+      "b_age_squared_centered",
+      "b_octagon_minutes",
+      "b_sig_strikes_landed_per_min",
+      "b_sig_strikes_absorbed_per_min",
+      "b_sig_strike_differential",
+      "b_sig_strike_accuracy",
+      "b_sig_strike_defense",
+      "b_knockdowns_per_15",
+      "b_knockdowns_suffered_per_15",
+      "b_sig_strikes_attempted_per_min",
+      "b_head_strike_accuracy",
+      "b_takedowns_per_15",
+      "b_takedown_attempts_per_15",
+      "b_takedown_accuracy",
+      "b_takedown_defense",
+      "b_control_fraction",
+      "b_control_differential",
+      "b_submission_attempts_per_15",
+      "b_reversals_per_15",
+      "b_last_3_win_rate",
+      "b_last_5_win_rate",
+      "b_win_streak",
+      "b_loss_streak",
+      "b_last_3_sig_differential",
+      "b_last_3_takedown_defense",
+      "b_fights_last_365_days",
+      "b_ko_win_rate",
+      "b_submission_win_rate",
+      "b_finish_rate",
+      "b_ko_loss_rate",
+      "b_submission_loss_rate",
+      "b_avg_fight_seconds",
+      "b_elo_rating",
+      "b_avg_opponent_elo",
+      "age_years",
+      "height_inches",
+      "reach_inches",
+      "prior_fights",
+      "prior_win_rate",
+      "days_since_last_fight",
+      "age_squared_centered",
+      "octagon_minutes",
+      "sig_strikes_landed_per_min",
+      "sig_strikes_absorbed_per_min",
+      "sig_strike_differential",
+      "sig_strike_accuracy",
+      "sig_strike_defense",
+      "knockdowns_per_15",
+      "knockdowns_suffered_per_15",
+      "sig_strikes_attempted_per_min",
+      "head_strike_accuracy",
+      "takedowns_per_15",
+      "takedown_attempts_per_15",
+      "takedown_accuracy",
+      "takedown_defense",
+      "control_fraction",
+      "control_differential",
+      "submission_attempts_per_15",
+      "reversals_per_15",
+      "last_3_win_rate",
+      "last_5_win_rate",
+      "win_streak",
+      "loss_streak",
+      "last_3_sig_differential",
+      "last_3_takedown_defense",
+      "fights_last_365_days",
+      "ko_win_rate",
+      "submission_win_rate",
+      "finish_rate",
+      "ko_loss_rate",
+      "submission_loss_rate",
+      "avg_fight_seconds",
+      "elo_rating",
+      "avg_opponent_elo"
+    ]
+  },
+  "smoothing": 2,
+  "fight_hash": "2956033bcbf4a7bce2331722dd9f75de8f7cdd0354d36c083de66b90939aa289",
+  "versions": {
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.0",
+    "catboost": "1.2.10"
+  }
+}

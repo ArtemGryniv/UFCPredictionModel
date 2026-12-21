@@ -859,3 +859,104 @@ See the [summary](artifacts/phase6-comparison/summary.csv),
 [per-bout probabilities](artifacts/phase6-comparison/predictions.csv)
 and [settings and feature order](artifacts/phase6-comparison/results.json).
 The runner excludes 2026 and leaves the served pipeline unchanged.
+
+## Phase 6.5 hyperparameter tuning
+
+Use the Phase 6.4 environment, saved comparison and matching development
+database. Run the search and its tests with
+
+```bash
+scripts/python-training -m training.tuning
+scripts/python-training -m unittest tests.test_tuning
+```
+
+For each of the seven model and input combinations, option 0 repeats
+Phase 6.4. The runner checks both fighter orders against the saved
+probabilities. It compares six logistic regularization strengths, four
+forest settings per layout and five XGBoost settings per layout. The
+[grid](training/tuning.py) focuses on simpler trees and stronger
+regularization. All 33 candidates use the same double smoothing and
+expanding windows as Phase 6.4.
+
+The runner fits each candidate for ten annual folds, 2016–2025. Each
+fit uses earlier bouts only. To choose a setting for 2019 it pools losses
+from 2016–2018, weighting each bout equally. For 2020 it adds the 2019
+results, and so on. Exact ties favor the earlier grid entry. The reported
+2019–2025 scores measure this annual selection procedure. The proposed
+settings for a future fit use results through 2025 and have no holdout
+score. These are development estimates because earlier experiments
+informed the feature sets and search ranges.
+
+- [Search scores](artifacts/phase6-tuning/search.csv) and [annual choices](artifacts/phase6-tuning/choices.csv)
+- [Settings and proposed parameters](artifacts/phase6-tuning/results.json)
+- [Summary](artifacts/phase6-tuning/summary.csv) and [annual metrics](artifacts/phase6-tuning/yearly_metrics.csv)
+- [Per-bout probabilities](artifacts/phase6-tuning/predictions.csv) and [paired comparisons against M01](artifacts/phase6-tuning/comparisons.csv)
+
+| ID | Model | Inputs | Accuracy | Log loss | Mean train − validation accuracy |
+|---|---|---|---:|---:|---:|
+| M01 | Fixed logistic regression | 40 differences | 62.41% | 0.64937 | 0.52 pp |
+| T01 | Logistic regression | 40 differences | 62.73% | 0.64836 | 0.11 pp |
+| T02 | Random forest | 40 differences | 60.83% | 0.65599 | 6.06 pp |
+| T03 | Random forest | 80 individual | 61.28% | 0.66002 | 10.35 pp |
+| T04 | Random forest | 120 combined | 60.89% | 0.65625 | 9.08 pp |
+| T05 | XGBoost | 40 differences | 61.10% | 0.65386 | 4.01 pp |
+| T06 | XGBoost | 80 individual | 61.87% | 0.65631 | 6.88 pp |
+| T07 | XGBoost | 120 combined | 61.26% | 0.65320 | 6.85 pp |
+
+T01 gained 11 correct picks over M01. The paired 95% accuracy interval
+spans −0.37 to +1.00 percentage points. The log loss interval also
+includes zero. None of the seven paired accuracy tests passed Holm
+correction at 5%. The leading candidate for a future fit uses logistic
+regression with C = 0.003, selected using all development years. T01
+used C = 0.03 in 2019, 0.01 in 2020–2021 and 0.003 in 2022–2025.
+
+## Phase 6.6 CatBoost, generalized additive models and ensembles
+
+Use the Phase 6.5 development database and saved T01 predictions.
+
+```bash
+.venv/bin/python -m pip install -r requirements-training.txt
+scripts/python-training -m training.alternatives
+scripts/python-training -m training.ensembles
+scripts/python-training -m unittest tests.test_alternatives
+```
+
+The first runner fits 21 candidates on ten expanding annual folds
+(2016–2025). It uses the same 40 differences, 80 individual statistics
+and 120 combined inputs as Phase 6.4. Each layout has three CatBoost
+settings and four logistic GAM settings. The GAM adds regularized cubic
+spline terms for each input, with three or five uniform knots and
+C of 0.001 or 0.01. Imputation, knots and scaling use each training
+fold only. Both models average predictions across fighter orders.
+
+The second runner replays the saved predictions without fitting the base
+models again. For each year from 2019, it picks the layout and setting
+with the lowest pooled log loss in earlier years within each family.
+C120_2 won each CatBoost selection. The GAM used G120_0 through 2020
+and G80_0 thereafter. The codes identify the family, input count and
+zero-based setting in [settings.json](artifacts/phase6-alternatives/settings.json).
+
+All blends combine T01 and the two annual selections. They start with
+equal probability weights in 2019. For each subsequent year, the weighted
+blend minimizes log loss subject to nonnegative weights summing to one.
+Stacking fits logistic regression on the three log odds without an
+intercept. Both use earlier out-of-fold predictions only. Stacking
+coefficients need not sum to one. In-sample metrics apply to base models
+only. The 2026 holdout and production pipeline remain unchanged.
+
+| Method | Accuracy | Log loss | ROC AUC |
+|---|---:|---:|---:|
+| T01 tuned logistic | 62.73% | 0.64836 | 0.66899 |
+| CatBoost | 61.64% | 0.65199 | 0.66491 |
+| Logistic GAM | 61.69% | 0.64826 | 0.66750 |
+| Equal average | 62.53% | 0.64586 | 0.67402 |
+| Learned weights | 62.67% | 0.64610 | 0.67380 |
+| Stacking | 62.64% | 0.64574 | 0.67318 |
+
+T01 remains the accuracy benchmark on 3,485 development bouts. Stacking
+reduced log loss by 0.00262, with a paired 95% interval for the change
+of −0.00551 to +0.00027. No accuracy difference passed Holm correction
+across five tests. See [annual results](artifacts/phase6-alternatives/yearly_metrics.csv),
+[ensemble parameters](artifacts/phase6-alternatives/weights.csv),
+[error correlations](artifacts/phase6-alternatives/diversity.csv) and
+[paired comparisons](artifacts/phase6-alternatives/comparisons.csv).
