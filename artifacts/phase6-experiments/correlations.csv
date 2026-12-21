@@ -1,0 +1,12 @@
+first,second,correlation
+prior_fights,octagon_minutes,0.9270472834529611
+prior_win_rate,last_5_win_rate,0.9142129087307352
+sig_strike_differential,last_3_sig_differential,0.9120871234899065
+sig_strikes_landed_per_min,sig_strikes_attempted_per_min,0.8781075580412989
+last_3_win_rate,last_5_win_rate,0.8729244286949338
+sig_strike_accuracy,head_strike_accuracy,0.8675704893988513
+control_fraction,control_differential,0.8208635941806858
+takedown_defense,last_3_takedown_defense,0.8077454947723025
+prior_win_rate,last_3_win_rate,0.7995377052021531
+takedowns_per_15,takedown_attempts_per_15,0.7498405194028382
+sig_strikes_landed_per_min,sig_strike_differential,0.7008669050033596

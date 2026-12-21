@@ -1,7 +1,7 @@
 # Expanded fighter snapshots
 
-Phase 6.3.2 defines storage for 40 candidate inputs. The active API and weekly
-job still use `phase1-six-differences-v1`. No v2 writer or model is enabled yet.
+The Phase 6.3.8 writer populates 40 candidate inputs. Weekly ingestion
+refreshes both versions. FastAPI still serves `phase1-six-differences-v1`.
 
 ## Row identity and dates
 
@@ -119,5 +119,38 @@ opponent's rating immediately before the event. Count repeat meetings separately
   lock during the rewrite. Apply before writing v2. The downgrade refuses to
   discard populated v2 snapshots. Existing v1 readers and writers can run
   before and after the migration.
-- A future v2 writer should pass only writable fields to the batch upsert, in
-  separate batches from v1. Generated values are recalculated on updates.
+- `training.expanded_snapshots.build_expanded_snapshots` merges performance,
+  form and Elo one-to-one and reuses v1 physical measurements and eligibility.
+  An explicit cutoff excludes appearances on and after that date and adds
+  a cutoff snapshot for each previously seen fighter.
+- `database.expanded_snapshots.refresh_expanded_snapshots` checks the complete
+  set of fighter-date keys against PostgreSQL appearances, writes only the
+  54 writable fields and checks coverage before returning. PostgreSQL fills
+  the timestamp and 30 generated fields. The caller owns the transaction.
+- The first backfill covers fight days and the current cutoff. It does not
+  recreate older v1 publication cutoffs. Subsequent v2 cutoffs are retained.
+
+## Wave 1 implementation decisions
+
+- `training.form.build_form_history` counts decisive results for streaks and
+  win windows. Draws and no contests still count toward activity and recent
+  performance. The existing `features.snapshot_stats` supplies age. Use
+  `form_rates` to preview the 12 generated values after joining age and totals.
+- Exact ordering is unavailable for 71 fighter-days through December 12, 2026.
+  Form emits a warning and orders tied bouts by stable source fight ID after
+  taking the pre-day snapshot. This approximation can change later streaks or
+  windows that split a day. Check sensitivity before choosing these features.
+- `training.elo.build_elo_history` uses K = 32 and a 400-point rating scale.
+  Each bout uses the pre-day ratings. Apply summed changes after all bouts
+  that day. Draws score 0.5. No contests contribute to opponent strength
+  and leave both ratings unchanged.
+- Fit `training.smoothing.RateSmoother` on unique pre-fight training rows
+  before creating mirrored matchups. Each date uses each fighter's latest
+  available snapshot through that date. This avoids summing overlapping
+  career totals. A fighter's most recent bout enters the population when
+  another snapshot for them becomes available. Validation uses frozen
+  training priors. The 28 smoothed rates are appended to a copy.
+- Initial strengths are two fights, 600 seconds, 50 strike attempts and
+  five takedown attempts. Tune them during walk-forward experiments.
+  Zero strength returns observed rates. Without population evidence and
+  without personal exposure the rate stays missing.

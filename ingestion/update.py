@@ -8,6 +8,7 @@ from sqlalchemy import func, insert, select, text, update
 
 from database.catalog import build_catalog_from_db
 from database.connection import get_engine
+from database.expanded_snapshots import refresh_expanded_snapshots
 from database.models import ImportErrorRecord, ImportRun
 from ingestion.github import FILES, download, latest_commit
 from ingestion.run import import_history
@@ -41,12 +42,17 @@ def publish(connection, directory):
             raise ValueError(f"Unexpected data rejection: {error['error_message']}")
 
     snapshots = refresh_snapshots(connection)
+    expanded = refresh_expanded_snapshots(connection)
+    for field in ("historical", "latest", "as_of"):
+        if expanded[field] != snapshots[field]:
+            raise ValueError(f"Snapshot versions disagree on {field}")
+
     catalog = build_catalog_from_db(connection)
     if len(catalog["fighters"]) != snapshots["latest"]:
         raise ValueError("Snapshot batch is incomplete")
 
     counts["rows_rejected"] = len(errors)
-    return counts, errors, snapshots
+    return counts, errors, snapshots, expanded
 
 
 def update_from_github(engine, *, force=False):
@@ -81,7 +87,7 @@ def update_from_github(engine, *, force=False):
                 run_id = connection.scalar(
                     insert(ImportRun).values(status="RUNNING", source_hashes=hashes).returning(ImportRun.id)
                 )
-                counts, errors, snapshots = publish(connection, directory)
+                counts, errors, snapshots, expanded = publish(connection, directory)
 
             if errors:
                 connection.execute(insert(ImportErrorRecord).values(import_run_id=run_id), errors)
@@ -90,7 +96,10 @@ def update_from_github(engine, *, force=False):
                 .values(status="COMPLETED", finished_at=func.clock_timestamp(), **counts)
             )
 
-        return {"status": "updated", "commit": sha, "run_id": run_id, **counts, "snapshots": snapshots}
+        return {
+            "status": "updated", "commit": sha, "run_id": run_id, **counts,
+            "snapshots": snapshots, "expanded_snapshots": expanded,
+        }
 
     except Exception as error:
         # Record the failure separately, after rollback. A failed SHA is never a checkpoint.

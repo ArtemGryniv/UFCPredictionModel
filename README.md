@@ -392,8 +392,9 @@ ORDER BY source_file, source_row;
 
 ## PostgreSQL feature snapshots
 
-After the original manual import, run this command from the project root.
-The weekly updater runs this step automatically inside its transaction.
+After the original manual import, run the following command for the v1
+serving catalog. For expanded features, also run the Phase 6.3.8 backfill
+below. The weekly updater refreshes both versions inside one transaction.
 
 ```bash
 .venv/bin/python -m snapshots.run
@@ -478,7 +479,10 @@ profiles and no verified fighter ID in the fight results. Remove that entry
 when the correct identity is established and add a profile mapping before
 reprocessing. Future unknown duplicate identities stop the update for review.
 
-History, generated snapshots and the completed revision are committed together.
+History, v1 and v2 snapshots and the completed revision are committed together.
+The update checks that both versions report the same historical count, latest
+count and cutoff. The report separates `snapshots` (v1) and `expanded_snapshots`
+(v2). Unchanged GitHub revisions still skip the entire refresh.
 A failed update leaves the last successful revision active. Check the job log
 for network or Docker errors and inspect `import_errors` for row details. A
 failed revision remains eligible for retry. No changes produce no new run row.
@@ -563,7 +567,7 @@ automatically. The weekly updater continues to refresh data without training.
 
 See the [Phase 6.3.2 schema and feature definitions](docs/feature-snapshots-v2.md)
 for the 40 candidate features, supporting totals, exposure rules and migration
-notes. The existing model, serving catalog and scheduled writer still use v1.
+notes. The model and serving catalog use v1. The scheduled writer refreshes both versions.
 
 ## Phase 6.3.3 fighter-bout aggregation
 
@@ -621,3 +625,193 @@ assembly. The rates frame previews the 17 unsmoothed PostgreSQL outputs.
 A zero denominator produces a missing rate. A round without control clocks
 can still contribute strikes and takedowns. Neither function writes to the
 database. Keep generated rates out of snapshot inserts.
+
+## Phase 6.3.5–6.3.7 form, Elo and smoothing
+
+Use the fighter-bout DataFrame above to preview the expanded features in memory.
+The history builders share the same fighter and date keys. Validate those keys
+before combining the results.
+
+```python
+from training.elo import build_elo_history
+from training.form import build_form_history
+from training.performance import KEYS
+from training.smoothing import RateSmoother
+
+combined = history.copy()
+for build in (build_form_history, build_elo_history):
+    other = build(bouts, as_of=cutoff)
+    pd.testing.assert_frame_equal(combined[KEYS], other[KEYS], check_dtype=False)
+    combined = combined.merge(other, on=KEYS, validate="one_to_one")
+
+train = combined.loc[combined["as_of_date"] < "2025-01-01"]
+validation = combined.loc[combined["as_of_date"].between("2025-01-01", "2025-12-31")]
+smoother = RateSmoother().fit(train, cutoff="2025-01-01")
+preview = smoother.transform(validation)
+```
+
+See [feature definitions and assumptions](docs/feature-snapshots-v2.md) and
+the [division-change study](docs/weight-class-analysis.md). These previews
+leave PostgreSQL and the six-feature serving pipeline unchanged.
+
+## Phase 6.3.8 expanded PostgreSQL snapshots
+
+With migrations applied and fight history loaded, populate v2 from PostgreSQL
+without downloading data or retraining the model.
+
+```bash
+.venv/bin/python -m database.expanded_snapshots
+```
+
+The command checks out the same transaction lock as ingestion, rebuilds
+fight-day and latest rows and writes changes only for `phase6-expanded-v2`.
+Repeating it with unchanged input should report zero inserts and updates.
+The Saturday updater performs this work automatically on new revisions.
+Run the command once for an existing database even if GitHub has no new data.
+
+To inspect the latest batch in TablePlus, use the following query.
+
+```sql
+WITH expanded AS (
+    SELECT * FROM feature_snapshots
+    WHERE feature_version = 'phase6-expanded-v2'
+)
+SELECT f.name, s.as_of_date, s.prior_fights, s.elo_rating, s.avg_opponent_elo,
+       s.last_5_win_rate, s.finish_rate, s.sig_strike_accuracy, s.takedown_defense
+FROM expanded s
+JOIN fighters f ON f.id = s.fighter_id
+WHERE s.as_of_date = (SELECT max(as_of_date) FROM expanded)
+ORDER BY s.elo_rating DESC, f.id;
+```
+
+The model still receives six inputs. For future training, join on the fighter,
+event date and explicit version. Earlier latest batches are retained, so all
+rows in a version do not necessarily correspond to historical bouts. Fit
+smoothing on training folds only. Manual weight adjustments remain disabled.
+
+## Phase 6.3.9–6.3.10 walk-forward experiments and selection
+
+Run `.venv/bin/python -m training.experiments` after populating both snapshot
+versions. The command uses a read-only transaction. It checks the six original
+inputs and every annual baseline score against the Phase 6.2 reference before
+running comparisons. A changed development dataset requires reviewing that
+reference. It writes local results only. The Google Sheets tracker is a copy
+of the run, with no automatic synchronization.
+
+The 68 logistic regression configurations use the same 3,485 validation
+bouts in seven expanding folds from 2019 to 2025. Each training fold ends
+before January 1 of the validation year. A fighter's pre-bout statistics can
+include completed fights earlier in the validation year. Smoothing priors,
+imputation, scaling, PCA and regression are fitted only on training data.
+Each fight is scored in both orientations after splitting. Pooled metrics
+weight bouts equally. The 2026 holdout is excluded.
+
+See [the experiment leaderboard](artifacts/phase6-experiments/experiments.csv),
+[annual scores](artifacts/phase6-experiments/yearly_metrics.csv),
+[feature decisions](artifacts/phase6-experiments/feature_selection.csv),
+[correlations](artifacts/phase6-experiments/correlations.csv) and
+[the full configurations](artifacts/phase6-experiments/results.json).
+
+| ID | Configuration | Accuracy | Log loss | Brier | ROC AUC |
+|---|---|---:|---:|---:|---:|
+| E001 | Original six | 58.85% | 0.66934 | 0.23836 | 0.62410 |
+| E002 | All 40 | 62.09% | 0.65455 | 0.23080 | 0.66041 |
+| E046 | Remove recent takedown defense | 62.55% | 0.65413 | 0.23061 | 0.66113 |
+| E056 | Rolling selection | 61.49% | 0.65654 | 0.23178 | 0.65589 |
+| E067 | Default smoothing and 95% PCA | 62.15% | 0.64905 | 0.22877 | 0.66723 |
+| E068 | Double smoothing | 62.41% | 0.64937 | 0.22885 | 0.66745 |
+
+For individual ablations, a positive loss change means removing that input
+worsened pooled log loss relative to E002. The 23 positive inputs form an
+exploratory shortlist. E056 starts with all 40 in 2019 and reselects using
+only completed validation years. Its score does not evaluate the final fixed
+shortlist. Correlations are descriptive pairwise Pearson values with absolute
+magnitude at least 0.7. They do not determine selection.
+
+Carry E067 and E068 into model comparison. The small loss gap is exploratory
+after comparing many variants. No model was promoted and no stored feature
+was dropped. The API continues using the original six inputs.
+
+## Phase 6.3.11 generalization and paired comparisons
+
+Run the following from the repository root. The middle command reads only
+the saved results. The first and last use read-only PostgreSQL transactions.
+
+```bash
+.venv/bin/python -m training.experiments
+.venv/bin/python -m training.diagnostics
+.venv/bin/python -m training.learning_curves
+```
+
+Files are under `artifacts/phase6-experiments/`. Re-run all three after
+changing the experiments. The Google Sheets tracker is a point-in-time copy.
+
+- `yearly_metrics.csv` includes in-sample and validation accuracy, log loss,
+  Brier score and ROC AUC. Gaps are training minus validation. A positive
+  accuracy or AUC gap and a negative loss or Brier gap favor training.
+  `generalization.csv` averages annual scores equally. The leaderboard pools
+  validation predictions instead. Training cohorts overlap across years.
+- `predictions.csv` has one row per unique validation fight. Each experiment
+  column contains the probability that side A wins. Its `_reverse` column
+  records the probability that side B wins after swapping. Saving both
+  preserves exact threshold behavior near 50%. The diagnostic replay checks
+  all annual scores and complementary probabilities before comparing models.
+- `comparisons.csv` contains 67 comparisons against E001, 66 against E002
+  and three among E066–E068. All changes are candidate minus reference.
+  Each bout contributes the mean of its two orientations. A changed winner
+  on swap earns half credit. Only the two-sided exact McNemar test excludes
+  such bouts for either model, recorded in `excluded`. Wins and losses count
+  discordant pairs. Holm correction covers all 136 accuracy p-values.
+- The 95% percentile intervals use 10,000 paired resamples of whole event
+  dates within each year (seed 6311), holding fitted models fixed. Intervals
+  for accuracy, log loss and Brier are pointwise. They do not correct for
+  multiple comparisons. McNemar assumes independent fights. Repeated fighters
+  and overlapping training histories may create dependence across dates.
+- `learning_curves.csv` compares 1, 2, 5 and 10 recent training years and
+  all prior history on the same 515 bouts from 2025. Each window refits
+  preprocessing, smoothing where applicable and the classifier. Career
+  histories still use earlier bouts. E056 holds the 2025 feature list
+  fixed. Expanding the window changes both sample size and fight era.
+
+E002 gained 3.24 percentage points over E001 (95% interval +1.56 to
++4.94, Holm p = 0.02805). None of the tested alternatives improved accuracy
+over E002 at the corrected 5% threshold. E068 improved log loss over E002
+by 0.00518, while E067's 0.00032 advantage over E068 had an interval
+spanning zero. These comparisons inform model selection on development data.
+No 2026 outcomes enter these diagnostics.
+
+## Phase 6.3.12 matchup representations
+
+Run `.venv/bin/python -m training.representations` after Phase 6.3.11.
+The runner checks both orientations against the saved E068 predictions and
+writes [results](artifacts/phase6-experiments/representations/summary.csv),
+[paired comparisons](artifacts/phase6-experiments/representations/comparisons.csv),
+per-fight predictions and yearly JSON in the same subdirectory.
+
+Four layouts use double smoothing, logistic regression with C = 1 and
+no PCA on the same 2019–2025 expanding folds. Missing values are imputed
+after constructing each layout. Individual columns swap sides when mirrored.
+For the 80- and 120-column layouts, average the forward probability and
+one minus the reverse probability to remove small solver-dependent order
+effects. Signed differences and interactions negate on swap.
+
+| ID | Inputs | Accuracy | Log loss |
+|---|---|---:|---:|
+| R00 | 40 differences | 62.41% | 0.64937 |
+| R01 | 80 individual stats | 62.35% | 0.64877 |
+| R02 | 120 individual stats and differences | 62.21% | 0.64900 |
+| R03 | 40 differences and six interactions | 62.50% | 0.65003 |
+
+R03 subtracts B's product from A's for each of the following terms.
+
+- Takedowns per 15 minutes × opponent takedown vulnerability
+- Significant strike accuracy × opponent striking vulnerability
+- Knockdowns per 15 minutes × opponent knockdowns suffered per 15 minutes
+- Submission attempts per 15 minutes × opponent submission loss rate
+- Positive reach advantage in inches × significant strike attempts per minute
+- Age relative to 30 × years since last appearance
+
+Vulnerability is one minus the corresponding defense rate. The three
+accuracy comparisons against R00 form a separate Holm family. All paired
+95% intervals for accuracy and log loss include zero. Keep R00 as the
+linear reference. Test individual stats again with nonlinear models.

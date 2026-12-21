@@ -3,7 +3,8 @@ from unittest.mock import patch
 
 from sqlalchemy import select, func
 
-from database.models import FeatureSnapshot, ImportRun, Fighter
+from database.models import EXPANDED_VERSION, FeatureSnapshot, ImportRun, Fighter
+from features import FEATURE_VERSION
 from ingestion.github import FILES
 from ingestion.run import run_import
 from ingestion.update import update_from_github
@@ -38,8 +39,15 @@ class UpdateTests(TemporaryDatabase):
             report = update_from_github(self.engine)
             self.assertEqual(report["status"], "updated")
             self.assertEqual(report["snapshots"]["latest"], 2743)
+            self.assertEqual(report["expanded_snapshots"], report["snapshots"])
+            self.assertEqual(report["expanded_snapshots"]["rows_inserted"], 20360)
             self.assertEqual(update_from_github(self.engine)["status"], "unchanged")
             self.assertEqual(download.call_count, 2)
+
+            repeated = update_from_github(self.engine, force=True)
+            for version in ("snapshots", "expanded_snapshots"):
+                self.assertEqual(repeated[version]["rows_inserted"], 0)
+                self.assertEqual(repeated[version]["rows_updated"], 0)
 
             def truncate_after_complete_line(sha, directory):
                 copy_files(sha, directory)
@@ -53,5 +61,7 @@ class UpdateTests(TemporaryDatabase):
 
             with self.engine.connect() as connection:
                 self.assertEqual(connection.scalar(select(func.count()).select_from(Fighter)), 4614)
-                self.assertEqual(connection.scalar(select(func.count()).select_from(FeatureSnapshot)), 20360)
+                version = FeatureSnapshot.feature_version
+                totals = connection.execute(select(version, func.count()).group_by(version))
+                self.assertEqual(dict(totals.all()), {FEATURE_VERSION: 20360, EXPANDED_VERSION: 20360})
             self.assertEqual(update_from_github(self.engine)["status"], "unchanged")
