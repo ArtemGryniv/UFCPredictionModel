@@ -1,6 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import type { Fighter, Stats } from "./api";
-import { available, height, percent } from "./format";
+import { available, dateLabel, height, percent } from "./format";
 import "./comparison.css";
 
 type Row<Key extends string = string> = [Key, string, ((value: number) => string)?];
@@ -130,6 +130,20 @@ export function Comparison({ a, b }: { a: Fighter; b: Fighter }) {
         <span>Recorded UFC history</span>
         <strong>{b.label}</strong>
       </div>
+
+      {(a.weight_class !== undefined || b.weight_class !== undefined) && (
+        <div className="stat division-row">
+          <div>
+            <b>{a.weight_class ?? "Unknown"}</b>
+            {a.weight_class_date && <small>{dateLabel(a.weight_class_date)}</small>}
+          </div>
+          <span>Last standard division</span>
+          <div>
+            <b>{b.weight_class ?? "Unknown"}</b>
+            {b.weight_class_date && <small>{dateLabel(b.weight_class_date)}</small>}
+          </div>
+        </div>
+      )}
 
       {basics.map(([key, label, fmt]) => {
         const x = a.stats[key];

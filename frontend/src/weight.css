@@ -1,0 +1,83 @@
+.division-row {
+  gap: 8px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--line);
+}
+
+.division-row small {
+  display: block;
+  margin-top: 4px;
+}
+
+.weight-notice {
+  margin: 16px 0;
+  padding: 16px;
+  background: #ffbc5210;
+  border-left: 3px solid #f7bb63;
+  border-radius: 4px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.weight-notice strong,
+.explanation .manual-factor {
+  color: #ffcb84;
+}
+
+.weight-notice p {
+  margin-top: 6px;
+  font-size: 0.9rem;
+}
+
+.original-odds {
+  margin: 12px 0;
+  padding: 12px 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  border-block: 1px solid var(--line);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.original-odds span:nth-child(2) {
+  color: var(--muted);
+}
+
+.original-odds span:last-child {
+  text-align: right;
+}
+
+.original-odds b {
+  display: block;
+}
+
+@media (max-width: 560px) {
+  .comparison .division-row {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    row-gap: 6px;
+  }
+
+  .division-row > span {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .original-odds {
+    align-items: end;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .original-odds span:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    text-align: center;
+  }
+
+  .result h2 em {
+    font-size: clamp(30px, 9vw, 44px);
+  }
+}

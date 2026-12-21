@@ -4,6 +4,7 @@ import math
 from scipy.special import expit
 
 from explanations import explain
+from weight_adjustment import adjust_matchup
 from fighters import FighterPredictor
 from production_config import FEATURES, FEATURE_VERSION, MODEL_VERSION
 
@@ -44,10 +45,14 @@ class ExpandedPredictor(FighterPredictor):
         # The calibrated logistic classifier is additive on the log-odds scale.
         terms = explanation["contributions"]
         logit = explanation["intercept"] + math.fsum(item["log_odds"] for item in terms)
-        probability = float(expit(logit))
+        calibrated = float(expit(logit))
+        probability, adjustment = adjust_matchup(calibrated, a.get("weight_class"), b.get("weight_class"))
         return {
             "fighter_a": a, "fighter_b": b,
             "fighter_a_probability": probability, "fighter_b_probability": 1 - probability,
+            "model_fighter_a_probability": calibrated,
+            "model_fighter_b_probability": 1 - calibrated,
+            "weight_adjustment": adjustment,
             "features": features, "explanation": explanation,
             "model_version": MODEL_VERSION, "feature_version": FEATURE_VERSION,
             "feature_as_of": self.catalog["feature_as_of"], "data_through": self.catalog["data_through"],

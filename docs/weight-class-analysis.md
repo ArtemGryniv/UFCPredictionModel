@@ -49,7 +49,7 @@ on January 31, 2015. Their previous bouts were at welterweight and
 heavyweight respectively. Both competed at middleweight when they met.
 A large gap in previous divisions can therefore overstate the mismatch.
 
-## Recommendation
+## Original research recommendation
 
 Keep automatic adjustments off. Two steps is a useful threshold for a
 warning about limited evidence. Neither threshold supports a calibrated
@@ -60,5 +60,11 @@ fighter A's probability and two explicit division labels. It adds
 `sign(gap) × strength × max(0, abs(gap) - threshold + 1)²` to A's log-odds.
 Threshold can be 2 or 3. Strength defaults to zero. Unknown or incompatible
 divisions leave the input unchanged. Swapping fighters reverses the shift.
-The API and training pipeline never call it. Any nonzero strength is a
-manual assumption and needs separate disclosure if displayed.
+## Phase 7.8 simulator
+
+The live simulator explicitly chooses strength 0.2 and threshold 2 for
+hypothetical fights. It displays the unadjusted probabilities and warns
+that the adjustment is a manual assumption. The 48-feature pipeline and
+reported evaluation scores exclude this rule. The simulator looks back
+to the last standard division, even across catchweight or openweight bouts.
+The transition study above uses immediately consecutive appearances only.

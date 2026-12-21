@@ -12,3 +12,9 @@ export const dateLabel = (d: string) =>
 
 export const available = (n: number | null, format: (x: number) => string = String) =>
   n === null ? "—" : format(n);
+
+export function winProbability(value: number) {
+  if (value > 0 && value < 0.001) return "<0.1%";
+  if (value < 1 && value > 0.999) return ">99.9%";
+  return percent(value);
+}

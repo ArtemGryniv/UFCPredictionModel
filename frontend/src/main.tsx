@@ -126,7 +126,7 @@ function Model() {
         </div>
 
         <p className="note">
-          Bar widths show fight counts. Each test fight was scored in both orders, producing{" "}
+          Scores cover the trained model before any manual weight adjustments. Bar widths show fight counts. Each test fight was scored in both orders, producing{" "}
           {e.evaluation_rows.toLocaleString("en-US")} evaluation rows.
         </p>
       </section>

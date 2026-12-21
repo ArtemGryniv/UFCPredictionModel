@@ -4,6 +4,7 @@ import "./explanation.css";
 export function Explanation({ result }: { result: Prediction }) {
   if (!result.explanation) return null;
 
+  const adjustment = result.weight_adjustment;
   const { contributions } = result.explanation;
   const ranked = contributions
     .filter((item) => !item.imputed && Math.abs(item.log_odds) >= 0.0005)
@@ -19,6 +20,13 @@ export function Explanation({ result }: { result: Prediction }) {
     <section className="panel explanation" aria-label="Prediction factors">
       <h2>What shaped the prediction</h2>
       <p>Longer bars show a stronger influence on the model’s estimate.</p>
+      {adjustment?.applied && (
+        <p className="manual-factor">
+          These factors explain the original prediction. The separate weight adjustment adds{" "}
+          {adjustment.log_odds_shift > 0 ? "+" : ""}{adjustment.log_odds_shift.toFixed(2)} to{" "}
+          {result.fighter_a.label}’s log odds.
+        </p>
+      )}
 
       <div className="factor-grid">
         {sides.map(({ fighter, direction, sign }) => {

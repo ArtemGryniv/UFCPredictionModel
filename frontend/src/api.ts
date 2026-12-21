@@ -18,6 +18,8 @@ export type Stats = {
 
 export type Fighter = Summary & {
   stats: Stats;
+  weight_class?: string | null;
+  weight_class_date?: string | null;
   performance?: Record<string, number | null> | null;
   last_fight_date: string | null;
 };
@@ -35,7 +37,19 @@ export type Contribution = {
   imputed: boolean;
 };
 
+export type WeightAdjustment = {
+  applied: boolean;
+  reason: "applied" | "below_threshold" | "unknown" | "incompatible" | "boundary";
+  division_gap: number | null;
+  log_odds_shift: number;
+  strength: number;
+  threshold: number;
+};
+
 export type Prediction = Coverage & {
+  model_fighter_a_probability?: number;
+  model_fighter_b_probability?: number;
+  weight_adjustment?: WeightAdjustment | null;
   fighter_a: Fighter;
   fighter_b: Fighter;
   fighter_a_probability: number;

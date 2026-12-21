@@ -64,6 +64,8 @@ class Fighter(FighterSummary):
     profile_url: str
     aliases: list[str]
     last_fight_date: date | None
+    weight_class: str | None = None
+    weight_class_date: date | None = None
     stats: FighterStats
     performance: dict[str, float | None] | None = None
 
@@ -93,7 +95,19 @@ class Explanation(BaseModel):
     contributions: list[Contribution]
 
 
+class WeightAdjustment(BaseModel):
+    applied: bool
+    reason: Literal["applied", "below_threshold", "unknown", "incompatible", "boundary"]
+    division_gap: int | None = Field(description="Signed division difference, positive when A is heavier")
+    log_odds_shift: float = Field(description="Manual addition to fighter A's calibrated log odds")
+    strength: float
+    threshold: int
+
+
 class PredictionResponse(Coverage):
+    model_fighter_a_probability: Probability | None = None
+    model_fighter_b_probability: Probability | None = None
+    weight_adjustment: WeightAdjustment | None = None
     explanation: Explanation | None = None
     fighter_a: Fighter
     fighter_b: Fighter

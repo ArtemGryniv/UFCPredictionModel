@@ -136,3 +136,37 @@ test("failed prediction can be retried without losing the fighters", async ({ pa
   await page.getByText("Predict fight", { exact: true }).click();
   await expect(page.locator("em")).toHaveCount(2);
 });
+
+for (const width of [375, 1280]) {
+  test("weight mismatch and reverse at " + width, async ({ page }, info) => {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto("/");
+    for (const [corner, name] of [["Red", "Jon Jones"], ["Blue", "Alexander Volkanovski"]]) {
+      await page.getByRole("combobox", { name: corner + " corner" }).fill(name);
+      await page.getByRole("option", { name, exact: true }).click();
+    }
+
+    await expect(page.locator(".division-row")).toContainText("Heavyweight");
+    await expect(page.locator(".division-row")).toContainText("Featherweight");
+    const notice = page.getByLabel("Manual weight adjustment");
+    const probabilities = page.locator(".result em");
+    await page.getByRole("button", { name: "Predict fight" }).click();
+    await expect(notice).toContainText("5 divisions apart");
+    await expect(notice).toContainText("favors Jon Jones");
+    await expect(page.locator(".manual-factor")).toContainText("+3.20");
+    const original = await page.locator(".original-odds b").allTextContents();
+    const adjusted = await probabilities.allTextContents();
+    expect(original).toHaveLength(2);
+    expect(adjusted).not.toEqual(original);
+    await layout(page);
+    await page.screenshot({ path: info.outputPath("mismatch.png"), fullPage: true, animations: "disabled" });
+
+    await page.getByLabel("Swap fighters").click();
+    await expect(notice).toHaveCount(0);
+    await page.getByRole("button", { name: "Predict fight" }).click();
+    await expect(probabilities).toHaveText(adjusted.reverse());
+    await expect(page.locator(".original-odds b")).toHaveText(original.reverse());
+    await expect(page.locator(".manual-factor")).toContainText("-3.20");
+    await layout(page);
+  });
+}

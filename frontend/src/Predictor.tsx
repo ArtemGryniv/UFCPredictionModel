@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeftRight, ArrowRight, RotateCcw, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { api, type Fighter, type Prediction } from "./api";
-import { percent, dateLabel } from "./format";
+import { winProbability, dateLabel } from "./format";
 import { FighterSearch } from "./FighterSearch";
-
+import { WeightNotice } from "./WeightNotice";
 import { Comparison } from "./Comparison";
 import { Explanation } from "./Explanation";
 
@@ -13,27 +13,29 @@ export { Comparison };
 export function Result({ result: r }: { result: Prediction }) {
   const a = r.fighter_a_probability;
   const b = r.fighter_b_probability;
+  const adjusted = r.weight_adjustment?.applied;
   const favorite = a > b ? r.fighter_a.label : r.fighter_b.label;
 
   return (
     <section className="panel result" aria-live="polite">
-      <div className="eyebrow">Win probability</div>
+      <div className="eyebrow">{adjusted ? "Weight-adjusted estimate" : "Win probability"}</div>
 
       <div className="flex justify-between gap-4">
         <h2>
           {r.fighter_a.label}
-          <em>{percent(a)}</em>
+          <em>{winProbability(a)}</em>
         </h2>
         <h2>
           {r.fighter_b.label}
-          <em>{percent(b)}</em>
+          <em>{winProbability(b)}</em>
         </h2>
       </div>
 
       <div className="track">
         <div style={{ width: 100 * a + "%" }} />
       </div>
-      <p>{a === b ? "Even matchup" : "Model favorite · " + favorite}</p>
+      <p>{a === b ? "Even matchup" : (adjusted ? "Adjusted favorite · " : "Model favorite · ") + favorite}</p>
+      <WeightNotice result={r} />
       <small>
         Historical estimate · Data through {dateLabel(r.data_through)} ·{" "}
         <Link to="/metrics">{r.model_version} ↗</Link>

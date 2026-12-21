@@ -2,7 +2,7 @@
 
 An ongoing machine-learning project that predicts the probability of Fighter A defeating Fighter B using only information available before the fight.
 
-## Current release · Phase 7.1–7.7
+## Current release · Phase 7.1–7.8
 
 FastAPI now serves **phase7-v1**, a calibrated logistic regression using 48
 pre-fight differences. Follow [FastAPI setup](#fastapi-backend) and
@@ -56,10 +56,37 @@ The predictor smooths sparse rates toward training estimates. It imputes
 missing differences with training medians, standardizes the result and
 multiplies each value by its fitted coefficient. Adding all 48 signed
 contributions and the intercept produces the log odds for the red corner.
-Applying the logistic function gives the displayed probability. These
+Applying the logistic function gives the calibrated model probability. These
 contributions describe the model, not causal effects. The UI shows up to
 three leading observed factors for each fighter. The API includes all
 terms and marks imputed inputs.
+
+### Phase 7.8 · Hypothetical weight differences
+
+Each catalog refresh finds the latest **standard division** before the
+snapshot date, skipping catchweight, openweight and unrecognized labels.
+Different standard divisions on the latest qualifying date make the class
+unknown. Fighter details include `weight_class` and `weight_class_date`.
+These are historical bout labels, not current measurements.
+
+For fighters on the same division ladder separated by at least two steps,
+[the simulator](weight_adjustment.py) adds a signed shift to fighter A's
+calibrated log odds. The magnitude is `0.2 × (gap − 1)²` using the absolute
+gap. The sign favors the heavier division. An even matchup becomes 55.0%
+for the heavier fighter at two divisions and 96.1% at five. Same or adjacent
+divisions, unknown classes and different ladders retain the model estimate.
+
+- `fighter_a_probability` and `fighter_b_probability` contain the final estimates.
+- `model_fighter_a_probability` and `model_fighter_b_probability` preserve
+  the original probabilities from the frozen pipeline.
+- `weight_adjustment` records whether the rule applied, why, the signed
+  gap (positive when A is heavier), threshold, strength and log-odds shift.
+- `explanation` describes only the 48 fitted inputs. Add the separate shift
+  to the sum of the terms and intercept before applying the logistic function.
+
+The rule is a manual assumption. [The division study](docs/weight-class-analysis.md)
+found no comparable gaps of four or more steps. Model scores above and in
+the metrics page exclude this adjustment. The six-input offline CLI is unchanged.
 
 ## Phase 1
 
@@ -234,7 +261,8 @@ Endpoints:
   (maximum 100 results; an empty query returns the first alphabetical results).
 - `GET /api/v1/fighters/{id}`: fighter details and comparison statistics.
 - `POST /api/v1/predictions`: both probabilities, fighter statistics, 48
-  differences, signed explanation terms, missing-data flags, cutoff dates and evaluation URL.
+  differences, original model estimates, manual adjustment details, signed
+  explanation terms, missing-data flags, cutoff dates and evaluation URL.
 - `GET /api/v1/models/current`: measured evaluation, split dates, feature order,
   dependency versions, and saved-model verification results.
 
@@ -750,7 +778,7 @@ ORDER BY s.elo_rating DESC, f.id;
 The legacy CLI uses six inputs. For expanded training, join on the fighter,
 event date and explicit version. Earlier latest batches are retained, so all
 rows in a version do not necessarily correspond to historical bouts. Fit
-smoothing on training folds only. Manual weight adjustments remain disabled.
+smoothing on training folds only. Training and evaluation exclude the Phase 7.8 serving adjustment.
 
 ## Phase 6.3.9–6.3.10 walk-forward experiments and selection
 

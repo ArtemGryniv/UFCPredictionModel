@@ -13,6 +13,7 @@ from production_config import FEATURES, FEATURE_VERSION
 from training.adjusted_history import build_adjusted_history
 from training.aggregation import build_fighter_bout_stats
 from training.performance import KEYS, TOTALS, build_performance_history
+from weight_adjustment import latest_divisions
 from training.smoothing import DEFAULT_STRENGTHS, RateSmoother, rate_inputs
 
 
@@ -59,10 +60,12 @@ def build_serving_catalog(connection, priors):
     bouts = build_fighter_bout_stats(connection, before=cutoff)
     frame = serving_frame(latest, bouts, priors, as_of=cutoff)
     labels = {rule["profile_id"]: rule["fighter_key"] for rule in CORRECTIONS["weight_class_identities"]}
+    divisions = latest_divisions(bouts)
     fighters = []
     for row in frame.to_dict("records"):
         fighter_id = row["ufcstats_id"]
         previous = row["last_fight_date"]
+        weight_class, recorded = divisions.get(row["fighter_id"], (None, None))
         stats = {field: optional_number(row[field]) for field in STAT_FIELDS}
         performance = {field: optional_number(row[field]) for field in FEATURES}
         model_stats = {}
@@ -76,6 +79,8 @@ def build_serving_catalog(connection, priors):
             "aliases": [row["name"]],
             "profile_url": row["profile_url"],
             "last_fight_date": previous.date().isoformat() if pd.notna(previous) else None,
+            "weight_class": weight_class,
+            "weight_class_date": recorded,
             "stats": stats,
             "performance": performance,
             "model_stats": model_stats,
