@@ -1,55 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeftRight, ArrowRight, RotateCcw, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { api, type Fighter, type Prediction, type Stats } from "./api";
-import { available, height, percent, dateLabel } from "./format";
+import { api, type Fighter, type Prediction } from "./api";
+import { percent, dateLabel } from "./format";
 import { FighterSearch } from "./FighterSearch";
 
-const rows: [keyof Stats, string, ((n: number) => string)?][] = [
-  ["age_years", "Age", (x) => String(Math.floor(x))],
-  ["height_inches", "Height", height],
-  ["reach_inches", "Reach", (x) => x + "″"],
-  ["prior_fights", "Decisive fights"],
-  ["prior_wins", "Wins"],
-  ["prior_losses", "Losses"],
-  ["prior_win_rate", "Win rate", percent],
-  ["days_since_last_fight", "Days inactive"],
-];
+import { Comparison } from "./Comparison";
+import { Explanation } from "./Explanation";
 
-export function Comparison({ a, b }: { a: Fighter; b: Fighter }) {
-  return (
-    <section className="panel comparison">
-      <h2>Tale of the tape</h2>
-
-      <div className="stat names">
-        <strong>{a.label}</strong>
-        <span>Recorded UFC history</span>
-        <strong>{b.label}</strong>
-      </div>
-
-      {rows.map(([key, label, fmt]) => {
-        const x = a.stats[key];
-        const y = b.stats[key];
-        const max = Math.max(x ?? 0, y ?? 0, 1);
-
-        return (
-          <div className="stat" key={key}>
-            <b>{available(x, fmt)}</b>
-            <span>{label}</span>
-            <b>{available(y, fmt)}</b>
-            {x !== null && y !== null && (
-              <div className="bars">
-                <i style={{ width: (50 * x) / max + "%" }} />
-                <i style={{ width: (50 * y) / max + "%" }} />
-              </div>
-            )}
-          </div>
-        );
-      })}
-      <small>— indicates unavailable data. Records count decisive outcomes only.</small>
-    </section>
-  );
-}
+export { Comparison };
 
 export function Result({ result: r }: { result: Prediction }) {
   const a = r.fighter_a_probability;
@@ -193,7 +152,12 @@ export default function Predictor() {
         {error && <p role="alert">{error}</p>}
       </div>
 
-      {result && <Result result={result} />}
+      {result && (
+        <>
+          <Result result={result} />
+          <Explanation result={result} />
+        </>
+      )}
 
       {a && b && a.id !== b.id && <Comparison a={a} b={b} />}
 

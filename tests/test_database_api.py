@@ -10,6 +10,7 @@ from sqlalchemy.exc import OperationalError
 from api import API_PREFIX, create_app
 from database.models import FeatureSnapshot, Fighter
 from fighters import FighterPredictor
+from model_config import MODEL_PATH
 from ingestion.run import run_import
 from snapshots.run import run_snapshots
 
@@ -28,7 +29,7 @@ class StartupTests(unittest.TestCase):
                     pass
 
 
-class DatabaseApiTests(TemporaryDatabase):
+class LegacyDatabaseApiTests(TemporaryDatabase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -48,7 +49,7 @@ class DatabaseApiTests(TemporaryDatabase):
         event.listen(self.engine, "before_cursor_execute", record_query)
         self.addCleanup(event.remove, self.engine, "before_cursor_execute", record_query)
 
-        app = create_app()
+        app = create_app(model_path=MODEL_PATH)
         with patch("pandas.read_csv", side_effect=AssertionError("Unexpected CSV read")), TestClient(app) as client:
             self.assertEqual(len(queries), 1)
             cached = app.state.predictor.fighters
@@ -93,7 +94,7 @@ class DatabaseApiTests(TemporaryDatabase):
             FeatureSnapshot.fighter_id == select(Fighter.id).where(Fighter.ufcstats_id == fighter_id).scalar_subquery(),
             FeatureSnapshot.as_of_date == date.fromisoformat(self.offline.catalog["feature_as_of"]),
         )
-        app = create_app()
+        app = create_app(model_path=MODEL_PATH)
         try:
             with TestClient(app) as client:
                 with self.engine.begin() as connection:
@@ -122,7 +123,7 @@ class DatabaseApiTests(TemporaryDatabase):
             FeatureSnapshot.fighter_id == select(Fighter.id).where(Fighter.ufcstats_id == fighter_id).scalar_subquery(),
             FeatureSnapshot.as_of_date == date.fromisoformat(self.offline.catalog["feature_as_of"]),
         )
-        app = create_app(refresh_seconds=0.1)
+        app = create_app(model_path=MODEL_PATH, refresh_seconds=0.1)
         try:
             with TestClient(app) as client:
                 old = app.state.predictor

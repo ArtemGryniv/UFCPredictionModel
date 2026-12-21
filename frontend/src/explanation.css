@@ -1,0 +1,70 @@
+.explanation p {
+  margin-top: 8px;
+  font-size: 0.875rem;
+}
+
+.factor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 38px;
+  margin: 22px 0;
+}
+
+.factor-side {
+  --factor-color: var(--red);
+}
+
+.factor-side:last-child {
+  --factor-color: var(--blue);
+}
+
+.factor-side h3 {
+  color: var(--factor-color);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.factor-side li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px 12px;
+  margin-top: 16px;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.factor-side b {
+  font-variant-numeric: tabular-nums;
+  color: var(--factor-color);
+}
+
+.factor-meter {
+  grid-column: 1 / -1;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.factor-meter div {
+  height: 5px;
+  background: var(--factor-color);
+  border-radius: inherit;
+}
+
+.explanation details {
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.explanation summary {
+  padding-top: 16px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .factor-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}

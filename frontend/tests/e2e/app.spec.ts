@@ -65,10 +65,24 @@ for (const [width, height] of [
         (n) => (100 * n).toFixed(1) + "%",
       );
       await expect(probs).toHaveText(values);
+      expect(Object.keys(data.features)).toHaveLength(48);
+      expect(data.explanation.contributions).toHaveLength(48);
+      const factors = page.getByRole("region", { name: "Prediction factors" });
+      await expect(factors).toBeVisible();
+      await factors.locator("summary").click();
+      await expect(factors).toContainText("log odds");
       await capture("prediction");
+      const groups = page.locator(".comparison details");
+      await expect(groups).toHaveCount(6);
+      for (const group of await groups.all()) {
+        await group.locator("summary").click();
+        await expect(group.locator("table")).toBeVisible();
+      }
+      await capture("expanded");
 
       await page.getByLabel("Swap fighters").click();
       await expect(probs).toHaveCount(0);
+      await expect(factors).toHaveCount(0);
       await predict.click();
       await expect(probs).toHaveText([...values].reverse());
 

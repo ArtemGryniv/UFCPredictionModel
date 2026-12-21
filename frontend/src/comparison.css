@@ -1,0 +1,101 @@
+.comparison > small {
+  line-height: 1.5;
+}
+
+.comparison details {
+  border-top: 1px solid var(--line);
+}
+
+.comparison details:first-of-type {
+  margin-top: 24px;
+}
+
+.comparison summary {
+  cursor: pointer;
+  padding: 18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font: 700 1.35rem/1.1 "Barlow Condensed", sans-serif;
+  text-transform: uppercase;
+  list-style: none;
+}
+
+.comparison summary::-webkit-details-marker {
+  display: none;
+}
+
+.comparison summary svg {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.comparison details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.comparison summary:hover svg {
+  color: white;
+}
+
+.comparison details small {
+  margin: 0 0 12px;
+  line-height: 1.5;
+  max-width: 80ch;
+}
+
+.comparison table {
+  table-layout: fixed;
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.comparison th, .comparison td {
+  padding-block: 13px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.comparison tr + tr, .comparison tbody {
+  border-top: 1px solid var(--line);
+}
+
+.comparison tr > :last-child {
+  text-align: right;
+}
+
+.comparison tr > :nth-child(2) {
+  width: 40%;
+  padding-inline: 6px;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.comparison thead th:first-child {
+  color: var(--red);
+}
+
+.comparison thead th:last-child {
+  color: var(--blue);
+}
+
+@media (max-width: 520px) {
+  .comparison table {
+    font-size: 0.8125rem;
+  }
+
+  .comparison tr > :nth-child(2) {
+    font-size: 0.75rem;
+    width: 38%;
+  }
+
+  .comparison summary {
+    font-size: 1.2rem;
+  }
+}

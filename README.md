@@ -2,6 +2,65 @@
 
 An ongoing machine-learning project that predicts the probability of Fighter A defeating Fighter B using only information available before the fight.
 
+## Current release · Phase 7.1–7.7
+
+FastAPI now serves **phase7-v1**, a calibrated logistic regression using 48
+pre-fight differences. Follow [FastAPI setup](#fastapi-backend) and
+[React setup](#react-frontend) to run the app locally. The original
+six-input Python CLI remains available for legacy experiments.
+
+| Sample | Distinct bouts | Accuracy | Log loss | Brier | ROC AUC |
+|---|---:|---:|---:|---:|---:|
+| Walk-forward selection, 2019–2025 | 3,485 | 62.84% | 0.64662 | 0.22761 | 0.67196 |
+| Frozen model, Jan 24–Dec 12, 2026 | 521 | 63.92% | 0.63904 | 0.22324 | 0.69228 |
+
+The model scored 333 of 521 decisive fights correctly. The win-rate-only
+comparison scored 59.98% on the same sample. This is a chronological
+holdout for Phase 7. Some 2026 results appeared in earlier Phase 1
+metrics. Reserve future events for a prospective evaluation. The API
+requires at least one decisive fight per fighter, while the evaluation
+includes debutants. These results do not measure betting odds performance.
+
+### Selection and release
+
+1. [Selection](training/final_selection.py) tested six regularization
+   strengths on A03. Each year used earlier out-of-fold predictions
+   starting in 2016 to choose C and fit a positive logit multiplier.
+   Calibration reduced pooled log loss from 0.64738 to 0.64662 without
+   changing predicted winners. This selection exercise differs from
+   the earlier 62.90% A03 run, which borrowed T01's annual settings.
+2. The [frozen selection](artifacts/phase7-selection/selection.json) uses
+   C = 0.01 and a multiplier of 0.9629265591. The [release runner](training/final_model.py)
+   fits 8,353 decisive fights through December 2025, mirroring each matchup
+   only after the split. It incorporates the multiplier in both coefficients
+   and intercept, so apply the saved pipeline only once.
+3. [Release metadata](artifacts/phase7-v1/metadata.json) records the feature
+   order, smoothing priors, dates, hashes and evaluation. The [holdout file](artifacts/phase7-v1/predictions.csv)
+   contains one row per fight with both orientations. Earlier test-year
+   fights inform later snapshots. Model weights and population smoothing
+   priors stay frozen. Weekly ingestion refreshes data only.
+
+To reproduce the original release in a separate workspace with the matching
+database and Phase 6.7 inputs, run the following before generating the
+release directory. The final runner refuses to overwrite an existing release.
+
+```bash
+scripts/python-training -m training.final_selection
+scripts/python-training -m training.final_model
+```
+
+### Understanding the prediction
+
+The comparison shows recorded rates alongside opponent-adjusted statistics.
+The predictor smooths sparse rates toward training estimates. It imputes
+missing differences with training medians, standardizes the result and
+multiplies each value by its fitted coefficient. Adding all 48 signed
+contributions and the intercept produces the log odds for the red corner.
+Applying the logistic function gives the displayed probability. These
+contributions describe the model, not causal effects. The UI shows up to
+three leading observed factors for each fighter. The API includes all
+terms and marks imputed inputs.
+
 ## Phase 1
 
 Phase 1 uses logistic regression with six matchup-difference features:
@@ -15,7 +74,7 @@ Phase 1 uses logistic regression with six matchup-difference features:
 
 Historical features are calculated chronologically before adding the current fight's result, preventing future-data leakage. Draws and no-contests are excluded from the target.
 
-## Results
+## Phase 1 results
 
 - Trained on 6,959 older fights and tested on 1,746 newer fights
 - Achieved 59.14% accuracy compared with a 50% neutral baseline
@@ -37,7 +96,7 @@ Required files:
 
 CSV files and generated datasets are excluded from Git.
 
-## Saved model and predictions
+## Legacy saved model and predictions
 
 Run `.venv/bin/python train_model.py --legacy-csv` to rebuild the original serving model and write
 `artifacts/phase1-v1/pipeline.joblib` and `metadata.json`. Each run replaces
@@ -114,7 +173,7 @@ model's imputer and are flagged.
 These are hypothetical historical-snapshot estimates, not current or scheduled
 fight forecasts. The catalog does not filter active/retired fighters or enforce
 weight-class matching. Stats describe recorded source history, not full career
-records. Striking and grappling summaries are still future work.
+records. The expanded API also supplies striking and grappling comparisons.
 
 `inspect_data.prepare_data()` now returns cleaned tables without writing files
 or printing by default. Running `inspect_data.py` directly still generates the
@@ -140,12 +199,13 @@ docker compose up -d --wait db
 .venv/bin/alembic upgrade head
 .venv/bin/python -m ingestion.run
 .venv/bin/python -m snapshots.run
+.venv/bin/python -m database.expanded_snapshots
 ```
 
 For an already populated database, start Docker and run
-`docker compose up -d --wait db`. Generate the model with
-`.venv/bin/python train_model.py --legacy-csv` only if its artifacts are missing.
-The offline fighter CLI still uses the JSON catalog.
+`docker compose up -d --wait db`. Run the expanded snapshot command above
+if v2 snapshots are missing. Use the matching pipeline and metadata from
+`artifacts/phase7-v1/`. The offline fighter CLI uses the legacy JSON catalog.
 
 Start the local server:
 
@@ -173,14 +233,16 @@ Endpoints:
 - `GET /api/v1/fighters?query=Jones&limit=20`: matching fighter summaries
   (maximum 100 results; an empty query returns the first alphabetical results).
 - `GET /api/v1/fighters/{id}`: fighter details and comparison statistics.
-- `POST /api/v1/predictions`: both probabilities, fighter statistics, six
-  differences, missing-data flags, cutoff dates, and evaluation URL.
+- `POST /api/v1/predictions`: both probabilities, fighter statistics, 48
+  differences, signed explanation terms, missing-data flags, cutoff dates and evaluation URL.
 - `GET /api/v1/models/current`: measured evaluation, split dates, feature order,
   dependency versions, and saved-model verification results.
 
 At startup each FastAPI worker checks the saved model and metadata, then
 loads the current feature version for the day after the latest recorded bout.
-One query retrieves all fighters with appearances and their matching snapshots.
+A read-only, repeatable-read transaction retrieves v2 snapshots and round
+statistics. The worker verifies raw career totals, computes the eight
+opponent adjustments and builds the in-memory catalog with saved priors.
 If the database is unavailable or the batch is incomplete, startup fails.
 The server closes its database connections once it has loaded the catalog.
 
@@ -258,8 +320,9 @@ cross-browser compatibility.
   with each row scaled to its larger value. Larger does not imply better.
 - Missing values display as a dash. Fighters without decisive history are
   disabled. No photos, active-roster filters or weight restrictions are assumed.
-- The snapshot date comes from the API. The model name and six-feature label
-  describe the current baseline. Update them if the model family changes.
+- The API supplies the snapshot date, model version and feature count.
+  Expand striking, grappling, experience and form, finishing,
+  opponent-adjusted performance and Elo ratings to compare additional stats.
 - Training and test bar lengths reflect distinct fight counts. Metrics come
   from the saved evaluation. Example IDs assume the existing UFCStats catalog.
 - This is local development only. No model changes, hosting, CI or load tests
@@ -684,7 +747,7 @@ WHERE s.as_of_date = (SELECT max(as_of_date) FROM expanded)
 ORDER BY s.elo_rating DESC, f.id;
 ```
 
-The model still receives six inputs. For future training, join on the fighter,
+The legacy CLI uses six inputs. For expanded training, join on the fighter,
 event date and explicit version. Earlier latest batches are retained, so all
 rows in a version do not necessarily correspond to historical bouts. Fit
 smoothing on training folds only. Manual weight adjustments remain disabled.
@@ -730,7 +793,7 @@ magnitude at least 0.7. They do not determine selection.
 
 Carry E067 and E068 into model comparison. The small loss gap is exploratory
 after comparing many variants. No model was promoted and no stored feature
-was dropped. The API continues using the original six inputs.
+was dropped. The API used six inputs until the Phase 7 release.
 
 ## Phase 6.3.11 generalization and paired comparisons
 

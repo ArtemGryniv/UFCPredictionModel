@@ -1,0 +1,308 @@
+{
+  "model_version": "phase7-v1",
+  "feature_version": "phase7-a03",
+  "feature_order": [
+    "age_years",
+    "height_inches",
+    "reach_inches",
+    "prior_fights",
+    "prior_win_rate",
+    "days_since_last_fight",
+    "age_squared_centered",
+    "octagon_minutes",
+    "sig_strikes_landed_per_min",
+    "sig_strikes_absorbed_per_min",
+    "sig_strike_differential",
+    "sig_strike_accuracy",
+    "sig_strike_defense",
+    "knockdowns_per_15",
+    "knockdowns_suffered_per_15",
+    "sig_strikes_attempted_per_min",
+    "head_strike_accuracy",
+    "takedowns_per_15",
+    "takedown_attempts_per_15",
+    "takedown_accuracy",
+    "takedown_defense",
+    "control_fraction",
+    "control_differential",
+    "submission_attempts_per_15",
+    "reversals_per_15",
+    "last_3_win_rate",
+    "last_5_win_rate",
+    "win_streak",
+    "loss_streak",
+    "last_3_sig_differential",
+    "last_3_takedown_defense",
+    "fights_last_365_days",
+    "ko_win_rate",
+    "submission_win_rate",
+    "finish_rate",
+    "ko_loss_rate",
+    "submission_loss_rate",
+    "avg_fight_seconds",
+    "elo_rating",
+    "avg_opponent_elo",
+    "adjusted_sig_strikes_landed_per_min",
+    "adjusted_sig_strikes_absorbed_per_min",
+    "adjusted_sig_strike_accuracy",
+    "adjusted_sig_strike_defense",
+    "adjusted_knockdowns_per_15",
+    "adjusted_takedown_accuracy",
+    "adjusted_takedown_defense",
+    "adjusted_control_fraction"
+  ],
+  "feature_direction": "A minus B",
+  "feature_units": [
+    "years",
+    "inches",
+    "inches",
+    "fights",
+    "fraction",
+    "days",
+    "years squared",
+    "minutes",
+    "per minute",
+    "per minute",
+    "per minute",
+    "fraction",
+    "fraction",
+    "per 15 minutes",
+    "per 15 minutes",
+    "per minute",
+    "fraction",
+    "per 15 minutes",
+    "per 15 minutes",
+    "fraction",
+    "fraction",
+    "fraction",
+    "fraction",
+    "per 15 minutes",
+    "per 15 minutes",
+    "fraction",
+    "fraction",
+    "fights",
+    "fights",
+    "per minute",
+    "fraction",
+    "fights",
+    "fraction",
+    "fraction",
+    "fraction",
+    "fraction",
+    "fraction",
+    "seconds",
+    "Elo points",
+    "Elo points",
+    "per minute",
+    "per minute",
+    "fraction",
+    "fraction",
+    "per 15 minutes",
+    "fraction",
+    "fraction",
+    "fraction"
+  ],
+  "target": {
+    "0": "B wins",
+    "1": "A wins"
+  },
+  "dependencies": {
+    "scikit-learn": "1.9.0",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "joblib": "1.6.0",
+    "scipy": "1.18.1"
+  },
+  "split": {
+    "cutoff_date": "2026-01-01",
+    "train": {
+      "start": "1993-11-12",
+      "end": "2025-12-13",
+      "distinct_fights": 8353
+    },
+    "test": {
+      "start": "2026-01-24",
+      "end": "2026-12-12",
+      "distinct_fights": 521
+    }
+  },
+  "selection": {
+    "C": 0.01,
+    "scale": 0.9629265591021964,
+    "sha256": "f42ec6fd7120e5bd152c62ac455fce3b629a48c5061dd70b44a614b01deff60d"
+  },
+  "smoothing_priors": {
+    "prior_win_rate": 0.5606028293168408,
+    "sig_strikes_landed_per_min": 3.584187602815682,
+    "sig_strikes_absorbed_per_min": 3.4037167025203403,
+    "sig_strike_differential": 0.18047090029534146,
+    "sig_strike_accuracy": 0.45142987784641936,
+    "sig_strike_defense": 0.5587870170307437,
+    "knockdowns_per_15": 0.3286848798774523,
+    "knockdowns_suffered_per_15": 0.275302864054125,
+    "sig_strikes_attempted_per_min": 7.939633105177535,
+    "head_strike_accuracy": 0.36822034255999864,
+    "takedowns_per_15": 1.553348347093055,
+    "takedown_attempts_per_15": 4.002284919434144,
+    "takedown_accuracy": 0.38811538367754994,
+    "takedown_defense": 0.6369502044032902,
+    "control_fraction": 0.21535850498563927,
+    "control_differential": 0.01730027682284456,
+    "submission_attempts_per_15": 0.5577298362528622,
+    "reversals_per_15": 0.19283887251717513,
+    "last_3_win_rate": 0.42936936936936937,
+    "last_5_win_rate": 0.482129180495277,
+    "last_3_sig_differential": -0.30408847727172156,
+    "last_3_takedown_defense": 0.6019809722403232,
+    "ko_win_rate": 0.1801379114238999,
+    "submission_win_rate": 0.11153764128812113,
+    "finish_rate": 0.29167555271202106,
+    "ko_loss_rate": 0.13613421482903248,
+    "submission_loss_rate": 0.08445297504798464,
+    "avg_fight_seconds": 643.6544122776421
+  },
+  "evaluation": {
+    "accuracy": 0.6391554702495201,
+    "log_loss": 0.6390396456688845,
+    "brier_score": 0.22324080149941272,
+    "roc_auc": 0.6922756694825027,
+    "calibration": [
+      {
+        "lower_bound": 0.1,
+        "upper_bound": 0.2,
+        "evaluation_rows": 31,
+        "mean_prediction": 0.16234162117045312,
+        "observed_win_rate": 0.2903225806451613,
+        "calibration_gap": 0.1279809594747082
+      },
+      {
+        "lower_bound": 0.2,
+        "upper_bound": 0.3,
+        "evaluation_rows": 101,
+        "mean_prediction": 0.25536797040937487,
+        "observed_win_rate": 0.22772277227722773,
+        "calibration_gap": -0.027645198132147136
+      },
+      {
+        "lower_bound": 0.3,
+        "upper_bound": 0.4,
+        "evaluation_rows": 165,
+        "mean_prediction": 0.35520216696056567,
+        "observed_win_rate": 0.3515151515151515,
+        "calibration_gap": -0.0036870154454141657
+      },
+      {
+        "lower_bound": 0.4,
+        "upper_bound": 0.5,
+        "evaluation_rows": 222,
+        "mean_prediction": 0.44904241418847524,
+        "observed_win_rate": 0.4369369369369369,
+        "calibration_gap": -0.012105477251538321
+      },
+      {
+        "lower_bound": 0.5,
+        "upper_bound": 0.6,
+        "evaluation_rows": 226,
+        "mean_prediction": 0.5500556816378694,
+        "observed_win_rate": 0.5619469026548672,
+        "calibration_gap": 0.0118912210169978
+      },
+      {
+        "lower_bound": 0.6,
+        "upper_bound": 0.7,
+        "evaluation_rows": 165,
+        "mean_prediction": 0.6447978330394344,
+        "observed_win_rate": 0.6484848484848484,
+        "calibration_gap": 0.0036870154454140547
+      },
+      {
+        "lower_bound": 0.7,
+        "upper_bound": 0.8,
+        "evaluation_rows": 101,
+        "mean_prediction": 0.7446320295906249,
+        "observed_win_rate": 0.7722772277227723,
+        "calibration_gap": 0.027645198132147386
+      },
+      {
+        "lower_bound": 0.8,
+        "upper_bound": 0.9,
+        "evaluation_rows": 31,
+        "mean_prediction": 0.837658378829547,
+        "observed_win_rate": 0.7096774193548387,
+        "calibration_gap": -0.12798095947470822
+      }
+    ],
+    "evaluation_rows": 1042,
+    "distinct_test_fights": 521,
+    "neutral_baseline": {
+      "accuracy": 0.5
+    },
+    "win_rate_heuristic": {
+      "accuracy": 0.5998080614203455
+    },
+    "win_rate_only_logistic_regression": {
+      "accuracy": 0.5998080614203455,
+      "log_loss": 0.6708859911856729,
+      "brier_score": 0.23896337318983368,
+      "roc_auc": 0.6274144289182548,
+      "calibration": [
+        {
+          "lower_bound": 0.2,
+          "upper_bound": 0.3,
+          "evaluation_rows": 8,
+          "mean_prediction": 0.27719687343031774,
+          "observed_win_rate": 0.375,
+          "calibration_gap": 0.09780312656968226
+        },
+        {
+          "lower_bound": 0.3,
+          "upper_bound": 0.4,
+          "evaluation_rows": 133,
+          "mean_prediction": 0.3639384829044876,
+          "observed_win_rate": 0.3383458646616541,
+          "calibration_gap": -0.025592618242833487
+        },
+        {
+          "lower_bound": 0.4,
+          "upper_bound": 0.5,
+          "evaluation_rows": 341,
+          "mean_prediction": 0.4532330242454225,
+          "observed_win_rate": 0.41348973607038125,
+          "calibration_gap": -0.03974328817504125
+        },
+        {
+          "lower_bound": 0.5,
+          "upper_bound": 0.6,
+          "evaluation_rows": 419,
+          "mean_prediction": 0.5380609516284269,
+          "observed_win_rate": 0.5704057279236276,
+          "calibration_gap": 0.03234477629520072
+        },
+        {
+          "lower_bound": 0.6,
+          "upper_bound": 0.7,
+          "evaluation_rows": 133,
+          "mean_prediction": 0.6360615170955124,
+          "observed_win_rate": 0.6616541353383458,
+          "calibration_gap": 0.02559261824283343
+        },
+        {
+          "lower_bound": 0.7,
+          "upper_bound": 0.8,
+          "evaluation_rows": 8,
+          "mean_prediction": 0.7228031265696824,
+          "observed_win_rate": 0.625,
+          "calibration_gap": -0.09780312656968237
+        }
+      ]
+    }
+  },
+  "verification": {
+    "reload_parity": true,
+    "swap_symmetry": true,
+    "development_matrix_parity": true
+  },
+  "artifact": {
+    "sha256": "572d75c6ca7d1c02f27694b9ff414e7829d24ba86bdd6af67067aab8cdb8c582"
+  }
+}

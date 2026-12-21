@@ -3,6 +3,8 @@ FastAPI interface for current saved UFC predictor
 Run: python -m uvicorn api:app --reload
 """
 import asyncio
+import joblib
+import production_config as production
 import logging
 from contextlib import asynccontextmanager, suppress
 from datetime import date
@@ -20,6 +22,8 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from sqlalchemy.exc import SQLAlchemyError
 
+from database.serving_snapshots import build_serving_catalog
+from serving import ExpandedPredictor
 from database.catalog import build_catalog_from_db
 from database.connection import get_engine
 from database.queries import published_revision
@@ -61,6 +65,7 @@ class Fighter(FighterSummary):
     aliases: list[str]
     last_fight_date: date | None
     stats: FighterStats
+    performance: dict[str, float | None] | None = None
 
 
 class Coverage(BaseModel):
@@ -76,7 +81,20 @@ class FighterResponse(Coverage):
     fighter: Fighter
 
 
+class Contribution(BaseModel):
+    feature: str
+    label: str
+    log_odds: float
+    imputed: bool
+
+
+class Explanation(BaseModel):
+    intercept: float
+    contributions: list[Contribution]
+
+
 class PredictionResponse(Coverage):
+    explanation: Explanation | None = None
     fighter_a: Fighter
     fighter_b: Fighter
     fighter_a_probability: Probability
@@ -119,12 +137,16 @@ def fail(status, code, message):
     raise HTTPException(status_code=status, detail={"code": code, "message": message})
 
 
-def load_database_catalog(*, current=None):
+def load_database_catalog(*, current=None, priors=None):
     engine = get_engine()
     try:
         with engine.connect() as connection:
+            if priors is not None:
+                connection.exec_driver_sql("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
             if current is not None and connection.scalar(published_revision()) == current.catalog["revision"]:
                 return None
+            if priors is not None:
+                return build_serving_catalog(connection, priors)
             return build_catalog_from_db(connection)
     finally:
         engine.dispose()
@@ -143,11 +165,15 @@ def validate_predictor(predictor):
 
 
 def refreshed_predictor(current):
-    catalog = load_database_catalog(current=current)
+    priors = getattr(current, "priors", None)
+    catalog = load_database_catalog(current=current, priors=priors)
     if catalog is None:
         return current
 
-    candidate = FighterPredictor(catalog=catalog, model=current.model)
+    if priors is not None:
+        candidate = ExpandedPredictor(catalog, current.model, priors)
+    else:
+        candidate = FighterPredictor(catalog=catalog, model=current.model)
     validate_predictor(candidate)
     return candidate
 
@@ -162,9 +188,16 @@ async def watch_updates(app, interval):
             logging.exception("Snapshot refresh failed. Keeping the previous catalog and retrying.")
 
 
-def create_app(*, snapshot_path=None, model_path=MODEL_PATH, metadata_path=None,
+def create_app(*, snapshot_path=None, model_path=None, metadata_path=None,
                allowed_origins=None, refresh_seconds=60):
+    # A legacy JSON catalog explicitly selects the six-input fixture contract.
+    if model_path is None:
+        model_path = MODEL_PATH if snapshot_path is not None else production.MODEL_PATH
     model_path = Path(model_path)
+    legacy = snapshot_path is not None or model_path.resolve() == MODEL_PATH.resolve()
+    version = MODEL_VERSION if legacy else production.MODEL_VERSION
+    feature_version = FEATURE_VERSION if legacy else production.FEATURE_VERSION
+    fields = FEATURE_COLUMNS if legacy else production.FEATURES
     metadata_path = Path(metadata_path) if metadata_path is not None else model_path.with_name("metadata.json")
 
     @asynccontextmanager
@@ -172,14 +205,18 @@ def create_app(*, snapshot_path=None, model_path=MODEL_PATH, metadata_path=None,
         try:
             metadata = json.loads(metadata_path.read_text())
 
-            if metadata["model_version"] != MODEL_VERSION or metadata["feature_version"] != FEATURE_VERSION:
+            if metadata["model_version"] != version or metadata["feature_version"] != feature_version:
                 raise ValueError("Model/feature version mismatch.")
-            if metadata["feature_order"] != list(FEATURE_COLUMNS):
+            if metadata["feature_order"] != list(fields):
                 raise ValueError("Metadata feature order mismatch.")
             if hashlib.sha256(model_path.read_bytes()).hexdigest() != metadata["artifact"]["sha256"]:
                 raise ValueError("Model artifact does not match metadata. Regenerate them together.")
             
-            if snapshot_path is None:
+            if not legacy:
+                priors = metadata["smoothing_priors"]
+                catalog = load_database_catalog(priors=priors)
+                predictor = ExpandedPredictor(catalog, joblib.load(model_path), priors)
+            elif snapshot_path is None:
                 catalog = load_database_catalog()
                 predictor = FighterPredictor(catalog=catalog, model_path=model_path)
             else:
@@ -215,8 +252,8 @@ def create_app(*, snapshot_path=None, model_path=MODEL_PATH, metadata_path=None,
             app.state.model_info = None
 
     app = FastAPI(
-        title="UFC Fight Outcome Predictor", version="0.1.0", lifespan=lifespan,
-        description="Historical snapshot estimates from the existing six-feature model",
+        title="UFC Fight Outcome Predictor", version="0.2.0", lifespan=lifespan,
+        description=f"Historical matchup estimates from the {len(fields)}-feature model",
         responses={status: {"model": ErrorResponse} for status in (404, 422, 503)},
     )
 
@@ -255,19 +292,19 @@ def create_app(*, snapshot_path=None, model_path=MODEL_PATH, metadata_path=None,
     @app.get(API_PREFIX + "/health", response_model=HealthResponse)
     def health():
         predictor = service()
-        return {"status": "ready", "model_version": MODEL_VERSION, **coverage_for(predictor)}
+        return {"status": "ready", "model_version": version, **coverage_for(predictor)}
 
     @app.get(API_PREFIX + "/fighters", response_model=SearchResponse)
     def search_fighters(query: Annotated[str, Query(max_length=100)] = "", limit: Annotated[int, Query(ge=1, le=100)] = 20):
         predictor = service()
         return {"items": predictor.search(query, limit), **coverage_for(predictor)}
 
-    @app.get(API_PREFIX + "/fighters/{fighter_id}", response_model=FighterResponse)
+    @app.get(API_PREFIX + "/fighters/{fighter_id}", response_model=FighterResponse, response_model_exclude_unset=True)
     def fighter_details(fighter_id: FighterId):
         predictor = service()
         return {"fighter": fighter_by_id(predictor, fighter_id), **coverage_for(predictor)}
 
-    @app.post(API_PREFIX + "/predictions", response_model=PredictionResponse)
+    @app.post(API_PREFIX + "/predictions", response_model=PredictionResponse, response_model_exclude_unset=True)
     def predict(body: PredictionRequest):
         predictor = service()
         a = fighter_by_id(predictor, body.fighter_a_id)

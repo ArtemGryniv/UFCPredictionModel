@@ -18,6 +18,7 @@ export type Stats = {
 
 export type Fighter = Summary & {
   stats: Stats;
+  performance?: Record<string, number | null> | null;
   last_fight_date: string | null;
 };
 
@@ -27,11 +28,22 @@ export type Coverage = {
   model_version: string;
 };
 
+export type Contribution = {
+  feature: string;
+  label: string;
+  log_odds: number;
+  imputed: boolean;
+};
+
 export type Prediction = Coverage & {
   fighter_a: Fighter;
   fighter_b: Fighter;
   fighter_a_probability: number;
   fighter_b_probability: number;
+  explanation?: {
+    intercept: number;
+    contributions: Contribution[];
+  } | null;
 };
 
 type Period = { start: string; end: string; distinct_fights: number };

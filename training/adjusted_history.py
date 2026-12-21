@@ -20,13 +20,18 @@ def population_rates(bouts, numerator, denominator):
     return bouts.as_of_date.map(rates).astype(float)
 
 
-def build_adjusted_history(bouts, history):
+def build_adjusted_history(bouts, history, *, as_of=None):
+    """Stay development-only by default. An explicit cutoff also adds current rows."""
     rows = bouts.copy().reset_index(drop=True)
     rows["as_of_date"] = pd.to_datetime(rows.event_date).dt.normalize()
     if rows.empty or rows[KEYS + ["opponent_id", "bout_id"]].isna().any().any():
         raise ValueError("Missing fighter, date or opponent.")
-    if (rows.as_of_date >= pd.Timestamp(HOLDOUT_START)).any():
+    if as_of is None and (rows.as_of_date >= pd.Timestamp(HOLDOUT_START)).any():
         raise ValueError("Holdout bouts cannot enter adjusted history.")
+    if as_of is not None:
+        cutoff = pd.Timestamp(as_of).normalize()
+        if pd.isna(cutoff) or (rows.as_of_date >= cutoff).any():
+            raise ValueError("All supplied bouts must precede the explicit cutoff.")
     if rows.duplicated(["bout_id", "fighter_id"]).any() or history.duplicated(KEYS).any():
         raise ValueError("Duplicate appearance or snapshot.")
     validate_measurements(rows)
@@ -64,6 +69,10 @@ def build_adjusted_history(bouts, history):
         totals[name] = sign * scale * residual.where(measured, 0)
         totals[name + "_support"] = amount.where(measured, 0)
 
+    if as_of is not None:
+        # Shift through a final empty day to include each fighter's last performance.
+        final = totals[["fighter_id"]].drop_duplicates().assign(as_of_date=cutoff)
+        totals = pd.concat([totals, final], ignore_index=True)
     daily = totals.groupby(KEYS, sort=True).sum()
     cumulative = daily.groupby(level="fighter_id").cumsum()
     earlier = cumulative.groupby(level="fighter_id").shift(fill_value=0)

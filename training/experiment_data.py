@@ -38,7 +38,12 @@ HISTORY = text("""
 
 def load_development(connection):
     """Return decisive fights and all pre-fight v2 snapshots before the holdout."""
-    fights = pd.read_sql(FIGHTS, connection, params={"before": HOLDOUT_START}, parse_dates=["DATE"])
+    return load_sample(connection, before=HOLDOUT_START)
+
+
+def load_sample(connection, *, before):
+    """Load an explicitly bounded sample for the frozen model evaluation."""
+    fights = pd.read_sql(FIGHTS, connection, params={"before": before}, parse_dates=["DATE"])
     if fights.empty or fights.isna().any().any() or not fights["URL"].is_unique:
         raise ValueError("Expected one complete row per decisive fight.")
 
@@ -51,7 +56,7 @@ def load_development(connection):
     fights = fights.sort_values(["DATE", "URL"], ignore_index=True)
 
     history = pd.read_sql(
-        HISTORY, connection, params={"before": HOLDOUT_START, "version": EXPANDED_VERSION},
+        HISTORY, connection, params={"before": before, "version": EXPANDED_VERSION},
         parse_dates=["as_of_date", "data_through", "last_fight_date"],
     )
     if history.empty or history[KEYS].isna().any().any() or history.duplicated(KEYS).any():

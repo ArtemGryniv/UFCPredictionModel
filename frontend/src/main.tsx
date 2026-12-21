@@ -49,7 +49,7 @@ function Model() {
   const trainingPercent = (100 * trainingFights) / totalFights;
 
   const scores: [string, number][] = [
-    ["Six-feature model", e.accuracy],
+    [m.feature_order.length + "-feature model", e.accuracy],
     ["Win rate only", e.win_rate_only_logistic_regression.accuracy],
     ["Higher win rate", e.win_rate_heuristic.accuracy],
     ["Neutral baseline", e.neutral_baseline.accuracy],
