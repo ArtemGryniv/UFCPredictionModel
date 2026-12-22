@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, NavLink, Route, Routes } from "react-router-dom";
+import { BrowserRouter, NavLink, Route, Routes, useMatch } from "react-router-dom";
 import { api, type Coverage, type Metrics } from "./api";
 import { dateLabel } from "./format";
 import Predictor from "./Predictor";
@@ -50,6 +50,7 @@ function Model() {
 }
 
 function App() {
+  const isPersonalNote = useMatch("/personal-note");
   const { data, error, again } = useResource<Coverage>(api.health);
 
   return (
@@ -85,7 +86,7 @@ function App() {
           <Route path="*" element={<Predictor />} />
         </Routes>
 
-        <footer>{data && <>Data through {dateLabel(data.data_through)}</>}</footer>
+        {!isPersonalNote && data && <footer>Data through {dateLabel(data.data_through)}</footer>}
       </main>
     </>
   );

@@ -405,11 +405,37 @@ em {
   margin-bottom: 14px;
 }
 
-.personal-note p + p {
-  max-width: 62ch;
-  margin-top: 28px;
+.note-body {
+  max-width: 70ch;
+  padding-bottom: 32px;
+}
+
+.note-body p {
   color: #e0e4eb;
   line-height: 1.8;
+  margin-bottom: 1.4em;
+}
+
+.note-body a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.note-body a:hover {
+  color: white;
+}
+
+.note-body address {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  font-style: normal;
+}
+
+.note-body strong {
+  width: 100%;
 }
 
 @media (max-width: 760px) {
