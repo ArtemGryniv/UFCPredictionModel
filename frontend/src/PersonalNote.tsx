@@ -127,7 +127,7 @@ export default function PersonalNote() {
           <strong>Artem Gryniv</strong>
           <a href="mailto:artem.gryniv17@gmail.com">artem.gryniv17@gmail.com</a>
           <a href="https://www.linkedin.com/in/artem-gryniv-b13542359/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://github.com/ArtemGryniv/UFCPredictionModel" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+          <a href="https://github.com/ArtemGryniv/UFCPredictionModel" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
         </address>
       </div>
     </article>
