@@ -93,11 +93,11 @@ for (const [width, height] of [
       await expect(probs).toHaveCount(0);
       await expect(factors).toHaveCount(0);
 
-      await page.getByText("Model metrics", { exact: true }).click();
+      await page.getByText("Model performance", { exact: true }).click();
 
       const model = await (await page.request.get("/api/v1/models/current")).json();
-      await expect(page.locator(".numbers")).toContainText((100 * model.evaluation.accuracy).toFixed(2) + "%");
-      await expect(page.locator(".chart .recharts-line-curve")).toBeVisible();
+      await expect(page.locator(".numbers")).toContainText((100 * model.evaluation.accuracy).toFixed(1) + "%");
+      await expect(page.locator(".chart .recharts-line-curve").first()).toBeVisible();
       await capture("metrics");
     });
   });
@@ -189,3 +189,43 @@ for (const width of [375, 1280]) {
     await layout(page);
   });
 }
+
+test("explore confidence, rankings and historical picks", async ({ page }) => {
+  await page.goto("/metrics");
+  const slider = page.getByRole("slider");
+  const readout = page.locator(".readout");
+  await expect(readout).toContainText("100 / 132");
+  await expect(readout).toContainText("75.8%");
+  await slider.press("Home");
+  await expect(readout).toContainText("333 / 521");
+  await slider.press("End");
+  await expect(page.locator(".explorer")).toContainText("No test fights");
+  await page.getByRole("button", { name: "Set minimum confidence to 70%" }).click();
+  await expect(slider).toHaveValue("70");
+  await expect(page.locator(".chart .recharts-line-curve")).toHaveCount(3);
+
+  await page.getByText("View all 48 features").click();
+  await expect(page.locator(".importance [aria-pressed]")).toHaveCount(48);
+  await page.getByText("Show top five").click();
+
+  const history = page.locator(".history");
+  await history.getByText("Next →").click();
+  await expect(history).toContainText("9–16 of 521");
+  await page.getByLabel("History confidence").selectOption("70");
+  await expect(history).toContainText("1–8 of 132");
+  await page.getByLabel("Pick result").selectOption("Correct");
+  await expect(history).toContainText("1–8 of 100");
+  await history.getByText("Clear filters").click();
+  await page.getByLabel("Pick result").selectOption("Even");
+  await expect(history.locator("tbody tr")).toHaveCount(2);
+  await history.getByText("Clear filters").click();
+  await history.getByLabel("Event", { exact: true }).selectOption({ index: 1 });
+  await history.getByRole("searchbox").fill("Oliveira");
+  await expect(history).toContainText("Diego Lopes");
+  await history.getByRole("searchbox").fill("nonexistent");
+  await expect(history).toContainText("No fights match");
+  await page.getByText("Technical evaluation metrics").click();
+  await expect(page.getByText(/ROC AUC/)).toBeVisible();
+  await page.getByText("Training and testing").click();
+  await expect(page.locator(".periods")).toContainText("8,353");
+});

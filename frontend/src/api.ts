@@ -68,6 +68,7 @@ export type Metrics = Coverage & {
     accuracy: number;
     log_loss: number;
     brier_score: number;
+    roc_auc: number;
     evaluation_rows: number;
     neutral_baseline: { accuracy: number };
     win_rate_heuristic: { accuracy: number };

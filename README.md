@@ -314,11 +314,26 @@ npm run dev
 ```
 
 Open http://localhost:5173 and select two fighters or try the Makhachev vs. Garry
-example. Both flows use the real API. The model metrics page is at /metrics.
+example. Both flows use the real API. The Model performance page is at /metrics.
 If port 8000 is already serving this API, reuse it. For another backend address,
 copy .env.example to .env.local inside frontend and set API_TARGET before starting
 Vite. The browser uses relative /api/v1 requests. Production hosting will need
 an /api proxy and a fallback to index.html for client-side routes.
+
+### Performance report
+
+The dashboard loads [a frozen report](frontend/src/performance.json) alongside
+the API's current model metrics. Regenerate it from the repository root with
+`scripts/python-training -m training.performance_report` using the matching
+PostgreSQL snapshots and frozen artifacts. Rebuild the frontend after changing
+the report. Weekly ingestion does not rewrite historical evaluation results.
+
+The generator verifies release hashes, outcomes, dates and prediction parity.
+It computes permutation importance using 20 shuffles per input on 521 distinct
+test bouts. Each annual benchmark uses smoothed win rates with priors fitted
+before that year. Exact 50/50 calls earn half credit. The 70% confidence filter
+covers 132 of 521 fights, with 100 correct. This retrospective subset does
+not estimate performance on all matchups.
 
 ### Testing the frontend
 

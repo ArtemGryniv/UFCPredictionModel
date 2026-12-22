@@ -1,0 +1,4459 @@
+{
+  "version": "phase7-v1",
+  "years": [
+    {
+      "year": 2019,
+      "fights": 506,
+      "model": 0.6086956521739131,
+      "baseline": 0.5306324110671937
+    },
+    {
+      "year": 2020,
+      "fights": 444,
+      "model": 0.6486486486486487,
+      "baseline": 0.5472972972972973
+    },
+    {
+      "year": 2021,
+      "fights": 497,
+      "model": 0.6036217303822937,
+      "baseline": 0.5573440643863179
+    },
+    {
+      "year": 2022,
+      "fights": 506,
+      "model": 0.5909090909090909,
+      "baseline": 0.5869565217391305
+    },
+    {
+      "year": 2023,
+      "fights": 504,
+      "model": 0.6349206349206349,
+      "baseline": 0.5793650793650794
+    },
+    {
+      "year": 2024,
+      "fights": 513,
+      "model": 0.6510721247563352,
+      "baseline": 0.6081871345029239
+    },
+    {
+      "year": 2025,
+      "fights": 515,
+      "model": 0.6621359223300971,
+      "baseline": 0.6087378640776699
+    }
+  ],
+  "features": [
+    {
+      "label": "Age",
+      "loss": 0.03134773725482923,
+      "spread": 0.004189336875774576
+    },
+    {
+      "label": "Control time share",
+      "loss": 0.023121412149939475,
+      "spread": 0.005307128530886755
+    },
+    {
+      "label": "Time in the Octagon",
+      "loss": 0.015223137996950787,
+      "spread": 0.004887033092164646
+    },
+    {
+      "label": "Strikes landed above expectation",
+      "loss": 0.013108279783392119,
+      "spread": 0.004112453948130845
+    },
+    {
+      "label": "Strikes avoided above expectation",
+      "loss": 0.012747692292201823,
+      "spread": 0.004087099205178727
+    },
+    {
+      "label": "Control time differential",
+      "loss": 0.00649820586592294,
+      "spread": 0.003677544090197171
+    },
+    {
+      "label": "Opponent-adjusted takedown accuracy",
+      "loss": 0.005977153767490251,
+      "spread": 0.002003773077080104
+    },
+    {
+      "label": "Average fight length",
+      "loss": 0.003183265883028391,
+      "spread": 0.002266542041349226
+    },
+    {
+      "label": "Average opponent Elo",
+      "loss": 0.003118508194745917,
+      "spread": 0.0020566558288076125
+    },
+    {
+      "label": "Opponent-adjusted knockdowns",
+      "loss": 0.002825985594974567,
+      "spread": 0.0024064676202551153
+    },
+    {
+      "label": "Win rate over last 3 decisive fights",
+      "loss": 0.0026904148694453954,
+      "spread": 0.002417442342058529
+    },
+    {
+      "label": "Head strike accuracy",
+      "loss": 0.0026723890568273955,
+      "spread": 0.002115714752776574
+    },
+    {
+      "label": "UFC win rate",
+      "loss": 0.0025828403520666288,
+      "spread": 0.0018000470545750222
+    },
+    {
+      "label": "Opponent-adjusted strike accuracy",
+      "loss": 0.0023749956235051715,
+      "spread": 0.0020655326221570166
+    },
+    {
+      "label": "Fights in the last year",
+      "loss": 0.0023742667279265496,
+      "spread": 0.002966759442086199
+    },
+    {
+      "label": "Last 3 fights’ takedown defense",
+      "loss": 0.0023088720659671658,
+      "spread": 0.0012925686220876958
+    },
+    {
+      "label": "Elo rating",
+      "loss": 0.0019967861471043014,
+      "spread": 0.0018622274071696933
+    },
+    {
+      "label": "Squared age distance from 30",
+      "loss": 0.0019468123239915868,
+      "spread": 0.0018992398377524978
+    },
+    {
+      "label": "Opponent-adjusted takedown defense",
+      "loss": 0.0017927452654635078,
+      "spread": 0.0009840683706382242
+    },
+    {
+      "label": "Knockdowns per 15 minutes",
+      "loss": 0.001623265702062654,
+      "spread": 0.0016341908442340377
+    },
+    {
+      "label": "Reach",
+      "loss": 0.0014279483644059564,
+      "spread": 0.0011953133973732135
+    },
+    {
+      "label": "Win rate over last 5 decisive fights",
+      "loss": 0.0013657029234228125,
+      "spread": 0.0017888032931115462
+    },
+    {
+      "label": "Opponent-adjusted strike defense",
+      "loss": 0.0012167083670446555,
+      "spread": 0.0010696826794783683
+    },
+    {
+      "label": "Submission win rate",
+      "loss": 0.0011758344088624417,
+      "spread": 0.0007513958155867587
+    },
+    {
+      "label": "Decisive UFC fights",
+      "loss": 0.0010765519533468882,
+      "spread": 0.0033580607810445905
+    },
+    {
+      "label": "Finish rate",
+      "loss": 0.0009921209215560834,
+      "spread": 0.0015170832884369436
+    },
+    {
+      "label": "Knockout loss rate",
+      "loss": 0.0006170873979147895,
+      "spread": 0.001259212816062342
+    },
+    {
+      "label": "Height",
+      "loss": 0.0006016437409336828,
+      "spread": 0.0005506217190674489
+    },
+    {
+      "label": "Submission attempts per 15 minutes",
+      "loss": 0.0005888353243650391,
+      "spread": 0.00021511780958266346
+    },
+    {
+      "label": "Win streak",
+      "loss": 0.0005772769061238858,
+      "spread": 0.002524663009617989
+    },
+    {
+      "label": "Significant strike accuracy",
+      "loss": 0.000491601880808007,
+      "spread": 0.0016100532350546493
+    },
+    {
+      "label": "Takedown attempts per 15 minutes",
+      "loss": 0.000315890830729787,
+      "spread": 0.0038800305328868263
+    },
+    {
+      "label": "Last 3 fights’ strike differential",
+      "loss": 0.00020575148799872878,
+      "spread": 0.0011085738973152814
+    },
+    {
+      "label": "Significant strikes attempted per minute",
+      "loss": 7.7627457057311e-05,
+      "spread": 0.00084081202329984
+    },
+    {
+      "label": "Significant strike differential",
+      "loss": 7.531851264420686e-05,
+      "spread": 0.00025625101810267586
+    },
+    {
+      "label": "Significant strike defense",
+      "loss": -1.4354511219250021e-05,
+      "spread": 0.0005052967907528499
+    },
+    {
+      "label": "Knockdowns suffered per 15 minutes",
+      "loss": -7.738781373883841e-05,
+      "spread": 0.0009759048512474128
+    },
+    {
+      "label": "Significant strikes landed per minute",
+      "loss": -0.000275375501921471,
+      "spread": 0.0006254368716519265
+    },
+    {
+      "label": "Takedown defense",
+      "loss": -0.00028099461033409545,
+      "spread": 0.001233097880094502
+    },
+    {
+      "label": "Significant strikes absorbed per minute",
+      "loss": -0.0003228658996909606,
+      "spread": 0.00029381606425733754
+    },
+    {
+      "label": "Submission loss rate",
+      "loss": -0.000353404974574828,
+      "spread": 0.0011736094101220055
+    },
+    {
+      "label": "Opponent-adjusted control share",
+      "loss": -0.000362489538118177,
+      "spread": 0.0013971394507597693
+    },
+    {
+      "label": "Reversals per 15 minutes",
+      "loss": -0.0003691463958337748,
+      "spread": 0.00032352216542651566
+    },
+    {
+      "label": "Knockout win rate",
+      "loss": -0.0005279207533091579,
+      "spread": 0.0009028242676698537
+    },
+    {
+      "label": "Takedowns per 15 minutes",
+      "loss": -0.0005409560544775427,
+      "spread": 0.0006286124527347521
+    },
+    {
+      "label": "Days since last fight",
+      "loss": -0.0005933357087748281,
+      "spread": 0.0004968574716384143
+    },
+    {
+      "label": "Takedown accuracy",
+      "loss": -0.0008160413878284534,
+      "spread": 0.0015024447423840556
+    },
+    {
+      "label": "Loss streak",
+      "loss": -0.0011349235318415974,
+      "spread": 0.0011431513096896288
+    }
+  ],
+  "fights": [
+    {
+      "date": "2026-12-12",
+      "event": "UFC 335: Oliveira vs. Lopes",
+      "a": "Angela Hill",
+      "b": "Shanelle Dyer",
+      "probability": 0.1059164613608856,
+      "winner": "Angela Hill"
+    },
+    {
+      "date": "2026-12-12",
+      "event": "UFC 335: Oliveira vs. Lopes",
+      "a": "Charles Oliveira",
+      "b": "Diego Lopes",
+      "probability": 0.4252574136477751,
+      "winner": "Diego Lopes"
+    },
+    {
+      "date": "2026-12-12",
+      "event": "UFC 335: Oliveira vs. Lopes",
+      "a": "Roque Conceicao",
+      "b": "Nilson Rojas",
+      "probability": 0.5793244150957336,
+      "winner": "Roque Conceicao"
+    },
+    {
+      "date": "2026-12-12",
+      "event": "UFC 335: Oliveira vs. Lopes",
+      "a": "Malcolm Wellmaker",
+      "b": "John Yannis",
+      "probability": 0.4000315254660541,
+      "winner": "John Yannis"
+    },
+    {
+      "date": "2026-12-12",
+      "event": "UFC 335: Oliveira vs. Lopes",
+      "a": "Alex Pereira",
+      "b": "Sergei Pavlovich",
+      "probability": 0.4813137826026933,
+      "winner": "Alex Pereira"
+    },
+    {
+      "date": "2026-12-12",
+      "event": "UFC 335: Oliveira vs. Lopes",
+      "a": "Kyler Phillips",
+      "b": "Ethyn Ewing",
+      "probability": 0.4067005912881921,
+      "winner": "Ethyn Ewing"
+    },
+    {
+      "date": "2026-12-12",
+      "event": "UFC 335: Oliveira vs. Lopes",
+      "a": "Quentin Pasley",
+      "b": "Junior Tafa",
+      "probability": 0.4688833918932039,
+      "winner": "Junior Tafa"
+    },
+    {
+      "date": "2026-12-12",
+      "event": "UFC 335: Oliveira vs. Lopes",
+      "a": "King Green",
+      "b": "Jared Gordon",
+      "probability": 0.6911804351902783,
+      "winner": "Jared Gordon"
+    },
+    {
+      "date": "2026-12-12",
+      "event": "UFC 335: Oliveira vs. Lopes",
+      "a": "Chris Gutierrez",
+      "b": "Cody Haddon",
+      "probability": 0.2995140545877332,
+      "winner": "Cody Haddon"
+    },
+    {
+      "date": "2026-12-12",
+      "event": "UFC 335: Oliveira vs. Lopes",
+      "a": "Damian Pinas",
+      "b": "Chris Ewert",
+      "probability": 0.7990767162935437,
+      "winner": "Damian Pinas"
+    },
+    {
+      "date": "2026-12-12",
+      "event": "UFC 335: Oliveira vs. Lopes",
+      "a": "Jacqueline Cavalcanti",
+      "b": "Michelle Montague",
+      "probability": 0.621036069505919,
+      "winner": "Michelle Montague"
+    },
+    {
+      "date": "2026-12-12",
+      "event": "UFC 335: Oliveira vs. Lopes",
+      "a": "Brandon Moreno",
+      "b": "Charles Johnson",
+      "probability": 0.6301519383898113,
+      "winner": "Brandon Moreno"
+    },
+    {
+      "date": "2026-12-05",
+      "event": "UFC Fight Night: Adesanya vs. Kopylov",
+      "a": "Mairon Santos",
+      "b": "Akbar Abdullaev",
+      "probability": 0.7041730971752111,
+      "winner": "Mairon Santos"
+    },
+    {
+      "date": "2026-12-05",
+      "event": "UFC Fight Night: Adesanya vs. Kopylov",
+      "a": "Bruno Silva",
+      "b": "Jafel Filho",
+      "probability": 0.51136101781216,
+      "winner": "Jafel Filho"
+    },
+    {
+      "date": "2026-12-05",
+      "event": "UFC Fight Night: Adesanya vs. Kopylov",
+      "a": "Luke Riley",
+      "b": "Gabriel Santos",
+      "probability": 0.6246693186292065,
+      "winner": "Luke Riley"
+    },
+    {
+      "date": "2026-12-05",
+      "event": "UFC Fight Night: Adesanya vs. Kopylov",
+      "a": "Levan Chokheli",
+      "b": "Islam Dulatov",
+      "probability": 0.4535661040944841,
+      "winner": "Levan Chokheli"
+    },
+    {
+      "date": "2026-12-05",
+      "event": "UFC Fight Night: Adesanya vs. Kopylov",
+      "a": "Israel Adesanya",
+      "b": "Roman Kopylov",
+      "probability": 0.5968732421350588,
+      "winner": "Roman Kopylov"
+    },
+    {
+      "date": "2026-12-05",
+      "event": "UFC Fight Night: Adesanya vs. Kopylov",
+      "a": "Abdul Hussein",
+      "b": "Hecher Sosa",
+      "probability": 0.5529661663943402,
+      "winner": "Abdul Hussein"
+    },
+    {
+      "date": "2026-12-05",
+      "event": "UFC Fight Night: Adesanya vs. Kopylov",
+      "a": "Marco Tulio",
+      "b": "JunYong Park",
+      "probability": 0.6504509399121803,
+      "winner": "JunYong Park"
+    },
+    {
+      "date": "2026-12-05",
+      "event": "UFC Fight Night: Adesanya vs. Kopylov",
+      "a": "Magomed Tuchalov",
+      "b": "Ion Cutelaba",
+      "probability": 0.4490458712393152,
+      "winner": "Magomed Tuchalov"
+    },
+    {
+      "date": "2026-12-05",
+      "event": "UFC Fight Night: Adesanya vs. Kopylov",
+      "a": "Mateusz Rebecki",
+      "b": "Elves Brener",
+      "probability": 0.566755767637413,
+      "winner": "Elves Brener"
+    },
+    {
+      "date": "2026-12-05",
+      "event": "UFC Fight Night: Adesanya vs. Kopylov",
+      "a": "Ian Machado Garry",
+      "b": "Yaroslav Amosov",
+      "probability": 0.4957966848336238,
+      "winner": "Ian Machado Garry"
+    },
+    {
+      "date": "2026-12-05",
+      "event": "UFC Fight Night: Adesanya vs. Kopylov",
+      "a": "Anvarbek Daniyalbekov",
+      "b": "Robert Bryczek",
+      "probability": 0.5471643551787347,
+      "winner": "Anvarbek Daniyalbekov"
+    },
+    {
+      "date": "2026-12-05",
+      "event": "UFC Fight Night: Adesanya vs. Kopylov",
+      "a": "Uran Satybaldiev",
+      "b": "Ivan Gnizditskiy",
+      "probability": 0.399797267878125,
+      "winner": "Uran Satybaldiev"
+    },
+    {
+      "date": "2026-11-21",
+      "event": "UFC Fight Night: Prochazka vs. Stirling",
+      "a": "Kyoji Horiguchi",
+      "b": "Asu Almabayev",
+      "probability": 0.4514005495355914,
+      "winner": "Kyoji Horiguchi"
+    },
+    {
+      "date": "2026-11-21",
+      "event": "UFC Fight Night: Prochazka vs. Stirling",
+      "a": "Diyar Nurgozhay",
+      "b": "Alik Lorenz",
+      "probability": 0.5945521993164876,
+      "winner": "Diyar Nurgozhay"
+    },
+    {
+      "date": "2026-11-21",
+      "event": "UFC Fight Night: Prochazka vs. Stirling",
+      "a": "Jiri Prochazka",
+      "b": "Navajo Stirling",
+      "probability": 0.2303796561848698,
+      "winner": "Navajo Stirling"
+    },
+    {
+      "date": "2026-11-21",
+      "event": "UFC Fight Night: Prochazka vs. Stirling",
+      "a": "Jared Cannonier",
+      "b": "Ikram Aliskerov",
+      "probability": 0.2404608660271857,
+      "winner": "Ikram Aliskerov"
+    },
+    {
+      "date": "2026-11-21",
+      "event": "UFC Fight Night: Prochazka vs. Stirling",
+      "a": "Dan Hooker",
+      "b": "Brian Ortega",
+      "probability": 0.6062319509046248,
+      "winner": "Dan Hooker"
+    },
+    {
+      "date": "2026-11-21",
+      "event": "UFC Fight Night: Prochazka vs. Stirling",
+      "a": "Amir Albazi",
+      "b": "Alessandro Costa",
+      "probability": 0.5012281827831897,
+      "winner": "Amir Albazi"
+    },
+    {
+      "date": "2026-11-21",
+      "event": "UFC Fight Night: Prochazka vs. Stirling",
+      "a": "Shamil Gaziev",
+      "b": "Tallison Teixeira",
+      "probability": 0.3051156832646823,
+      "winner": "Tallison Teixeira"
+    },
+    {
+      "date": "2026-11-21",
+      "event": "UFC Fight Night: Prochazka vs. Stirling",
+      "a": "Aleksandre Topuria",
+      "b": "Santiago Luna",
+      "probability": 0.3393711581693888,
+      "winner": "Santiago Luna"
+    },
+    {
+      "date": "2026-11-21",
+      "event": "UFC Fight Night: Prochazka vs. Stirling",
+      "a": "Jake Matthews",
+      "b": "Tahir Abdullayev",
+      "probability": 0.5132423938473266,
+      "winner": "Tahir Abdullayev"
+    },
+    {
+      "date": "2026-11-21",
+      "event": "UFC Fight Night: Prochazka vs. Stirling",
+      "a": "Aljamain Sterling",
+      "b": "Kevin Vallejos",
+      "probability": 0.4490430811805634,
+      "winner": "Kevin Vallejos"
+    },
+    {
+      "date": "2026-11-21",
+      "event": "UFC Fight Night: Prochazka vs. Stirling",
+      "a": "Nikolas Motta",
+      "b": "Dom Mar Fan",
+      "probability": 0.1712979834139629,
+      "winner": "Dom Mar Fan"
+    },
+    {
+      "date": "2026-11-14",
+      "event": "UFC 334: Gane vs. Hokit",
+      "a": "Bilal Hasan",
+      "b": "Luis Gurule",
+      "probability": 0.6796977268287238,
+      "winner": "Luis Gurule"
+    },
+    {
+      "date": "2026-11-14",
+      "event": "UFC 334: Gane vs. Hokit",
+      "a": "Macy Chiasson",
+      "b": "Bia Mesquita",
+      "probability": 0.3746814160321359,
+      "winner": "Bia Mesquita"
+    },
+    {
+      "date": "2026-11-14",
+      "event": "UFC 334: Gane vs. Hokit",
+      "a": "Drew Dober",
+      "b": "Chris Duncan",
+      "probability": 0.2536987910346905,
+      "winner": "Chris Duncan"
+    },
+    {
+      "date": "2026-11-14",
+      "event": "UFC 334: Gane vs. Hokit",
+      "a": "Jim Miller",
+      "b": "Terrance McKinney",
+      "probability": 0.2049154267500728,
+      "winner": "Terrance McKinney"
+    },
+    {
+      "date": "2026-11-14",
+      "event": "UFC 334: Gane vs. Hokit",
+      "a": "Caio Borralho",
+      "b": "Yousri Belgaroui",
+      "probability": 0.34523215837728,
+      "winner": "Caio Borralho"
+    },
+    {
+      "date": "2026-11-14",
+      "event": "UFC 334: Gane vs. Hokit",
+      "a": "Evan Elder",
+      "b": "Samuel Sanches",
+      "probability": 0.4041685125915807,
+      "winner": "Evan Elder"
+    },
+    {
+      "date": "2026-11-14",
+      "event": "UFC 334: Gane vs. Hokit",
+      "a": "Jared Gordon",
+      "b": "Melquizael Costa",
+      "probability": 0.2906838855868471,
+      "winner": "Melquizael Costa"
+    },
+    {
+      "date": "2026-11-14",
+      "event": "UFC 334: Gane vs. Hokit",
+      "a": "Alatengheili",
+      "b": "Juan Diaz",
+      "probability": 0.234746479942662,
+      "winner": "Juan Diaz"
+    },
+    {
+      "date": "2026-11-14",
+      "event": "UFC 334: Gane vs. Hokit",
+      "a": "Stephen Thompson",
+      "b": "Charles Radtke",
+      "probability": 0.4796729647344407,
+      "winner": "Stephen Thompson"
+    },
+    {
+      "date": "2026-11-14",
+      "event": "UFC 334: Gane vs. Hokit",
+      "a": "Kayla Harrison",
+      "b": "Amanda Nunes",
+      "probability": 0.4846137962184713,
+      "winner": "Kayla Harrison"
+    },
+    {
+      "date": "2026-11-14",
+      "event": "UFC 334: Gane vs. Hokit",
+      "a": "Ciryl Gane",
+      "b": "Josh Hokit",
+      "probability": 0.5412700021297494,
+      "winner": "Ciryl Gane"
+    },
+    {
+      "date": "2026-11-14",
+      "event": "UFC 334: Gane vs. Hokit",
+      "a": "Donte Johnson",
+      "b": "Cesar Almeida",
+      "probability": 0.7214831029250122,
+      "winner": "Cesar Almeida"
+    },
+    {
+      "date": "2026-11-07",
+      "event": "UFC Fight Night: Cortes Acosta vs. Walker",
+      "a": "Priscila Cachoeira",
+      "b": "Nina Milosevic",
+      "probability": 0.1766520851246029,
+      "winner": "Nina Milosevic"
+    },
+    {
+      "date": "2026-11-07",
+      "event": "UFC Fight Night: Cortes Acosta vs. Walker",
+      "a": "Seokhyeon Ko",
+      "b": "Wellington Turman",
+      "probability": 0.6583787255401697,
+      "winner": "Seokhyeon Ko"
+    },
+    {
+      "date": "2026-11-07",
+      "event": "UFC Fight Night: Cortes Acosta vs. Walker",
+      "a": "Mitch Raposo",
+      "b": "Marcos Degli",
+      "probability": 0.5943447416833375,
+      "winner": "Mitch Raposo"
+    },
+    {
+      "date": "2026-11-07",
+      "event": "UFC Fight Night: Cortes Acosta vs. Walker",
+      "a": "Gabriel Lorenco",
+      "b": "Thomas Petersen",
+      "probability": 0.4394578607301867,
+      "winner": "Thomas Petersen"
+    },
+    {
+      "date": "2026-11-07",
+      "event": "UFC Fight Night: Cortes Acosta vs. Walker",
+      "a": "Jose Delano",
+      "b": "Murtazali Magomedov",
+      "probability": 0.4741009626109642,
+      "winner": "Murtazali Magomedov"
+    },
+    {
+      "date": "2026-11-07",
+      "event": "UFC Fight Night: Cortes Acosta vs. Walker",
+      "a": "Mantas Kondratavicius",
+      "b": "Andre Petroski",
+      "probability": 0.6285312644227051,
+      "winner": "Andre Petroski"
+    },
+    {
+      "date": "2026-11-07",
+      "event": "UFC Fight Night: Cortes Acosta vs. Walker",
+      "a": "Keiichiro Nakamura",
+      "b": "Ollie Schmid",
+      "probability": 0.5627376340808553,
+      "winner": "Ollie Schmid"
+    },
+    {
+      "date": "2026-11-07",
+      "event": "UFC Fight Night: Cortes Acosta vs. Walker",
+      "a": "Tatiana Suarez",
+      "b": "Virna Jandiroba",
+      "probability": 0.7303649345963199,
+      "winner": "Tatiana Suarez"
+    },
+    {
+      "date": "2026-11-07",
+      "event": "UFC Fight Night: Cortes Acosta vs. Walker",
+      "a": "Waldo Cortes-Acosta",
+      "b": "Johnny Walker",
+      "probability": 0.643642574606504,
+      "winner": "Johnny Walker"
+    },
+    {
+      "date": "2026-11-07",
+      "event": "UFC Fight Night: Cortes Acosta vs. Walker",
+      "a": "Austin Bashi",
+      "b": "Carlos Calderon",
+      "probability": 0.7187669066199991,
+      "winner": "Austin Bashi"
+    },
+    {
+      "date": "2026-11-07",
+      "event": "UFC Fight Night: Cortes Acosta vs. Walker",
+      "a": "Davey Grant",
+      "b": "Elijah Smith",
+      "probability": 0.2014019458003777,
+      "winner": "Elijah Smith"
+    },
+    {
+      "date": "2026-11-07",
+      "event": "UFC Fight Night: Cortes Acosta vs. Walker",
+      "a": "Billy Elekana",
+      "b": "Lucas Fernando",
+      "probability": 0.4294509095421221,
+      "winner": "Lucas Fernando"
+    },
+    {
+      "date": "2026-11-07",
+      "event": "UFC Fight Night: Cortes Acosta vs. Walker",
+      "a": "Karine Silva",
+      "b": "Gabriella Fernandes",
+      "probability": 0.7419686422675629,
+      "winner": "Karine Silva"
+    },
+    {
+      "date": "2026-10-31",
+      "event": "UFC Fight Night: Moicano vs. Nolan",
+      "a": "Randy Brown",
+      "b": "Jacobe Smith",
+      "probability": 0.3135859578902473,
+      "winner": "Jacobe Smith"
+    },
+    {
+      "date": "2026-10-31",
+      "event": "UFC Fight Night: Moicano vs. Nolan",
+      "a": "Yana Santos",
+      "b": "Luana Santos",
+      "probability": 0.1455755633685643,
+      "winner": "Luana Santos"
+    },
+    {
+      "date": "2026-10-31",
+      "event": "UFC Fight Night: Moicano vs. Nolan",
+      "a": "Francis Marshall",
+      "b": "Dakota Hope",
+      "probability": 0.6174664977754994,
+      "winner": "Dakota Hope"
+    },
+    {
+      "date": "2026-10-31",
+      "event": "UFC Fight Night: Moicano vs. Nolan",
+      "a": "Ode Osbourne",
+      "b": "Cody Durden",
+      "probability": 0.3902833619203997,
+      "winner": "Cody Durden"
+    },
+    {
+      "date": "2026-10-31",
+      "event": "UFC Fight Night: Moicano vs. Nolan",
+      "a": "Zachary Reese",
+      "b": "Mickey Gall",
+      "probability": 0.6582162079844072,
+      "winner": "Zachary Reese"
+    },
+    {
+      "date": "2026-10-31",
+      "event": "UFC Fight Night: Moicano vs. Nolan",
+      "a": "Jean-Paul Lebosnoyani",
+      "b": "Farman Hasanov",
+      "probability": 0.4688588002891345,
+      "winner": "Jean-Paul Lebosnoyani"
+    },
+    {
+      "date": "2026-10-31",
+      "event": "UFC Fight Night: Moicano vs. Nolan",
+      "a": "Rodrigo Sezinando",
+      "b": "Theodor Berggren",
+      "probability": 0.4275149179654999,
+      "winner": "Rodrigo Sezinando"
+    },
+    {
+      "date": "2026-10-31",
+      "event": "UFC Fight Night: Moicano vs. Nolan",
+      "a": "Talita Alencar",
+      "b": "Piera Rodriguez",
+      "probability": 0.406332378030839,
+      "winner": "Piera Rodriguez"
+    },
+    {
+      "date": "2026-10-31",
+      "event": "UFC Fight Night: Moicano vs. Nolan",
+      "a": "Renato Moicano",
+      "b": "Tom Nolan",
+      "probability": 0.5101161606980646,
+      "winner": "Tom Nolan"
+    },
+    {
+      "date": "2026-10-31",
+      "event": "UFC Fight Night: Moicano vs. Nolan",
+      "a": "Julian Erosa",
+      "b": "JeongYeong Lee",
+      "probability": 0.466921315064559,
+      "winner": "Julian Erosa"
+    },
+    {
+      "date": "2026-10-31",
+      "event": "UFC Fight Night: Moicano vs. Nolan",
+      "a": "Lucia Szabova",
+      "b": "Tainara Lisboa",
+      "probability": 0.6614153029754607,
+      "winner": "Lucia Szabova"
+    },
+    {
+      "date": "2026-10-24",
+      "event": "UFC 333: Volkanovski vs. Evloev",
+      "a": "Petr Yan",
+      "b": "Merab Dvalishvili",
+      "probability": 0.4727570069331896,
+      "winner": "Petr Yan"
+    },
+    {
+      "date": "2026-10-24",
+      "event": "UFC 333: Volkanovski vs. Evloev",
+      "a": "Alexander Volkanovski",
+      "b": "Movsar Evloev",
+      "probability": 0.4112700688124184,
+      "winner": "Alexander Volkanovski"
+    },
+    {
+      "date": "2026-10-24",
+      "event": "UFC 333: Volkanovski vs. Evloev",
+      "a": "Grant Dawson",
+      "b": "Nurullo Aliev",
+      "probability": 0.58465581149436,
+      "winner": "Grant Dawson"
+    },
+    {
+      "date": "2026-10-24",
+      "event": "UFC 333: Volkanovski vs. Evloev",
+      "a": "Azamat Murzakanov",
+      "b": "Dominick Reyes",
+      "probability": 0.5322208065836095,
+      "winner": "Dominick Reyes"
+    },
+    {
+      "date": "2026-10-24",
+      "event": "UFC 333: Volkanovski vs. Evloev",
+      "a": "Lone'er Kavanagh",
+      "b": "Ramazan Temirov",
+      "probability": 0.4381089635849662,
+      "winner": "Lone'er Kavanagh"
+    },
+    {
+      "date": "2026-10-24",
+      "event": "UFC 333: Volkanovski vs. Evloev",
+      "a": "Alexander Volkov",
+      "b": "Rizvan Kuniev",
+      "probability": 0.634420425146277,
+      "winner": "Alexander Volkov"
+    },
+    {
+      "date": "2026-10-24",
+      "event": "UFC 333: Volkanovski vs. Evloev",
+      "a": "Aaron Pico",
+      "b": "Losene Keita",
+      "probability": 0.4295055910149015,
+      "winner": "Aaron Pico"
+    },
+    {
+      "date": "2026-10-24",
+      "event": "UFC 333: Volkanovski vs. Evloev",
+      "a": "Abus Magomedov",
+      "b": "Cam Rowston",
+      "probability": 0.3723415130786078,
+      "winner": "Abus Magomedov"
+    },
+    {
+      "date": "2026-10-24",
+      "event": "UFC 333: Volkanovski vs. Evloev",
+      "a": "Nikita Krylov",
+      "b": "Abdul Rakhman Yakhyaev",
+      "probability": 0.4257431613147213,
+      "winner": "Abdul Rakhman Yakhyaev"
+    },
+    {
+      "date": "2026-10-24",
+      "event": "UFC 333: Volkanovski vs. Evloev",
+      "a": "Colby Thicknesse",
+      "b": "Asaf Chopurov",
+      "probability": 0.5598000611720896,
+      "winner": "Colby Thicknesse"
+    },
+    {
+      "date": "2026-10-24",
+      "event": "UFC 333: Volkanovski vs. Evloev",
+      "a": "Iasmin Lucindo",
+      "b": "Nicolle Caliari",
+      "probability": 0.7272622519596833,
+      "winner": "Iasmin Lucindo"
+    },
+    {
+      "date": "2026-10-24",
+      "event": "UFC 333: Volkanovski vs. Evloev",
+      "a": "Abubakar Vagaev",
+      "b": "Jacob Malkoun",
+      "probability": 0.2075092971182926,
+      "winner": "Abubakar Vagaev"
+    },
+    {
+      "date": "2026-10-24",
+      "event": "UFC 333: Volkanovski vs. Evloev",
+      "a": "Bolaji Oki",
+      "b": "Daniel Santos",
+      "probability": 0.4400221163608201,
+      "winner": "Daniel Santos"
+    },
+    {
+      "date": "2026-10-24",
+      "event": "UFC 333: Volkanovski vs. Evloev",
+      "a": "Kody Steele",
+      "b": "Noah Gugnon",
+      "probability": 0.2997869468525339,
+      "winner": "Kody Steele"
+    },
+    {
+      "date": "2026-10-17",
+      "event": "UFC Fight Night: Buckley vs. Malott",
+      "a": "Chad Anheliger",
+      "b": "Steven Koslow",
+      "probability": 0.2887848557293566,
+      "winner": "Steven Koslow"
+    },
+    {
+      "date": "2026-10-17",
+      "event": "UFC Fight Night: Buckley vs. Malott",
+      "a": "Melissa Croden",
+      "b": "Chelsea Chandler",
+      "probability": 0.8125841305978198,
+      "winner": "Chelsea Chandler"
+    },
+    {
+      "date": "2026-10-17",
+      "event": "UFC Fight Night: Buckley vs. Malott",
+      "a": "Katlyn Cerminara",
+      "b": "Mackenzie Stiller",
+      "probability": 0.3207721257949768,
+      "winner": "Katlyn Cerminara"
+    },
+    {
+      "date": "2026-10-17",
+      "event": "UFC Fight Night: Buckley vs. Malott",
+      "a": "Joaquin Buckley",
+      "b": "Mike Malott",
+      "probability": 0.4066627499525556,
+      "winner": "Mike Malott"
+    },
+    {
+      "date": "2026-10-17",
+      "event": "UFC Fight Night: Buckley vs. Malott",
+      "a": "Javad Mahjoub",
+      "b": "Joel Faglier",
+      "probability": 0.3813938360582143,
+      "winner": "Joel Faglier"
+    },
+    {
+      "date": "2026-10-17",
+      "event": "UFC Fight Night: Buckley vs. Malott",
+      "a": "Tanner Boser",
+      "b": "Jhonata Diniz",
+      "probability": 0.4961409638740024,
+      "winner": "Tanner Boser"
+    },
+    {
+      "date": "2026-10-17",
+      "event": "UFC Fight Night: Buckley vs. Malott",
+      "a": "Louis Jourdain",
+      "b": "Timmy Cuamba",
+      "probability": 0.4226995625498355,
+      "winner": "Timmy Cuamba"
+    },
+    {
+      "date": "2026-10-17",
+      "event": "UFC Fight Night: Buckley vs. Malott",
+      "a": "Mandel Nallo",
+      "b": "Nate Landwehr",
+      "probability": 0.5131648184607845,
+      "winner": "Mandel Nallo"
+    },
+    {
+      "date": "2026-10-17",
+      "event": "UFC Fight Night: Buckley vs. Malott",
+      "a": "Kyle Nelson",
+      "b": "Cristian Perez",
+      "probability": 0.3594151001946011,
+      "winner": "Cristian Perez"
+    },
+    {
+      "date": "2026-10-17",
+      "event": "UFC Fight Night: Buckley vs. Malott",
+      "a": "Marc-Andre Barriault",
+      "b": "Kyle Daukaus",
+      "probability": 0.3348289132619157,
+      "winner": "Marc-Andre Barriault"
+    },
+    {
+      "date": "2026-10-17",
+      "event": "UFC Fight Night: Buckley vs. Malott",
+      "a": "Erin Blanchfield",
+      "b": "Jasmine Jasudavicius",
+      "probability": 0.782231018126139,
+      "winner": "Jasmine Jasudavicius"
+    },
+    {
+      "date": "2026-10-17",
+      "event": "UFC Fight Night: Buckley vs. Malott",
+      "a": "Cody Chovancek",
+      "b": "SuYoung You",
+      "probability": 0.3832648905584838,
+      "winner": "SuYoung You"
+    },
+    {
+      "date": "2026-10-10",
+      "event": "UFC Fight Night: Allen vs. Duncan",
+      "a": "Julius Walker",
+      "b": "Gerald Meerschaert",
+      "probability": 0.6273608471338569,
+      "winner": "Julius Walker"
+    },
+    {
+      "date": "2026-10-10",
+      "event": "UFC Fight Night: Allen vs. Duncan",
+      "a": "Allen Frye Jr.",
+      "b": "RJ Harris",
+      "probability": 0.4021661634719218,
+      "winner": "Allen Frye Jr."
+    },
+    {
+      "date": "2026-10-10",
+      "event": "UFC Fight Night: Allen vs. Duncan",
+      "a": "Andre Fili",
+      "b": "Kai Kamaka",
+      "probability": 0.5107864990395728,
+      "winner": "Andre Fili"
+    },
+    {
+      "date": "2026-10-10",
+      "event": "UFC Fight Night: Allen vs. Duncan",
+      "a": "Niko Price",
+      "b": "Leon Shahbazyan",
+      "probability": 0.4541130188516978,
+      "winner": "Niko Price"
+    },
+    {
+      "date": "2026-10-10",
+      "event": "UFC Fight Night: Allen vs. Duncan",
+      "a": "Malcolm Wellmaker",
+      "b": "Otari Tanzilovi",
+      "probability": 0.4004234677099225,
+      "winner": "Otari Tanzilovi"
+    },
+    {
+      "date": "2026-10-10",
+      "event": "UFC Fight Night: Allen vs. Duncan",
+      "a": "Felipe Franco",
+      "b": "Brendson Ribeiro",
+      "probability": 0.7441381258105537,
+      "winner": "Brendson Ribeiro"
+    },
+    {
+      "date": "2026-10-10",
+      "event": "UFC Fight Night: Allen vs. Duncan",
+      "a": "Brendan Allen",
+      "b": "Christian Leroy Duncan",
+      "probability": 0.3700656139040993,
+      "winner": "Brendan Allen"
+    },
+    {
+      "date": "2026-10-10",
+      "event": "UFC Fight Night: Allen vs. Duncan",
+      "a": "Loopy Godinez",
+      "b": "Ketlen Souza",
+      "probability": 0.5736923370996972,
+      "winner": "Loopy Godinez"
+    },
+    {
+      "date": "2026-10-10",
+      "event": "UFC Fight Night: Allen vs. Duncan",
+      "a": "Alice Pereira",
+      "b": "Daria Zhelezniakova",
+      "probability": 0.609597673293034,
+      "winner": "Alice Pereira"
+    },
+    {
+      "date": "2026-10-10",
+      "event": "UFC Fight Night: Allen vs. Duncan",
+      "a": "Matheus Camilo",
+      "b": "Jai Herbert",
+      "probability": 0.7357262048582927,
+      "winner": "Jai Herbert"
+    },
+    {
+      "date": "2026-10-10",
+      "event": "UFC Fight Night: Allen vs. Duncan",
+      "a": "Francisco Prado",
+      "b": "Ismael Bonfim",
+      "probability": 0.5237762296944497,
+      "winner": "Francisco Prado"
+    },
+    {
+      "date": "2026-10-03",
+      "event": "UFC 332: Silva vs. Wang",
+      "a": "Ateba Gautier",
+      "b": "Roman Kopylov",
+      "probability": 0.6962902463760524,
+      "winner": "Roman Kopylov"
+    },
+    {
+      "date": "2026-10-03",
+      "event": "UFC 332: Silva vs. Wang",
+      "a": "Johnny Walker",
+      "b": "Mick Parkin",
+      "probability": 0.4876941245498434,
+      "winner": "Johnny Walker"
+    },
+    {
+      "date": "2026-10-03",
+      "event": "UFC 332: Silva vs. Wang",
+      "a": "Court McGee",
+      "b": "Eric Nolan",
+      "probability": 0.3644147876458994,
+      "winner": "Eric Nolan"
+    },
+    {
+      "date": "2026-10-03",
+      "event": "UFC 332: Silva vs. Wang",
+      "a": "Rafael Dos Anjos",
+      "b": "Alexander Hernandez",
+      "probability": 0.3857433809718056,
+      "winner": "Alexander Hernandez"
+    },
+    {
+      "date": "2026-10-03",
+      "event": "UFC 332: Silva vs. Wang",
+      "a": "King Green",
+      "b": "Esteban Ribovics",
+      "probability": 0.6512397820010714,
+      "winner": "Esteban Ribovics"
+    },
+    {
+      "date": "2026-10-03",
+      "event": "UFC 332: Silva vs. Wang",
+      "a": "Marvin Vettori",
+      "b": "Ismail Naurdiev",
+      "probability": 0.4526470054199281,
+      "winner": "Ismail Naurdiev"
+    },
+    {
+      "date": "2026-10-03",
+      "event": "UFC 332: Silva vs. Wang",
+      "a": "Anthony Wint",
+      "b": "Lucas Armand",
+      "probability": 0.6039635318491712,
+      "winner": "Anthony Wint"
+    },
+    {
+      "date": "2026-10-03",
+      "event": "UFC 332: Silva vs. Wang",
+      "a": "Jacobe Smith",
+      "b": "Bruce Whitehead",
+      "probability": 0.7030660029127588,
+      "winner": "Jacobe Smith"
+    },
+    {
+      "date": "2026-10-03",
+      "event": "UFC 332: Silva vs. Wang",
+      "a": "Roberto Soldic",
+      "b": "Khaos Williams",
+      "probability": 0.5513353921981381,
+      "winner": "Roberto Soldic"
+    },
+    {
+      "date": "2026-10-03",
+      "event": "UFC 332: Silva vs. Wang",
+      "a": "Imanol Rodriguez",
+      "b": "Alden Coria",
+      "probability": 0.4001923646643284,
+      "winner": "Imanol Rodriguez"
+    },
+    {
+      "date": "2026-10-03",
+      "event": "UFC 332: Silva vs. Wang",
+      "a": "Deiveson Figueiredo",
+      "b": "Payton Talbott",
+      "probability": 0.3316831893869865,
+      "winner": "Payton Talbott"
+    },
+    {
+      "date": "2026-10-03",
+      "event": "UFC 332: Silva vs. Wang",
+      "a": "Natalia Silva",
+      "b": "Wang Cong",
+      "probability": 0.679463192025399,
+      "winner": "Natalia Silva"
+    },
+    {
+      "date": "2026-10-03",
+      "event": "UFC 332: Silva vs. Wang",
+      "a": "Damian Pinas",
+      "b": "Andrey Pulyaev",
+      "probability": 0.5874034423596747,
+      "winner": "Damian Pinas"
+    },
+    {
+      "date": "2026-09-26",
+      "event": "UFC Fight Night: Rosas Jr. vs. Barcelos",
+      "a": "Vanessa Demopoulos",
+      "b": "Yazmin Jauregui",
+      "probability": 0.2099505496572384,
+      "winner": "Yazmin Jauregui"
+    },
+    {
+      "date": "2026-09-26",
+      "event": "UFC Fight Night: Rosas Jr. vs. Barcelos",
+      "a": "Montel Jackson",
+      "b": "Ricky Simon",
+      "probability": 0.6371835764136856,
+      "winner": "Montel Jackson"
+    },
+    {
+      "date": "2026-09-26",
+      "event": "UFC Fight Night: Rosas Jr. vs. Barcelos",
+      "a": "Luis Hernandez",
+      "b": "Sedriques Dumas",
+      "probability": 0.644309559364337,
+      "winner": "Luis Hernandez"
+    },
+    {
+      "date": "2026-09-26",
+      "event": "UFC Fight Night: Rosas Jr. vs. Barcelos",
+      "a": "Norma Dumont",
+      "b": "Ailin Perez",
+      "probability": 0.3703109377485188,
+      "winner": "Ailin Perez"
+    },
+    {
+      "date": "2026-09-26",
+      "event": "UFC Fight Night: Rosas Jr. vs. Barcelos",
+      "a": "Rodolfo Vieira",
+      "b": "Robert Bryczek",
+      "probability": 0.6645752149102668,
+      "winner": "Rodolfo Vieira"
+    },
+    {
+      "date": "2026-09-26",
+      "event": "UFC Fight Night: Rosas Jr. vs. Barcelos",
+      "a": "John Castaneda",
+      "b": "Alatengheili",
+      "probability": 0.7042845078415594,
+      "winner": "Alatengheili"
+    },
+    {
+      "date": "2026-09-26",
+      "event": "UFC Fight Night: Rosas Jr. vs. Barcelos",
+      "a": "Rodolfo Bellato",
+      "b": "Christian Edwards",
+      "probability": 0.458824755084217,
+      "winner": "Christian Edwards"
+    },
+    {
+      "date": "2026-09-26",
+      "event": "UFC Fight Night: Rosas Jr. vs. Barcelos",
+      "a": "Brady Hiestand",
+      "b": "Rinya Nakamura",
+      "probability": 0.5730648838934217,
+      "winner": "Brady Hiestand"
+    },
+    {
+      "date": "2026-09-26",
+      "event": "UFC Fight Night: Rosas Jr. vs. Barcelos",
+      "a": "Elves Brener",
+      "b": "Josiah Harrell",
+      "probability": 0.64513452572434,
+      "winner": "Elves Brener"
+    },
+    {
+      "date": "2026-09-26",
+      "event": "UFC Fight Night: Rosas Jr. vs. Barcelos",
+      "a": "Raul Rosas Jr.",
+      "b": "Raoni Barcelos",
+      "probability": 0.598163302126338,
+      "winner": "Raul Rosas Jr."
+    },
+    {
+      "date": "2026-09-19",
+      "event": "UFC 331: Van vs. Pantoja 2",
+      "a": "Arman Tsarukyan",
+      "b": "Mauricio Ruffy",
+      "probability": 0.7115071507473362,
+      "winner": "Arman Tsarukyan"
+    },
+    {
+      "date": "2026-09-19",
+      "event": "UFC 331: Van vs. Pantoja 2",
+      "a": "Patricio Freire",
+      "b": "Dooho Choi",
+      "probability": 0.3098295462967669,
+      "winner": "Patricio Freire"
+    },
+    {
+      "date": "2026-09-19",
+      "event": "UFC 331: Van vs. Pantoja 2",
+      "a": "Michael Aswell",
+      "b": "JooSang Yoo",
+      "probability": 0.6396427981151738,
+      "winner": "Michael Aswell"
+    },
+    {
+      "date": "2026-09-19",
+      "event": "UFC 331: Van vs. Pantoja 2",
+      "a": "Marlon Vera",
+      "b": "Charles Jourdain",
+      "probability": 0.4683402686102128,
+      "winner": "Marlon Vera"
+    },
+    {
+      "date": "2026-09-19",
+      "event": "UFC 331: Van vs. Pantoja 2",
+      "a": "Edmen Shahbazyan",
+      "b": "Brunno Ferreira",
+      "probability": 0.5808039274942334,
+      "winner": "Edmen Shahbazyan"
+    },
+    {
+      "date": "2026-09-19",
+      "event": "UFC 331: Van vs. Pantoja 2",
+      "a": "Casey O'Neill",
+      "b": "Eduarda Moura",
+      "probability": 0.5219047254014553,
+      "winner": "Casey O'Neill"
+    },
+    {
+      "date": "2026-09-19",
+      "event": "UFC 331: Van vs. Pantoja 2",
+      "a": "Joshua Van",
+      "b": "Alexandre Pantoja",
+      "probability": 0.7191177405009613,
+      "winner": "Joshua Van"
+    },
+    {
+      "date": "2026-09-19",
+      "event": "UFC 331: Van vs. Pantoja 2",
+      "a": "Ryan Gandra",
+      "b": "Ozzy Diaz",
+      "probability": 0.6909325800489907,
+      "winner": "Ryan Gandra"
+    },
+    {
+      "date": "2026-09-19",
+      "event": "UFC 331: Van vs. Pantoja 2",
+      "a": "Tai Tuivasa",
+      "b": "Robelis Despaigne",
+      "probability": 0.5180760305268987,
+      "winner": "Robelis Despaigne"
+    },
+    {
+      "date": "2026-09-19",
+      "event": "UFC 331: Van vs. Pantoja 2",
+      "a": "Giga Chikadze",
+      "b": "Joanderson Brito",
+      "probability": 0.3583136917866741,
+      "winner": "Joanderson Brito"
+    },
+    {
+      "date": "2026-09-19",
+      "event": "UFC 331: Van vs. Pantoja 2",
+      "a": "Alonzo Menifield",
+      "b": "Iwo Baraniewski",
+      "probability": 0.2962302151735125,
+      "winner": "Alonzo Menifield"
+    },
+    {
+      "date": "2026-09-19",
+      "event": "UFC 331: Van vs. Pantoja 2",
+      "a": "Gable Steveson",
+      "b": "Sean Sharaf",
+      "probability": 0.8727609520328302,
+      "winner": "Sean Sharaf"
+    },
+    {
+      "date": "2026-09-12",
+      "event": "Noche UFC: Silva vs. Delgado",
+      "a": "Tim Elliott",
+      "b": "Edgar Chairez",
+      "probability": 0.3693888649984749,
+      "winner": "Tim Elliott"
+    },
+    {
+      "date": "2026-09-12",
+      "event": "Noche UFC: Silva vs. Delgado",
+      "a": "Manon Fiorot",
+      "b": "Alexa Grasso",
+      "probability": 0.65174381069783,
+      "winner": "Alexa Grasso"
+    },
+    {
+      "date": "2026-09-12",
+      "event": "Noche UFC: Silva vs. Delgado",
+      "a": "Rafa Garcia",
+      "b": "Rongzhu",
+      "probability": 0.6649155803729714,
+      "winner": "Rongzhu"
+    },
+    {
+      "date": "2026-09-12",
+      "event": "Noche UFC: Silva vs. Delgado",
+      "a": "Yousri Belgaroui",
+      "b": "Djorden Santos",
+      "probability": 0.852415555909088,
+      "winner": "Yousri Belgaroui"
+    },
+    {
+      "date": "2026-09-12",
+      "event": "Noche UFC: Silva vs. Delgado",
+      "a": "Waldo Cortes-Acosta",
+      "b": "Curtis Blaydes",
+      "probability": 0.4332987454624175,
+      "winner": "Curtis Blaydes"
+    },
+    {
+      "date": "2026-09-12",
+      "event": "Noche UFC: Silva vs. Delgado",
+      "a": "David Martinez",
+      "b": "Dan Ige",
+      "probability": 0.7429012248449453,
+      "winner": "David Martinez"
+    },
+    {
+      "date": "2026-09-12",
+      "event": "Noche UFC: Silva vs. Delgado",
+      "a": "Tommy McMillen",
+      "b": "Marwan Rahiki",
+      "probability": 0.7517123972623267,
+      "winner": "Tommy McMillen"
+    },
+    {
+      "date": "2026-09-12",
+      "event": "Noche UFC: Silva vs. Delgado",
+      "a": "Brandon Moreno",
+      "b": "Joseph Morales",
+      "probability": 0.6914755022453792,
+      "winner": "Brandon Moreno"
+    },
+    {
+      "date": "2026-09-12",
+      "event": "Noche UFC: Silva vs. Delgado",
+      "a": "Drakkar Klose",
+      "b": "Tommy Gantt",
+      "probability": 0.2489351242841789,
+      "winner": "Tommy Gantt"
+    },
+    {
+      "date": "2026-09-12",
+      "event": "Noche UFC: Silva vs. Delgado",
+      "a": "Ignacio Bahamondes",
+      "b": "Muslim Salikhov",
+      "probability": 0.7613456395422923,
+      "winner": "Ignacio Bahamondes"
+    },
+    {
+      "date": "2026-09-12",
+      "event": "Noche UFC: Silva vs. Delgado",
+      "a": "Jean Silva",
+      "b": "Jose Delgado",
+      "probability": 0.4306289274059649,
+      "winner": "Jean Silva"
+    },
+    {
+      "date": "2026-09-05",
+      "event": "UFC Fight Night: Hooker vs. Parnasse",
+      "a": "Matthieu Duclos",
+      "b": "Luis Felipe Dias",
+      "probability": 0.4048529123485487,
+      "winner": "Matthieu Duclos"
+    },
+    {
+      "date": "2026-09-05",
+      "event": "UFC Fight Night: Hooker vs. Parnasse",
+      "a": "Kurtis Campbell",
+      "b": "Trevor Peek",
+      "probability": 0.5574080879247821,
+      "winner": "Kurtis Campbell"
+    },
+    {
+      "date": "2026-09-05",
+      "event": "UFC Fight Night: Hooker vs. Parnasse",
+      "a": "Michael Page",
+      "b": "Nursulton Ruziboev",
+      "probability": 0.577301176256243,
+      "winner": "Michael Page"
+    },
+    {
+      "date": "2026-09-05",
+      "event": "UFC Fight Night: Hooker vs. Parnasse",
+      "a": "Dan Hooker",
+      "b": "Salahdine Parnasse",
+      "probability": 0.4954757405882486,
+      "winner": "Salahdine Parnasse"
+    },
+    {
+      "date": "2026-09-05",
+      "event": "UFC Fight Night: Hooker vs. Parnasse",
+      "a": "Losene Keita",
+      "b": "Muhammad Naimov",
+      "probability": 0.7071027475903111,
+      "winner": "Losene Keita"
+    },
+    {
+      "date": "2026-09-05",
+      "event": "UFC Fight Night: Hooker vs. Parnasse",
+      "a": "Mario Pinto",
+      "b": "Ryan Spann",
+      "probability": 0.8337541986993658,
+      "winner": "Mario Pinto"
+    },
+    {
+      "date": "2026-09-05",
+      "event": "UFC Fight Night: Hooker vs. Parnasse",
+      "a": "Morgan Charriere",
+      "b": "Felipe Lima",
+      "probability": 0.3542479855109752,
+      "winner": "Felipe Lima"
+    },
+    {
+      "date": "2026-09-05",
+      "event": "UFC Fight Night: Hooker vs. Parnasse",
+      "a": "Nathaniel Wood",
+      "b": "Pavel Andrusca",
+      "probability": 0.594846173612438,
+      "winner": "Pavel Andrusca"
+    },
+    {
+      "date": "2026-09-05",
+      "event": "UFC Fight Night: Hooker vs. Parnasse",
+      "a": "Oumar Sy",
+      "b": "Modestas Bukauskas",
+      "probability": 0.7047939419575472,
+      "winner": "Modestas Bukauskas"
+    },
+    {
+      "date": "2026-09-05",
+      "event": "UFC Fight Night: Hooker vs. Parnasse",
+      "a": "Delphine Benouaich",
+      "b": "Sofia Montenegro",
+      "probability": 0.4440361536881628,
+      "winner": "Delphine Benouaich"
+    },
+    {
+      "date": "2026-09-05",
+      "event": "UFC Fight Night: Hooker vs. Parnasse",
+      "a": "Daniil Donchenko",
+      "b": "Punahele Soriano",
+      "probability": 0.7656869260010538,
+      "winner": "Daniil Donchenko"
+    },
+    {
+      "date": "2026-09-05",
+      "event": "UFC Fight Night: Hooker vs. Parnasse",
+      "a": "Nora Cornolle",
+      "b": "Klaudia Sygula",
+      "probability": 0.5138754005540991,
+      "winner": "Nora Cornolle"
+    },
+    {
+      "date": "2026-09-05",
+      "event": "UFC Fight Night: Hooker vs. Parnasse",
+      "a": "Fares Ziam",
+      "b": "Axel Sola",
+      "probability": 0.5073431718018067,
+      "winner": "Axel Sola"
+    },
+    {
+      "date": "2026-09-05",
+      "event": "UFC Fight Night: Hooker vs. Parnasse",
+      "a": "Michael Aljarouj",
+      "b": "Fabia Sintes",
+      "probability": 0.5443582341270089,
+      "winner": "Fabia Sintes"
+    },
+    {
+      "date": "2026-08-29",
+      "event": "UFC Fight Night: Nurmagomedov vs. Song",
+      "a": "Liu Ce",
+      "b": "Levi Rodrigues",
+      "probability": 0.6290609575686242,
+      "winner": "Liu Ce"
+    },
+    {
+      "date": "2026-08-29",
+      "event": "UFC Fight Night: Nurmagomedov vs. Song",
+      "a": "Rei Tsuruya",
+      "b": "Kevin Borjas",
+      "probability": 0.7796553614536361,
+      "winner": "Rei Tsuruya"
+    },
+    {
+      "date": "2026-08-29",
+      "event": "UFC Fight Night: Nurmagomedov vs. Song",
+      "a": "Lawrence Lui",
+      "b": "Hector de Sousa Santiago",
+      "probability": 0.6696436224234298,
+      "winner": "Hector de Sousa Santiago"
+    },
+    {
+      "date": "2026-08-29",
+      "event": "UFC Fight Night: Nurmagomedov vs. Song",
+      "a": "Jack Jenkins",
+      "b": "Sean Woodson",
+      "probability": 0.4969654668807134,
+      "winner": "Sean Woodson"
+    },
+    {
+      "date": "2026-08-29",
+      "event": "UFC Fight Night: Nurmagomedov vs. Song",
+      "a": "Namsrai Batbayar",
+      "b": "Andre Lima",
+      "probability": 0.3549744896783299,
+      "winner": "Andre Lima"
+    },
+    {
+      "date": "2026-08-29",
+      "event": "UFC Fight Night: Nurmagomedov vs. Song",
+      "a": "Yan Xiaonan",
+      "b": "Denise Gomes",
+      "probability": 0.304922054155574,
+      "winner": "Denise Gomes"
+    },
+    {
+      "date": "2026-08-29",
+      "event": "UFC Fight Night: Nurmagomedov vs. Song",
+      "a": "Ding Meng",
+      "b": "Cameron Nelson",
+      "probability": 0.4468660939419331,
+      "winner": "Cameron Nelson"
+    },
+    {
+      "date": "2026-08-29",
+      "event": "UFC Fight Night: Nurmagomedov vs. Song",
+      "a": "Xiao Long",
+      "b": "Francesco Nuzzi",
+      "probability": 0.6478783487060864,
+      "winner": "Francesco Nuzzi"
+    },
+    {
+      "date": "2026-08-29",
+      "event": "UFC Fight Night: Nurmagomedov vs. Song",
+      "a": "Xiong Jingnan",
+      "b": "Julia Polastri",
+      "probability": 0.1190869160488503,
+      "winner": "Julia Polastri"
+    },
+    {
+      "date": "2026-08-29",
+      "event": "UFC Fight Night: Nurmagomedov vs. Song",
+      "a": "Aoriqileng",
+      "b": "Kai Asakura",
+      "probability": 0.361711861274462,
+      "winner": "Kai Asakura"
+    },
+    {
+      "date": "2026-08-29",
+      "event": "UFC Fight Night: Nurmagomedov vs. Song",
+      "a": "Alex Perez",
+      "b": "Sumudaerji",
+      "probability": 0.4982778137377657,
+      "winner": "Sumudaerji"
+    },
+    {
+      "date": "2026-08-29",
+      "event": "UFC Fight Night: Nurmagomedov vs. Song",
+      "a": "Umar Nurmagomedov",
+      "b": "Song Yadong",
+      "probability": 0.71864156323039,
+      "winner": "Song Yadong"
+    },
+    {
+      "date": "2026-08-29",
+      "event": "UFC Fight Night: Nurmagomedov vs. Song",
+      "a": "Bilal Hasan",
+      "b": "Nilson Rojas",
+      "probability": 0.522604822333488,
+      "winner": "Bilal Hasan"
+    },
+    {
+      "date": "2026-08-22",
+      "event": "UFC Fight Night: Hernandez vs. Rodrigues",
+      "a": "Anthony Hernandez",
+      "b": "Gregory Rodrigues",
+      "probability": 0.6805471869067008,
+      "winner": "Gregory Rodrigues"
+    },
+    {
+      "date": "2026-08-22",
+      "event": "UFC Fight Night: Hernandez vs. Rodrigues",
+      "a": "MarQuel Mederos",
+      "b": "Mason Jones",
+      "probability": 0.4166459267233143,
+      "winner": "MarQuel Mederos"
+    },
+    {
+      "date": "2026-08-22",
+      "event": "UFC Fight Night: Hernandez vs. Rodrigues",
+      "a": "Chris Padilla",
+      "b": "Nasrat Haqparast",
+      "probability": 0.601122473435459,
+      "winner": "Chris Padilla"
+    },
+    {
+      "date": "2026-08-22",
+      "event": "UFC Fight Night: Hernandez vs. Rodrigues",
+      "a": "Anthony Wint",
+      "b": "Terrance Chatman",
+      "probability": 0.5,
+      "winner": "Anthony Wint"
+    },
+    {
+      "date": "2026-08-22",
+      "event": "UFC Fight Night: Hernandez vs. Rodrigues",
+      "a": "Serghei Spivac",
+      "b": "Vitor Petrino",
+      "probability": 0.3848518564134719,
+      "winner": "Vitor Petrino"
+    },
+    {
+      "date": "2026-08-22",
+      "event": "UFC Fight Night: Hernandez vs. Rodrigues",
+      "a": "Carli Judice",
+      "b": "Jeisla Chaves",
+      "probability": 0.6574104332550263,
+      "winner": "Carli Judice"
+    },
+    {
+      "date": "2026-08-22",
+      "event": "UFC Fight Night: Hernandez vs. Rodrigues",
+      "a": "Shanelle Dyer",
+      "b": "Elise Reed",
+      "probability": 0.8038146317172181,
+      "winner": "Shanelle Dyer"
+    },
+    {
+      "date": "2026-08-22",
+      "event": "UFC Fight Night: Hernandez vs. Rodrigues",
+      "a": "Marcio Barbosa",
+      "b": "Ryan Kuse",
+      "probability": 0.6151049677315878,
+      "winner": "Marcio Barbosa"
+    },
+    {
+      "date": "2026-08-22",
+      "event": "UFC Fight Night: Hernandez vs. Rodrigues",
+      "a": "Kennedy Nzechukwu",
+      "b": "Shamil Gaziev",
+      "probability": 0.5693656460532535,
+      "winner": "Shamil Gaziev"
+    },
+    {
+      "date": "2026-08-22",
+      "event": "UFC Fight Night: Hernandez vs. Rodrigues",
+      "a": "Jamall Emmers",
+      "b": "Lerryan Douglas",
+      "probability": 0.4428892829366549,
+      "winner": "Jamall Emmers"
+    },
+    {
+      "date": "2026-08-22",
+      "event": "UFC Fight Night: Hernandez vs. Rodrigues",
+      "a": "Wes Schultz",
+      "b": "Jackson McVey",
+      "probability": 0.3439271984577463,
+      "winner": "Jackson McVey"
+    },
+    {
+      "date": "2026-08-22",
+      "event": "UFC Fight Night: Hernandez vs. Rodrigues",
+      "a": "Gauge Young",
+      "b": "Stan Dorsainvil",
+      "probability": 0.6147793375918149,
+      "winner": "Stan Dorsainvil"
+    },
+    {
+      "date": "2026-08-22",
+      "event": "UFC Fight Night: Hernandez vs. Rodrigues",
+      "a": "Reinier de Ridder",
+      "b": "Roman Dolidze",
+      "probability": 0.7482893920885187,
+      "winner": "Reinier de Ridder"
+    },
+    {
+      "date": "2026-08-15",
+      "event": "UFC 330: Makhachev vs. Machado Garry",
+      "a": "Charles Johnson",
+      "b": "Eduardo Chapolin",
+      "probability": 0.608868200143059,
+      "winner": "Charles Johnson"
+    },
+    {
+      "date": "2026-08-15",
+      "event": "UFC 330: Makhachev vs. Machado Garry",
+      "a": "Vicente Luque",
+      "b": "Tresean Gore",
+      "probability": 0.7319036680045743,
+      "winner": "Tresean Gore"
+    },
+    {
+      "date": "2026-08-15",
+      "event": "UFC 330: Makhachev vs. Machado Garry",
+      "a": "Neil Magny",
+      "b": "Ramiz Brahimaj",
+      "probability": 0.5534411229837792,
+      "winner": "Neil Magny"
+    },
+    {
+      "date": "2026-08-15",
+      "event": "UFC 330: Makhachev vs. Machado Garry",
+      "a": "Jeremiah Wells",
+      "b": "Myktybek Orolbai",
+      "probability": 0.1741628205338872,
+      "winner": "Jeremiah Wells"
+    },
+    {
+      "date": "2026-08-15",
+      "event": "UFC 330: Makhachev vs. Machado Garry",
+      "a": "Jalin Turner",
+      "b": "Kaue Fernandes",
+      "probability": 0.4068824980447409,
+      "winner": "Jalin Turner"
+    },
+    {
+      "date": "2026-08-15",
+      "event": "UFC 330: Makhachev vs. Machado Garry",
+      "a": "Donte Johnson",
+      "b": "Eric McConico",
+      "probability": 0.7448914308295708,
+      "winner": "Donte Johnson"
+    },
+    {
+      "date": "2026-08-15",
+      "event": "UFC 330: Makhachev vs. Machado Garry",
+      "a": "Edson Barboza",
+      "b": "Esteban Ribovics",
+      "probability": 0.375046417018346,
+      "winner": "Esteban Ribovics"
+    },
+    {
+      "date": "2026-08-15",
+      "event": "UFC 330: Makhachev vs. Machado Garry",
+      "a": "Chidi Njokuani",
+      "b": "Joel Alvarez",
+      "probability": 0.2947190389845216,
+      "winner": "Chidi Njokuani"
+    },
+    {
+      "date": "2026-08-15",
+      "event": "UFC 330: Makhachev vs. Machado Garry",
+      "a": "Mansur Abdul-Malik",
+      "b": "Dustin Stoltzfus",
+      "probability": 0.7020735131647714,
+      "winner": "Dustin Stoltzfus"
+    },
+    {
+      "date": "2026-08-15",
+      "event": "UFC 330: Makhachev vs. Machado Garry",
+      "a": "Mackenzie Dern",
+      "b": "Gillian Robertson",
+      "probability": 0.3292731726894167,
+      "winner": "Mackenzie Dern"
+    },
+    {
+      "date": "2026-08-15",
+      "event": "UFC 330: Makhachev vs. Machado Garry",
+      "a": "Islam Makhachev",
+      "b": "Ian Machado Garry",
+      "probability": 0.7258803307779053,
+      "winner": "Islam Makhachev"
+    },
+    {
+      "date": "2026-08-15",
+      "event": "UFC 330: Makhachev vs. Machado Garry",
+      "a": "Rafael Tobias",
+      "b": "Lucas Fernando",
+      "probability": 0.4863698125148925,
+      "winner": "Lucas Fernando"
+    },
+    {
+      "date": "2026-08-08",
+      "event": "UFC Fight Night: Gamrot vs. Salkilld",
+      "a": "Billy Ray Goff",
+      "b": "Ty Miller",
+      "probability": 0.477582695267935,
+      "winner": "Ty Miller"
+    },
+    {
+      "date": "2026-08-08",
+      "event": "UFC Fight Night: Gamrot vs. Salkilld",
+      "a": "Gigi Canuto",
+      "b": "Carol Foro",
+      "probability": 0.5587347082158132,
+      "winner": "Carol Foro"
+    },
+    {
+      "date": "2026-08-08",
+      "event": "UFC Fight Night: Gamrot vs. Salkilld",
+      "a": "Diego Ferreira",
+      "b": "Billy Quarantillo",
+      "probability": 0.5130688756564515,
+      "winner": "Diego Ferreira"
+    },
+    {
+      "date": "2026-08-08",
+      "event": "UFC Fight Night: Gamrot vs. Salkilld",
+      "a": "Juliana Miller",
+      "b": "Ravena Oliveira",
+      "probability": 0.550004749344361,
+      "winner": "Juliana Miller"
+    },
+    {
+      "date": "2026-08-08",
+      "event": "UFC Fight Night: Gamrot vs. Salkilld",
+      "a": "Mateusz Gamrot",
+      "b": "Quillan Salkilld",
+      "probability": 0.3520714230281365,
+      "winner": "Quillan Salkilld"
+    },
+    {
+      "date": "2026-08-08",
+      "event": "UFC Fight Night: Gamrot vs. Salkilld",
+      "a": "Manoel Sousa",
+      "b": "Richie Miranda",
+      "probability": 0.6008890235961426,
+      "winner": "Manoel Sousa"
+    },
+    {
+      "date": "2026-08-08",
+      "event": "UFC Fight Night: Gamrot vs. Salkilld",
+      "a": "Louie Sutherland",
+      "b": "Jose Montanha",
+      "probability": 0.5286379342815157,
+      "winner": "Jose Montanha"
+    },
+    {
+      "date": "2026-08-08",
+      "event": "UFC Fight Night: Gamrot vs. Salkilld",
+      "a": "Steven Asplund",
+      "b": "Guilherme Pat",
+      "probability": 0.575602455132401,
+      "winner": "Steven Asplund"
+    },
+    {
+      "date": "2026-08-08",
+      "event": "UFC Fight Night: Gamrot vs. Salkilld",
+      "a": "Amanda Lemos",
+      "b": "Alexia Thainara",
+      "probability": 0.2571862440700352,
+      "winner": "Alexia Thainara"
+    },
+    {
+      "date": "2026-08-08",
+      "event": "UFC Fight Night: Gamrot vs. Salkilld",
+      "a": "Diyar Nurgozhay",
+      "b": "Bruno Lopes",
+      "probability": 0.5330933754336487,
+      "winner": "Diyar Nurgozhay"
+    },
+    {
+      "date": "2026-08-08",
+      "event": "UFC Fight Night: Gamrot vs. Salkilld",
+      "a": "Miles Johns",
+      "b": "Gianni Vazquez",
+      "probability": 0.6815040375190625,
+      "winner": "Miles Johns"
+    },
+    {
+      "date": "2026-08-08",
+      "event": "UFC Fight Night: Gamrot vs. Salkilld",
+      "a": "Darren Elkins",
+      "b": "Yadier del Valle",
+      "probability": 0.2272052107271261,
+      "winner": "Yadier del Valle"
+    },
+    {
+      "date": "2026-08-01",
+      "event": "UFC Fight Night: Medic vs. Rodriguez",
+      "a": "Milos Janicic",
+      "b": "Noah Gugnon",
+      "probability": 0.4606229314566884,
+      "winner": "Noah Gugnon"
+    },
+    {
+      "date": "2026-08-01",
+      "event": "UFC Fight Night: Medic vs. Rodriguez",
+      "a": "Ludovit Klein",
+      "b": "Tofiq Musayev",
+      "probability": 0.677980101772885,
+      "winner": "Tofiq Musayev"
+    },
+    {
+      "date": "2026-08-01",
+      "event": "UFC Fight Night: Medic vs. Rodriguez",
+      "a": "Nina Milosevic",
+      "b": "Hailey Cowan",
+      "probability": 0.5805742331235547,
+      "winner": "Nina Milosevic"
+    },
+    {
+      "date": "2026-08-01",
+      "event": "UFC Fight Night: Medic vs. Rodriguez",
+      "a": "Dusko Todorovic",
+      "b": "Robert Valentin",
+      "probability": 0.5978402249726068,
+      "winner": "Robert Valentin"
+    },
+    {
+      "date": "2026-08-01",
+      "event": "UFC Fight Night: Medic vs. Rodriguez",
+      "a": "Oban Elliott",
+      "b": "Michael Oliveira",
+      "probability": 0.6147333796913533,
+      "winner": "Michael Oliveira"
+    },
+    {
+      "date": "2026-08-01",
+      "event": "UFC Fight Night: Medic vs. Rodriguez",
+      "a": "Aleksandar Rakic",
+      "b": "Marcin Tybura",
+      "probability": 0.7087757040429025,
+      "winner": "Aleksandar Rakic"
+    },
+    {
+      "date": "2026-08-01",
+      "event": "UFC Fight Night: Medic vs. Rodriguez",
+      "a": "Jovan Leka",
+      "b": "Alexander Poppeck",
+      "probability": 0.6287598604651138,
+      "winner": "Jovan Leka"
+    },
+    {
+      "date": "2026-08-01",
+      "event": "UFC Fight Night: Medic vs. Rodriguez",
+      "a": "Marina Spasic",
+      "b": "Stephanie Luciano",
+      "probability": 0.2973288411549211,
+      "winner": "Stephanie Luciano"
+    },
+    {
+      "date": "2026-08-01",
+      "event": "UFC Fight Night: Medic vs. Rodriguez",
+      "a": "Vlasto Cepo",
+      "b": "Gilbert Urbina",
+      "probability": 0.5145025620377751,
+      "winner": "Gilbert Urbina"
+    },
+    {
+      "date": "2026-08-01",
+      "event": "UFC Fight Night: Medic vs. Rodriguez",
+      "a": "Uros Medic",
+      "b": "Daniel Rodriguez",
+      "probability": 0.676862279170139,
+      "winner": "Uros Medic"
+    },
+    {
+      "date": "2026-08-01",
+      "event": "UFC Fight Night: Medic vs. Rodriguez",
+      "a": "Mateusz Rebecki",
+      "b": "Kyle Prepolec",
+      "probability": 0.84243445253343,
+      "winner": "Mateusz Rebecki"
+    },
+    {
+      "date": "2026-08-01",
+      "event": "UFC Fight Night: Medic vs. Rodriguez",
+      "a": "Borislav Nikolic",
+      "b": "Mark Vologdin",
+      "probability": 0.4588639308171496,
+      "winner": "Borislav Nikolic"
+    },
+    {
+      "date": "2026-08-01",
+      "event": "UFC Fight Night: Medic vs. Rodriguez",
+      "a": "Dennis Buzukja",
+      "b": "Bogdan Grad",
+      "probability": 0.2315113610404763,
+      "winner": "Bogdan Grad"
+    },
+    {
+      "date": "2026-08-01",
+      "event": "UFC Fight Night: Medic vs. Rodriguez",
+      "a": "Jan Blachowicz",
+      "b": "Navajo Stirling",
+      "probability": 0.1633785628116065,
+      "winner": "Navajo Stirling"
+    },
+    {
+      "date": "2026-07-25",
+      "event": "UFC Fight Night: Ankalaev vs. Guskov",
+      "a": "Santiago Ponzinibbio",
+      "b": "Sam Patterson",
+      "probability": 0.3369046503793841,
+      "winner": "Sam Patterson"
+    },
+    {
+      "date": "2026-07-25",
+      "event": "UFC Fight Night: Ankalaev vs. Guskov",
+      "a": "Valter Walker",
+      "b": "Thomas Petersen",
+      "probability": 0.5775734711820852,
+      "winner": "Valter Walker"
+    },
+    {
+      "date": "2026-07-25",
+      "event": "UFC Fight Night: Ankalaev vs. Guskov",
+      "a": "Steve Erceg",
+      "b": "Ramazan Temirov",
+      "probability": 0.611202754990571,
+      "winner": "Ramazan Temirov"
+    },
+    {
+      "date": "2026-07-25",
+      "event": "UFC Fight Night: Ankalaev vs. Guskov",
+      "a": "Ismael Bonfim",
+      "b": "Axel Sola",
+      "probability": 0.4684334583868241,
+      "winner": "Axel Sola"
+    },
+    {
+      "date": "2026-07-25",
+      "event": "UFC Fight Night: Ankalaev vs. Guskov",
+      "a": "Magomed Ankalaev",
+      "b": "Bogdan Guskov",
+      "probability": 0.644969137725286,
+      "winner": "Magomed Ankalaev"
+    },
+    {
+      "date": "2026-07-25",
+      "event": "UFC Fight Night: Ankalaev vs. Guskov",
+      "a": "Abubakar Vagaev",
+      "b": "Saygid Izagakhmaev",
+      "probability": 0.3560333022309388,
+      "winner": "Abubakar Vagaev"
+    },
+    {
+      "date": "2026-07-25",
+      "event": "UFC Fight Night: Ankalaev vs. Guskov",
+      "a": "Cody Gibson",
+      "b": "Abdul Hussein",
+      "probability": 0.4113246468823486,
+      "winner": "Abdul Hussein"
+    },
+    {
+      "date": "2026-07-25",
+      "event": "UFC Fight Night: Ankalaev vs. Guskov",
+      "a": "Magomed Zaynukov",
+      "b": "Damian Rzepecki",
+      "probability": 0.4180106988212908,
+      "winner": "Magomed Zaynukov"
+    },
+    {
+      "date": "2026-07-25",
+      "event": "UFC Fight Night: Ankalaev vs. Guskov",
+      "a": "Magomed Tuchalov",
+      "b": "Brendson Ribeiro",
+      "probability": 0.5689424801965829,
+      "winner": "Magomed Tuchalov"
+    },
+    {
+      "date": "2026-07-25",
+      "event": "UFC Fight Night: Ankalaev vs. Guskov",
+      "a": "Nurullo Aliev",
+      "b": "Mike Davis",
+      "probability": 0.6285664675016392,
+      "winner": "Nurullo Aliev"
+    },
+    {
+      "date": "2026-07-18",
+      "event": "UFC Fight Night: Du Plessis vs. Usman",
+      "a": "Jean-Paul Lebosnoyani",
+      "b": "Seokhyeon Ko",
+      "probability": 0.3833419511384973,
+      "winner": "Jean-Paul Lebosnoyani"
+    },
+    {
+      "date": "2026-07-18",
+      "event": "UFC Fight Night: Du Plessis vs. Usman",
+      "a": "Chase Hooper",
+      "b": "Mitch Ramirez",
+      "probability": 0.8234668440267421,
+      "winner": "Chase Hooper"
+    },
+    {
+      "date": "2026-07-18",
+      "event": "UFC Fight Night: Du Plessis vs. Usman",
+      "a": "RJ Harris",
+      "b": "Alvin Hines",
+      "probability": 0.6721767436180365,
+      "winner": "RJ Harris"
+    },
+    {
+      "date": "2026-07-18",
+      "event": "UFC Fight Night: Du Plessis vs. Usman",
+      "a": "Tommy McMillen",
+      "b": "Alberto Montes",
+      "probability": 0.6675969412049308,
+      "winner": "Tommy McMillen"
+    },
+    {
+      "date": "2026-07-18",
+      "event": "UFC Fight Night: Du Plessis vs. Usman",
+      "a": "Ezra Elliott",
+      "b": "Damien Anderson",
+      "probability": 0.5600651292482427,
+      "winner": "Ezra Elliott"
+    },
+    {
+      "date": "2026-07-18",
+      "event": "UFC Fight Night: Du Plessis vs. Usman",
+      "a": "Dricus Du Plessis",
+      "b": "Kamaru Usman",
+      "probability": 0.6531615142477921,
+      "winner": "Dricus Du Plessis"
+    },
+    {
+      "date": "2026-07-18",
+      "event": "UFC Fight Night: Du Plessis vs. Usman",
+      "a": "Tabatha Ricci",
+      "b": "Fatima Kline",
+      "probability": 0.2888538120991601,
+      "winner": "Fatima Kline"
+    },
+    {
+      "date": "2026-07-18",
+      "event": "UFC Fight Night: Du Plessis vs. Usman",
+      "a": "Jared Cannonier",
+      "b": "Christian Leroy Duncan",
+      "probability": 0.2075081360199735,
+      "winner": "Christian Leroy Duncan"
+    },
+    {
+      "date": "2026-07-18",
+      "event": "UFC Fight Night: Du Plessis vs. Usman",
+      "a": "Levi Rodrigues",
+      "b": "Felipe Franco",
+      "probability": 0.4072394766868003,
+      "winner": "Felipe Franco"
+    },
+    {
+      "date": "2026-07-18",
+      "event": "UFC Fight Night: Du Plessis vs. Usman",
+      "a": "Alden Coria",
+      "b": "Stewart Nicoll",
+      "probability": 0.7573269373791967,
+      "winner": "Alden Coria"
+    },
+    {
+      "date": "2026-07-18",
+      "event": "UFC Fight Night: Du Plessis vs. Usman",
+      "a": "Austin Bashi",
+      "b": "Jose Delgado",
+      "probability": 0.4172960495596004,
+      "winner": "Jose Delgado"
+    },
+    {
+      "date": "2026-07-18",
+      "event": "UFC Fight Night: Du Plessis vs. Usman",
+      "a": "Anna Melisano",
+      "b": "Dione Barbosa",
+      "probability": 0.4040823207592291,
+      "winner": "Dione Barbosa"
+    },
+    {
+      "date": "2026-07-11",
+      "event": "UFC 329: McGregor vs. Holloway 2",
+      "a": "Cody Garbrandt",
+      "b": "Adrian Yanez",
+      "probability": 0.5663619289316942,
+      "winner": "Adrian Yanez"
+    },
+    {
+      "date": "2026-07-11",
+      "event": "UFC 329: McGregor vs. Holloway 2",
+      "a": "Tracy Cortez",
+      "b": "Wang Cong",
+      "probability": 0.4530324154354606,
+      "winner": "Wang Cong"
+    },
+    {
+      "date": "2026-07-11",
+      "event": "UFC 329: McGregor vs. Holloway 2",
+      "a": "Cory Sandhagen",
+      "b": "Mario Bautista",
+      "probability": 0.6403068776349774,
+      "winner": "Mario Bautista"
+    },
+    {
+      "date": "2026-07-11",
+      "event": "UFC 329: McGregor vs. Holloway 2",
+      "a": "Damian Pinas",
+      "b": "Cesar Almeida",
+      "probability": 0.7907644821518156,
+      "winner": "Damian Pinas"
+    },
+    {
+      "date": "2026-07-11",
+      "event": "UFC 329: McGregor vs. Holloway 2",
+      "a": "Brandon Royval",
+      "b": "Lone'er Kavanagh",
+      "probability": 0.3931479630278753,
+      "winner": "Brandon Royval"
+    },
+    {
+      "date": "2026-07-11",
+      "event": "UFC 329: McGregor vs. Holloway 2",
+      "a": "King Green",
+      "b": "Terrance McKinney",
+      "probability": 0.5607383196664362,
+      "winner": "King Green"
+    },
+    {
+      "date": "2026-07-11",
+      "event": "UFC 329: McGregor vs. Holloway 2",
+      "a": "Farid Basharat",
+      "b": "John Garza",
+      "probability": 0.7765443268779358,
+      "winner": "Farid Basharat"
+    },
+    {
+      "date": "2026-07-11",
+      "event": "UFC 329: McGregor vs. Holloway 2",
+      "a": "Conor McGregor",
+      "b": "Max Holloway",
+      "probability": 0.387970956524554,
+      "winner": "Max Holloway"
+    },
+    {
+      "date": "2026-07-11",
+      "event": "UFC 329: McGregor vs. Holloway 2",
+      "a": "Luke Riley",
+      "b": "Kai Kamaka",
+      "probability": 0.7160711549125689,
+      "winner": "Luke Riley"
+    },
+    {
+      "date": "2026-07-11",
+      "event": "UFC 329: McGregor vs. Holloway 2",
+      "a": "Nikita Krylov",
+      "b": "Robert Whittaker",
+      "probability": 0.5094745890369015,
+      "winner": "Robert Whittaker"
+    },
+    {
+      "date": "2026-07-11",
+      "event": "UFC 329: McGregor vs. Holloway 2",
+      "a": "Alessandro Costa",
+      "b": "Cody Durden",
+      "probability": 0.638893898743173,
+      "winner": "Alessandro Costa"
+    },
+    {
+      "date": "2026-07-11",
+      "event": "UFC 329: McGregor vs. Holloway 2",
+      "a": "Benoit Saint Denis",
+      "b": "Paddy Pimblett",
+      "probability": 0.7799628269159076,
+      "winner": "Paddy Pimblett"
+    },
+    {
+      "date": "2026-07-11",
+      "event": "UFC 329: McGregor vs. Holloway 2",
+      "a": "Gable Steveson",
+      "b": "Elisha Ellison",
+      "probability": 0.6175449035251339,
+      "winner": "Gable Steveson"
+    },
+    {
+      "date": "2026-07-11",
+      "event": "UFC 329: McGregor vs. Holloway 2",
+      "a": "Ryan Gandra",
+      "b": "Zachary Reese",
+      "probability": 0.4396914750965562,
+      "winner": "Ryan Gandra"
+    },
+    {
+      "date": "2026-06-27",
+      "event": "UFC Fight Night: Fiziev vs. Torres",
+      "a": "Tahir Abdullayev",
+      "b": "Jefferson Nascimento",
+      "probability": 0.4949627270481441,
+      "winner": "Tahir Abdullayev"
+    },
+    {
+      "date": "2026-06-27",
+      "event": "UFC Fight Night: Fiziev vs. Torres",
+      "a": "Ikram Aliskerov",
+      "b": "Brunno Ferreira",
+      "probability": 0.5850237813922081,
+      "winner": "Ikram Aliskerov"
+    },
+    {
+      "date": "2026-06-27",
+      "event": "UFC Fight Night: Fiziev vs. Torres",
+      "a": "Rafael Fiziev",
+      "b": "Manuel Torres",
+      "probability": 0.3691425119269271,
+      "winner": "Rafael Fiziev"
+    },
+    {
+      "date": "2026-06-27",
+      "event": "UFC Fight Night: Fiziev vs. Torres",
+      "a": "Bekzat Almakhan",
+      "b": "Jean Matsumoto",
+      "probability": 0.3208016406504815,
+      "winner": "Jean Matsumoto"
+    },
+    {
+      "date": "2026-06-27",
+      "event": "UFC Fight Night: Fiziev vs. Torres",
+      "a": "Asu Almabayev",
+      "b": "Charles Johnson",
+      "probability": 0.6888971011667264,
+      "winner": "Asu Almabayev"
+    },
+    {
+      "date": "2026-06-27",
+      "event": "UFC Fight Night: Fiziev vs. Torres",
+      "a": "Nazim Sadykhov",
+      "b": "Matheus Camilo",
+      "probability": 0.3195355066316694,
+      "winner": "Matheus Camilo"
+    },
+    {
+      "date": "2026-06-27",
+      "event": "UFC Fight Night: Fiziev vs. Torres",
+      "a": "Farman Hasanov",
+      "b": "Eric Nolan",
+      "probability": 0.5234089122347266,
+      "winner": "Farman Hasanov"
+    },
+    {
+      "date": "2026-06-27",
+      "event": "UFC Fight Night: Fiziev vs. Torres",
+      "a": "Nursulton Ruziboev",
+      "b": "Andrey Pulyaev",
+      "probability": 0.357321651211926,
+      "winner": "Nursulton Ruziboev"
+    },
+    {
+      "date": "2026-06-27",
+      "event": "UFC Fight Night: Fiziev vs. Torres",
+      "a": "Abdul Rakhman Yakhyaev",
+      "b": "Julius Walker",
+      "probability": 0.5207275544686514,
+      "winner": "Abdul Rakhman Yakhyaev"
+    },
+    {
+      "date": "2026-06-27",
+      "event": "UFC Fight Night: Fiziev vs. Torres",
+      "a": "Abus Magomedov",
+      "b": "Michal Oleksiejczuk",
+      "probability": 0.4016399807337877,
+      "winner": "Abus Magomedov"
+    },
+    {
+      "date": "2026-06-27",
+      "event": "UFC Fight Night: Fiziev vs. Torres",
+      "a": "Kaan Ofli",
+      "b": "Javier Reyes",
+      "probability": 0.2571772767268923,
+      "winner": "Kaan Ofli"
+    },
+    {
+      "date": "2026-06-27",
+      "event": "UFC Fight Night: Fiziev vs. Torres",
+      "a": "Daniil Donchenko",
+      "b": "Theodor Berggren",
+      "probability": 0.7651083749779924,
+      "winner": "Daniil Donchenko"
+    },
+    {
+      "date": "2026-06-27",
+      "event": "UFC Fight Night: Fiziev vs. Torres",
+      "a": "Shara Magomedov",
+      "b": "Michel Pereira",
+      "probability": 0.5344748489223232,
+      "winner": "Shara Magomedov"
+    },
+    {
+      "date": "2026-06-20",
+      "event": "UFC Fight Night: Kape vs. Horiguchi",
+      "a": "Melsik Baghdasaryan",
+      "b": "Murtazali Magomedov",
+      "probability": 0.4452407444001168,
+      "winner": "Murtazali Magomedov"
+    },
+    {
+      "date": "2026-06-20",
+      "event": "UFC Fight Night: Kape vs. Horiguchi",
+      "a": "Bia Mesquita",
+      "b": "Melissa Mullins",
+      "probability": 0.6822366141760078,
+      "winner": "Bia Mesquita"
+    },
+    {
+      "date": "2026-06-20",
+      "event": "UFC Fight Night: Kape vs. Horiguchi",
+      "a": "Karol Rosa",
+      "b": "Luana Santos",
+      "probability": 0.2855994659725247,
+      "winner": "Luana Santos"
+    },
+    {
+      "date": "2026-06-20",
+      "event": "UFC Fight Night: Kape vs. Horiguchi",
+      "a": "Ion Cutelaba",
+      "b": "Navajo Stirling",
+      "probability": 0.2591706687058108,
+      "winner": "Navajo Stirling"
+    },
+    {
+      "date": "2026-06-20",
+      "event": "UFC Fight Night: Kape vs. Horiguchi",
+      "a": "Hyder Amil",
+      "b": "Christian Rodriguez",
+      "probability": 0.3776101366540124,
+      "winner": "Christian Rodriguez"
+    },
+    {
+      "date": "2026-06-20",
+      "event": "UFC Fight Night: Kape vs. Horiguchi",
+      "a": "Shane Collins",
+      "b": "Otari Tanzilovi",
+      "probability": 0.5233713517831758,
+      "winner": "Shane Collins"
+    },
+    {
+      "date": "2026-06-20",
+      "event": "UFC Fight Night: Kape vs. Horiguchi",
+      "a": "Gaston Bolanos",
+      "b": "Michael Aswell",
+      "probability": 0.2555920186053023,
+      "winner": "Gaston Bolanos"
+    },
+    {
+      "date": "2026-06-20",
+      "event": "UFC Fight Night: Kape vs. Horiguchi",
+      "a": "Leon Shahbazyan",
+      "b": "Levan Chokheli",
+      "probability": 0.5173302910050599,
+      "winner": "Levan Chokheli"
+    },
+    {
+      "date": "2026-06-20",
+      "event": "UFC Fight Night: Kape vs. Horiguchi",
+      "a": "Vinicius Oliveira",
+      "b": "Andre Fili",
+      "probability": 0.7686022226139212,
+      "winner": "Vinicius Oliveira"
+    },
+    {
+      "date": "2026-06-20",
+      "event": "UFC Fight Night: Kape vs. Horiguchi",
+      "a": "Allan Nascimento",
+      "b": "Mitch Raposo",
+      "probability": 0.3787693924013104,
+      "winner": "Mitch Raposo"
+    },
+    {
+      "date": "2026-06-20",
+      "event": "UFC Fight Night: Kape vs. Horiguchi",
+      "a": "Manel Kape",
+      "b": "Kyoji Horiguchi",
+      "probability": 0.53745898256605,
+      "winner": "Manel Kape"
+    },
+    {
+      "date": "2026-06-20",
+      "event": "UFC Fight Night: Kape vs. Horiguchi",
+      "a": "Andre Lima",
+      "b": "Kevin Borjas",
+      "probability": 0.7340335762103782,
+      "winner": "Kevin Borjas"
+    },
+    {
+      "date": "2026-06-14",
+      "event": "UFC Freedom 250",
+      "a": "Mauricio Ruffy",
+      "b": "Michael Chandler",
+      "probability": 0.7805657961899038,
+      "winner": "Mauricio Ruffy"
+    },
+    {
+      "date": "2026-06-14",
+      "event": "UFC Freedom 250",
+      "a": "Ilia Topuria",
+      "b": "Justin Gaethje",
+      "probability": 0.8308786372887509,
+      "winner": "Justin Gaethje"
+    },
+    {
+      "date": "2026-06-14",
+      "event": "UFC Freedom 250",
+      "a": "Sean O'Malley",
+      "b": "Aiemann Zahabi",
+      "probability": 0.7233146498250228,
+      "winner": "Sean O'Malley"
+    },
+    {
+      "date": "2026-06-14",
+      "event": "UFC Freedom 250",
+      "a": "Alex Pereira",
+      "b": "Ciryl Gane",
+      "probability": 0.3644800603415554,
+      "winner": "Ciryl Gane"
+    },
+    {
+      "date": "2026-06-14",
+      "event": "UFC Freedom 250",
+      "a": "Josh Hokit",
+      "b": "Derrick Lewis",
+      "probability": 0.808029610591918,
+      "winner": "Josh Hokit"
+    },
+    {
+      "date": "2026-06-14",
+      "event": "UFC Freedom 250",
+      "a": "Diego Lopes",
+      "b": "Steve Garcia",
+      "probability": 0.5838818584647991,
+      "winner": "Diego Lopes"
+    },
+    {
+      "date": "2026-06-14",
+      "event": "UFC Freedom 250",
+      "a": "Bo Nickal",
+      "b": "Kyle Daukaus",
+      "probability": 0.7173323430742612,
+      "winner": "Bo Nickal"
+    },
+    {
+      "date": "2026-06-06",
+      "event": "UFC Fight Night: Muhammad vs. Bonfim",
+      "a": "Bryce Mitchell",
+      "b": "Santiago Luna",
+      "probability": 0.420380984500739,
+      "winner": "Bryce Mitchell"
+    },
+    {
+      "date": "2026-06-06",
+      "event": "UFC Fight Night: Muhammad vs. Bonfim",
+      "a": "Iwo Baraniewski",
+      "b": "Junior Tafa",
+      "probability": 0.5360813521947588,
+      "winner": "Iwo Baraniewski"
+    },
+    {
+      "date": "2026-06-06",
+      "event": "UFC Fight Night: Muhammad vs. Bonfim",
+      "a": "Ketlen Souza",
+      "b": "Ariane Carnelossi",
+      "probability": 0.7318543600260815,
+      "winner": "Ketlen Souza"
+    },
+    {
+      "date": "2026-06-06",
+      "event": "UFC Fight Night: Muhammad vs. Bonfim",
+      "a": "Jeisla Chaves",
+      "b": "Yuneisy Duben",
+      "probability": 0.6266020393949855,
+      "winner": "Jeisla Chaves"
+    },
+    {
+      "date": "2026-06-06",
+      "event": "UFC Fight Night: Muhammad vs. Bonfim",
+      "a": "Priscila Cachoeira",
+      "b": "Chelsea Chandler",
+      "probability": 0.2876081198635707,
+      "winner": "Chelsea Chandler"
+    },
+    {
+      "date": "2026-06-06",
+      "event": "UFC Fight Night: Muhammad vs. Bonfim",
+      "a": "Marcus McGhee",
+      "b": "John Yannis",
+      "probability": 0.61438462933068,
+      "winner": "Marcus McGhee"
+    },
+    {
+      "date": "2026-06-06",
+      "event": "UFC Fight Night: Muhammad vs. Bonfim",
+      "a": "Matt Schnell",
+      "b": "Alessandro Costa",
+      "probability": 0.2516427038897066,
+      "winner": "Alessandro Costa"
+    },
+    {
+      "date": "2026-06-06",
+      "event": "UFC Fight Night: Muhammad vs. Bonfim",
+      "a": "Belal Muhammad",
+      "b": "Gabriel Bonfim",
+      "probability": 0.3068791247479018,
+      "winner": "Gabriel Bonfim"
+    },
+    {
+      "date": "2026-06-06",
+      "event": "UFC Fight Night: Muhammad vs. Bonfim",
+      "a": "Fares Ziam",
+      "b": "Tom Nolan",
+      "probability": 0.7607610299357428,
+      "winner": "Tom Nolan"
+    },
+    {
+      "date": "2026-06-06",
+      "event": "UFC Fight Night: Muhammad vs. Bonfim",
+      "a": "Jordan Leavitt",
+      "b": "Joanderson Brito",
+      "probability": 0.5156295133592032,
+      "winner": "Joanderson Brito"
+    },
+    {
+      "date": "2026-06-06",
+      "event": "UFC Fight Night: Muhammad vs. Bonfim",
+      "a": "Brendan Allen",
+      "b": "Edmen Shahbazyan",
+      "probability": 0.5233788336535086,
+      "winner": "Brendan Allen"
+    },
+    {
+      "date": "2026-06-06",
+      "event": "UFC Fight Night: Muhammad vs. Bonfim",
+      "a": "Bruno Silva",
+      "b": "Edgar Chairez",
+      "probability": 0.6366373821751488,
+      "winner": "Edgar Chairez"
+    },
+    {
+      "date": "2026-05-30",
+      "event": "UFC Fight Night: Song vs. Figueiredo",
+      "a": "Sergei Pavlovich",
+      "b": "Tallison Teixeira",
+      "probability": 0.6118628441035803,
+      "winner": "Sergei Pavlovich"
+    },
+    {
+      "date": "2026-05-30",
+      "event": "UFC Fight Night: Song vs. Figueiredo",
+      "a": "Yi Sak Lee",
+      "b": "Luis Felipe Dias",
+      "probability": 0.5630290658741259,
+      "winner": "Luis Felipe Dias"
+    },
+    {
+      "date": "2026-05-30",
+      "event": "UFC Fight Night: Song vs. Figueiredo",
+      "a": "Jake Matthews",
+      "b": "Carlston Harris",
+      "probability": 0.7275895446677975,
+      "winner": "Jake Matthews"
+    },
+    {
+      "date": "2026-05-30",
+      "event": "UFC Fight Night: Song vs. Figueiredo",
+      "a": "Zhang Mingyang",
+      "b": "Alonzo Menifield",
+      "probability": 0.6493086386190391,
+      "winner": "Alonzo Menifield"
+    },
+    {
+      "date": "2026-05-30",
+      "event": "UFC Fight Night: Song vs. Figueiredo",
+      "a": "Song Yadong",
+      "b": "Deiveson Figueiredo",
+      "probability": 0.6690188470505896,
+      "winner": "Song Yadong"
+    },
+    {
+      "date": "2026-05-30",
+      "event": "UFC Fight Night: Song vs. Figueiredo",
+      "a": "Angela Hill",
+      "b": "Xiong Jingnan",
+      "probability": 0.4675051977683176,
+      "winner": "Angela Hill"
+    },
+    {
+      "date": "2026-05-30",
+      "event": "UFC Fight Night: Song vs. Figueiredo",
+      "a": "Aoriqileng",
+      "b": "Cody Haddon",
+      "probability": 0.2206099002075016,
+      "winner": "Cody Haddon"
+    },
+    {
+      "date": "2026-05-30",
+      "event": "UFC Fight Night: Song vs. Figueiredo",
+      "a": "Loma Lookboonmee",
+      "b": "Jaqueline Amorim",
+      "probability": 0.4320869276498016,
+      "winner": "Jaqueline Amorim"
+    },
+    {
+      "date": "2026-05-30",
+      "event": "UFC Fight Night: Song vs. Figueiredo",
+      "a": "Zhu Kangjie",
+      "b": "Rodrigo Vera",
+      "probability": 0.5035498752439596,
+      "winner": "Rodrigo Vera"
+    },
+    {
+      "date": "2026-05-30",
+      "event": "UFC Fight Night: Song vs. Figueiredo",
+      "a": "Rei Tsuruya",
+      "b": "Luis Gurule",
+      "probability": 0.766840262315432,
+      "winner": "Rei Tsuruya"
+    },
+    {
+      "date": "2026-05-30",
+      "event": "UFC Fight Night: Song vs. Figueiredo",
+      "a": "Kai Asakura",
+      "b": "Cameron Smotherman",
+      "probability": 0.4190581288401288,
+      "winner": "Kai Asakura"
+    },
+    {
+      "date": "2026-05-16",
+      "event": "UFC Fight Night: Allen vs. Costa",
+      "a": "Dooho Choi",
+      "b": "Daniel Santos",
+      "probability": 0.3952841518526296,
+      "winner": "Dooho Choi"
+    },
+    {
+      "date": "2026-05-16",
+      "event": "UFC Fight Night: Allen vs. Costa",
+      "a": "Malcolm Wellmaker",
+      "b": "Juan Diaz",
+      "probability": 0.5316866082824943,
+      "winner": "Juan Diaz"
+    },
+    {
+      "date": "2026-05-16",
+      "event": "UFC Fight Night: Allen vs. Costa",
+      "a": "Nikolay Veretennikov",
+      "b": "Khaos Williams",
+      "probability": 0.4725197289018213,
+      "winner": "Khaos Williams"
+    },
+    {
+      "date": "2026-05-16",
+      "event": "UFC Fight Night: Allen vs. Costa",
+      "a": "Arnold Allen",
+      "b": "Melquizael Costa",
+      "probability": 0.3798801800238638,
+      "winner": "Arnold Allen"
+    },
+    {
+      "date": "2026-05-16",
+      "event": "UFC Fight Night: Allen vs. Costa",
+      "a": "Tommy Gantt",
+      "b": "Artur Minev",
+      "probability": 0.5,
+      "winner": "Tommy Gantt"
+    },
+    {
+      "date": "2026-05-16",
+      "event": "UFC Fight Night: Allen vs. Costa",
+      "a": "Alice Ardelean",
+      "b": "Polyana Viana",
+      "probability": 0.679633954736513,
+      "winner": "Alice Ardelean"
+    },
+    {
+      "date": "2026-05-16",
+      "event": "UFC Fight Night: Allen vs. Costa",
+      "a": "Daniel Barez",
+      "b": "Luis Gurule",
+      "probability": 0.2786411485924916,
+      "winner": "Luis Gurule"
+    },
+    {
+      "date": "2026-05-16",
+      "event": "UFC Fight Night: Allen vs. Costa",
+      "a": "Timmy Cuamba",
+      "b": "Benardo Sopaj",
+      "probability": 0.6122958672636258,
+      "winner": "Benardo Sopaj"
+    },
+    {
+      "date": "2026-05-16",
+      "event": "UFC Fight Night: Allen vs. Costa",
+      "a": "Tuco Tokkos",
+      "b": "Ivan Erslan",
+      "probability": 0.5430856690198187,
+      "winner": "Ivan Erslan"
+    },
+    {
+      "date": "2026-05-16",
+      "event": "UFC Fight Night: Allen vs. Costa",
+      "a": "Ketlen Vieira",
+      "b": "Jacqueline Cavalcanti",
+      "probability": 0.3112331624906011,
+      "winner": "Ketlen Vieira"
+    },
+    {
+      "date": "2026-05-16",
+      "event": "UFC Fight Night: Allen vs. Costa",
+      "a": "Modestas Bukauskas",
+      "b": "Christian Edwards",
+      "probability": 0.4796871163660313,
+      "winner": "Modestas Bukauskas"
+    },
+    {
+      "date": "2026-05-16",
+      "event": "UFC Fight Night: Allen vs. Costa",
+      "a": "Cody Brundage",
+      "b": "Andre Petroski",
+      "probability": 0.4764439414024825,
+      "winner": "Cody Brundage"
+    },
+    {
+      "date": "2026-05-16",
+      "event": "UFC Fight Night: Allen vs. Costa",
+      "a": "Shauna Bannon",
+      "b": "Nicolle Caliari",
+      "probability": 0.4240109375237618,
+      "winner": "Nicolle Caliari"
+    },
+    {
+      "date": "2026-05-09",
+      "event": "UFC 328: Chimaev vs. Strickland",
+      "a": "Grant Dawson",
+      "b": "Mateusz Rebecki",
+      "probability": 0.6588474722070464,
+      "winner": "Grant Dawson"
+    },
+    {
+      "date": "2026-05-09",
+      "event": "UFC 328: Chimaev vs. Strickland",
+      "a": "Joel Alvarez",
+      "b": "Yaroslav Amosov",
+      "probability": 0.567702659763046,
+      "winner": "Yaroslav Amosov"
+    },
+    {
+      "date": "2026-05-09",
+      "event": "UFC 328: Chimaev vs. Strickland",
+      "a": "Clayton Carpenter",
+      "b": "Jose Ochoa",
+      "probability": 0.3754267591099242,
+      "winner": "Jose Ochoa"
+    },
+    {
+      "date": "2026-05-09",
+      "event": "UFC 328: Chimaev vs. Strickland",
+      "a": "Jim Miller",
+      "b": "Jared Gordon",
+      "probability": 0.2776528285614082,
+      "winner": "Jim Miller"
+    },
+    {
+      "date": "2026-05-09",
+      "event": "UFC 328: Chimaev vs. Strickland",
+      "a": "Joshua Van",
+      "b": "Tatsuro Taira",
+      "probability": 0.4909642035227582,
+      "winner": "Joshua Van"
+    },
+    {
+      "date": "2026-05-09",
+      "event": "UFC 328: Chimaev vs. Strickland",
+      "a": "Roman Kopylov",
+      "b": "Marco Tulio",
+      "probability": 0.378577472926934,
+      "winner": "Roman Kopylov"
+    },
+    {
+      "date": "2026-05-09",
+      "event": "UFC 328: Chimaev vs. Strickland",
+      "a": "Sean Brady",
+      "b": "Joaquin Buckley",
+      "probability": 0.6230188896041582,
+      "winner": "Sean Brady"
+    },
+    {
+      "date": "2026-05-09",
+      "event": "UFC 328: Chimaev vs. Strickland",
+      "a": "Ateba Gautier",
+      "b": "Ozzy Diaz",
+      "probability": 0.8259440663292625,
+      "winner": "Ateba Gautier"
+    },
+    {
+      "date": "2026-05-09",
+      "event": "UFC 328: Chimaev vs. Strickland",
+      "a": "Khamzat Chimaev",
+      "b": "Sean Strickland",
+      "probability": 0.8474382801383364,
+      "winner": "Sean Strickland"
+    },
+    {
+      "date": "2026-05-09",
+      "event": "UFC 328: Chimaev vs. Strickland",
+      "a": "Pat Sabatini",
+      "b": "William Gomis",
+      "probability": 0.4699988291232381,
+      "winner": "Pat Sabatini"
+    },
+    {
+      "date": "2026-05-09",
+      "event": "UFC 328: Chimaev vs. Strickland",
+      "a": "Alexander Volkov",
+      "b": "Waldo Cortes-Acosta",
+      "probability": 0.4017802709774472,
+      "winner": "Alexander Volkov"
+    },
+    {
+      "date": "2026-05-09",
+      "event": "UFC 328: Chimaev vs. Strickland",
+      "a": "Baisangur Susurkaev",
+      "b": "Djorden Santos",
+      "probability": 0.7584913105147745,
+      "winner": "Baisangur Susurkaev"
+    },
+    {
+      "date": "2026-05-09",
+      "event": "UFC 328: Chimaev vs. Strickland",
+      "a": "King Green",
+      "b": "Jeremy Stephens",
+      "probability": 0.7705506720579568,
+      "winner": "King Green"
+    },
+    {
+      "date": "2026-05-02",
+      "event": "UFC Fight Night: Della Maddalena vs. Prates",
+      "a": "Jacob Malkoun",
+      "b": "Gerald Meerschaert",
+      "probability": 0.7725366675575626,
+      "winner": "Jacob Malkoun"
+    },
+    {
+      "date": "2026-05-02",
+      "event": "UFC Fight Night: Della Maddalena vs. Prates",
+      "a": "Jack Della Maddalena",
+      "b": "Carlos Prates",
+      "probability": 0.554407819522394,
+      "winner": "Carlos Prates"
+    },
+    {
+      "date": "2026-05-02",
+      "event": "UFC Fight Night: Della Maddalena vs. Prates",
+      "a": "Marwan Rahiki",
+      "b": "Ollie Schmid",
+      "probability": 0.563562269750071,
+      "winner": "Marwan Rahiki"
+    },
+    {
+      "date": "2026-05-02",
+      "event": "UFC Fight Night: Della Maddalena vs. Prates",
+      "a": "Tim Elliott",
+      "b": "Steve Erceg",
+      "probability": 0.3575176651841247,
+      "winner": "Steve Erceg"
+    },
+    {
+      "date": "2026-05-02",
+      "event": "UFC Fight Night: Della Maddalena vs. Prates",
+      "a": "Shamil Gaziev",
+      "b": "Brando Pericic",
+      "probability": 0.2524165652017213,
+      "winner": "Brando Pericic"
+    },
+    {
+      "date": "2026-05-02",
+      "event": "UFC Fight Night: Della Maddalena vs. Prates",
+      "a": "Jonathan Micallef",
+      "b": "Themba Gorimbo",
+      "probability": 0.5834882962966077,
+      "winner": "Jonathan Micallef"
+    },
+    {
+      "date": "2026-05-02",
+      "event": "UFC Fight Night: Della Maddalena vs. Prates",
+      "a": "Dom Mar Fan",
+      "b": "Kody Steele",
+      "probability": 0.8222198295144285,
+      "winner": "Kody Steele"
+    },
+    {
+      "date": "2026-05-02",
+      "event": "UFC Fight Night: Della Maddalena vs. Prates",
+      "a": "Beneil Dariush",
+      "b": "Quillan Salkilld",
+      "probability": 0.2046854446016283,
+      "winner": "Quillan Salkilld"
+    },
+    {
+      "date": "2026-05-02",
+      "event": "UFC Fight Night: Della Maddalena vs. Prates",
+      "a": "Cam Rowston",
+      "b": "Robert Bryczek",
+      "probability": 0.7005571058567664,
+      "winner": "Cam Rowston"
+    },
+    {
+      "date": "2026-05-02",
+      "event": "UFC Fight Night: Della Maddalena vs. Prates",
+      "a": "Tai Tuivasa",
+      "b": "Louie Sutherland",
+      "probability": 0.4455954274545559,
+      "winner": "Louie Sutherland"
+    },
+    {
+      "date": "2026-05-02",
+      "event": "UFC Fight Night: Della Maddalena vs. Prates",
+      "a": "Junior Tafa",
+      "b": "Kevin Christian",
+      "probability": 0.5319922232261286,
+      "winner": "Junior Tafa"
+    },
+    {
+      "date": "2026-05-02",
+      "event": "UFC Fight Night: Della Maddalena vs. Prates",
+      "a": "Colby Thicknesse",
+      "b": "Vince Morales",
+      "probability": 0.7091093456716558,
+      "winner": "Colby Thicknesse"
+    },
+    {
+      "date": "2026-04-25",
+      "event": "UFC Fight Night: Sterling vs. Zalal",
+      "a": "Aljamain Sterling",
+      "b": "Youssef Zalal",
+      "probability": 0.4889761144287807,
+      "winner": "Aljamain Sterling"
+    },
+    {
+      "date": "2026-04-25",
+      "event": "UFC Fight Night: Sterling vs. Zalal",
+      "a": "Jackson McVey",
+      "b": "Sedriques Dumas",
+      "probability": 0.678621534854913,
+      "winner": "Jackson McVey"
+    },
+    {
+      "date": "2026-04-25",
+      "event": "UFC Fight Night: Sterling vs. Zalal",
+      "a": "Mayra Bueno Silva",
+      "b": "Michelle Montague",
+      "probability": 0.388411113694128,
+      "winner": "Michelle Montague"
+    },
+    {
+      "date": "2026-04-25",
+      "event": "UFC Fight Night: Sterling vs. Zalal",
+      "a": "Jafel Filho",
+      "b": "Cody Durden",
+      "probability": 0.6038314934474702,
+      "winner": "Cody Durden"
+    },
+    {
+      "date": "2026-04-25",
+      "event": "UFC Fight Night: Sterling vs. Zalal",
+      "a": "Norma Dumont",
+      "b": "Joselyne Edwards",
+      "probability": 0.4936278863848043,
+      "winner": "Joselyne Edwards"
+    },
+    {
+      "date": "2026-04-25",
+      "event": "UFC Fight Night: Sterling vs. Zalal",
+      "a": "Francis Marshall",
+      "b": "Lucas Brennan",
+      "probability": 0.4625010823617462,
+      "winner": "Francis Marshall"
+    },
+    {
+      "date": "2026-04-25",
+      "event": "UFC Fight Night: Sterling vs. Zalal",
+      "a": "Rafa Garcia",
+      "b": "Alexander Hernandez",
+      "probability": 0.6071272278798304,
+      "winner": "Rafa Garcia"
+    },
+    {
+      "date": "2026-04-25",
+      "event": "UFC Fight Night: Sterling vs. Zalal",
+      "a": "Marcus Buchecha",
+      "b": "Ryan Spann",
+      "probability": 0.7469236443353209,
+      "winner": "Ryan Spann"
+    },
+    {
+      "date": "2026-04-25",
+      "event": "UFC Fight Night: Sterling vs. Zalal",
+      "a": "Rodolfo Vieira",
+      "b": "Eric McConico",
+      "probability": 0.7776361534623,
+      "winner": "Eric McConico"
+    },
+    {
+      "date": "2026-04-25",
+      "event": "UFC Fight Night: Sterling vs. Zalal",
+      "a": "Montel Jackson",
+      "b": "Raoni Barcelos",
+      "probability": 0.6344632551018392,
+      "winner": "Raoni Barcelos"
+    },
+    {
+      "date": "2026-04-25",
+      "event": "UFC Fight Night: Sterling vs. Zalal",
+      "a": "Max Griffin",
+      "b": "Victor Valenzuela",
+      "probability": 0.4704249539322422,
+      "winner": "Victor Valenzuela"
+    },
+    {
+      "date": "2026-04-25",
+      "event": "UFC Fight Night: Sterling vs. Zalal",
+      "a": "Talita Alencar",
+      "b": "Julia Polastri",
+      "probability": 0.3391532850770543,
+      "winner": "Talita Alencar"
+    },
+    {
+      "date": "2026-04-18",
+      "event": "UFC Fight Night: Burns vs. Malott",
+      "a": "Mandel Nallo",
+      "b": "Jai Herbert",
+      "probability": 0.5457137169082531,
+      "winner": "Jai Herbert"
+    },
+    {
+      "date": "2026-04-18",
+      "event": "UFC Fight Night: Burns vs. Malott",
+      "a": "Melissa Croden",
+      "b": "Daria Zhelezniakova",
+      "probability": 0.5542113379503517,
+      "winner": "Melissa Croden"
+    },
+    {
+      "date": "2026-04-18",
+      "event": "UFC Fight Night: Burns vs. Malott",
+      "a": "Kyler Phillips",
+      "b": "Charles Jourdain",
+      "probability": 0.6156318966971112,
+      "winner": "Charles Jourdain"
+    },
+    {
+      "date": "2026-04-18",
+      "event": "UFC Fight Night: Burns vs. Malott",
+      "a": "Thiago Moises",
+      "b": "Gauge Young",
+      "probability": 0.3912721211159726,
+      "winner": "Gauge Young"
+    },
+    {
+      "date": "2026-04-18",
+      "event": "UFC Fight Night: Burns vs. Malott",
+      "a": "Julien Leblanc",
+      "b": "Robert Valentin",
+      "probability": 0.5882721685426097,
+      "winner": "Robert Valentin"
+    },
+    {
+      "date": "2026-04-18",
+      "event": "UFC Fight Night: Burns vs. Malott",
+      "a": "Tanner Boser",
+      "b": "Gokhan Saricam",
+      "probability": 0.6062176777916701,
+      "winner": "Gokhan Saricam"
+    },
+    {
+      "date": "2026-04-18",
+      "event": "UFC Fight Night: Burns vs. Malott",
+      "a": "Dennis Buzukja",
+      "b": "Marcio Barbosa",
+      "probability": 0.4029949150817905,
+      "winner": "Marcio Barbosa"
+    },
+    {
+      "date": "2026-04-18",
+      "event": "UFC Fight Night: Burns vs. Malott",
+      "a": "Jasmine Jasudavicius",
+      "b": "Karine Silva",
+      "probability": 0.4791945851907012,
+      "winner": "Jasmine Jasudavicius"
+    },
+    {
+      "date": "2026-04-18",
+      "event": "UFC Fight Night: Burns vs. Malott",
+      "a": "Jamie Siraj",
+      "b": "John Yannis",
+      "probability": 0.5286887323530546,
+      "winner": "John Yannis"
+    },
+    {
+      "date": "2026-04-18",
+      "event": "UFC Fight Night: Burns vs. Malott",
+      "a": "Gilbert Burns",
+      "b": "Mike Malott",
+      "probability": 0.3351724209136077,
+      "winner": "Mike Malott"
+    },
+    {
+      "date": "2026-04-18",
+      "event": "UFC Fight Night: Burns vs. Malott",
+      "a": "JJ Aldrich",
+      "b": "Jamey-Lyn Horth",
+      "probability": 0.3867786301629641,
+      "winner": "JJ Aldrich"
+    },
+    {
+      "date": "2026-04-11",
+      "event": "UFC 327: Prochazka vs. Ulberg",
+      "a": "Tatiana Suarez",
+      "b": "Loopy Godinez",
+      "probability": 0.658363509052789,
+      "winner": "Tatiana Suarez"
+    },
+    {
+      "date": "2026-04-11",
+      "event": "UFC 327: Prochazka vs. Ulberg",
+      "a": "Dominick Reyes",
+      "b": "Johnny Walker",
+      "probability": 0.5706542392361603,
+      "winner": "Dominick Reyes"
+    },
+    {
+      "date": "2026-04-11",
+      "event": "UFC 327: Prochazka vs. Ulberg",
+      "a": "Kevin Holland",
+      "b": "Randy Brown",
+      "probability": 0.6272421123768979,
+      "winner": "Kevin Holland"
+    },
+    {
+      "date": "2026-04-11",
+      "event": "UFC 327: Prochazka vs. Ulberg",
+      "a": "Azamat Murzakanov",
+      "b": "Paulo Costa",
+      "probability": 0.682541068269347,
+      "winner": "Paulo Costa"
+    },
+    {
+      "date": "2026-04-11",
+      "event": "UFC 327: Prochazka vs. Ulberg",
+      "a": "Jiri Prochazka",
+      "b": "Carlos Ulberg",
+      "probability": 0.3894613083673792,
+      "winner": "Carlos Ulberg"
+    },
+    {
+      "date": "2026-04-11",
+      "event": "UFC 327: Prochazka vs. Ulberg",
+      "a": "Curtis Blaydes",
+      "b": "Josh Hokit",
+      "probability": 0.5823706122813453,
+      "winner": "Josh Hokit"
+    },
+    {
+      "date": "2026-04-11",
+      "event": "UFC 327: Prochazka vs. Ulberg",
+      "a": "Mateusz Gamrot",
+      "b": "Esteban Ribovics",
+      "probability": 0.8156260862263017,
+      "winner": "Mateusz Gamrot"
+    },
+    {
+      "date": "2026-04-11",
+      "event": "UFC 327: Prochazka vs. Ulberg",
+      "a": "Cub Swanson",
+      "b": "Nate Landwehr",
+      "probability": 0.5919546289453697,
+      "winner": "Cub Swanson"
+    },
+    {
+      "date": "2026-04-11",
+      "event": "UFC 327: Prochazka vs. Ulberg",
+      "a": "Charles Radtke",
+      "b": "Francisco Prado",
+      "probability": 0.3761347351628472,
+      "winner": "Charles Radtke"
+    },
+    {
+      "date": "2026-04-11",
+      "event": "UFC 327: Prochazka vs. Ulberg",
+      "a": "Kelvin Gastelum",
+      "b": "Vicente Luque",
+      "probability": 0.537339204896141,
+      "winner": "Vicente Luque"
+    },
+    {
+      "date": "2026-04-11",
+      "event": "UFC 327: Prochazka vs. Ulberg",
+      "a": "Patricio Freire",
+      "b": "Aaron Pico",
+      "probability": 0.355431380008346,
+      "winner": "Aaron Pico"
+    },
+    {
+      "date": "2026-04-04",
+      "event": "UFC Fight Night: Moicano vs. Duncan",
+      "a": "Ethyn Ewing",
+      "b": "Rafael Estevam",
+      "probability": 0.5552593827503806,
+      "winner": "Ethyn Ewing"
+    },
+    {
+      "date": "2026-04-04",
+      "event": "UFC Fight Night: Moicano vs. Duncan",
+      "a": "Azamat Bekoev",
+      "b": "Tresean Gore",
+      "probability": 0.6967938935368857,
+      "winner": "Tresean Gore"
+    },
+    {
+      "date": "2026-04-04",
+      "event": "UFC Fight Night: Moicano vs. Duncan",
+      "a": "Renato Moicano",
+      "b": "Chris Duncan",
+      "probability": 0.4176454137951627,
+      "winner": "Renato Moicano"
+    },
+    {
+      "date": "2026-04-04",
+      "event": "UFC Fight Night: Moicano vs. Duncan",
+      "a": "Dione Barbosa",
+      "b": "Melissa Gatto",
+      "probability": 0.4917772799946842,
+      "winner": "Dione Barbosa"
+    },
+    {
+      "date": "2026-04-04",
+      "event": "UFC Fight Night: Moicano vs. Duncan",
+      "a": "Tommy McMillen",
+      "b": "Manolo Zecchini",
+      "probability": 0.6904559501763086,
+      "winner": "Tommy McMillen"
+    },
+    {
+      "date": "2026-04-04",
+      "event": "UFC Fight Night: Moicano vs. Duncan",
+      "a": "Alessandro Costa",
+      "b": "Stewart Nicoll",
+      "probability": 0.5846311289824825,
+      "winner": "Alessandro Costa"
+    },
+    {
+      "date": "2026-04-04",
+      "event": "UFC Fight Night: Moicano vs. Duncan",
+      "a": "Abdul Rakhman Yakhyaev",
+      "b": "Brendson Ribeiro",
+      "probability": 0.5959045645129808,
+      "winner": "Abdul Rakhman Yakhyaev"
+    },
+    {
+      "date": "2026-04-04",
+      "event": "UFC Fight Night: Moicano vs. Duncan",
+      "a": "Kai Kamaka",
+      "b": "Dakota Hope",
+      "probability": 0.4451136886261153,
+      "winner": "Kai Kamaka"
+    },
+    {
+      "date": "2026-04-04",
+      "event": "UFC Fight Night: Moicano vs. Duncan",
+      "a": "Lando Vannata",
+      "b": "Darrius Flowers",
+      "probability": 0.6193956912396724,
+      "winner": "Darrius Flowers"
+    },
+    {
+      "date": "2026-04-04",
+      "event": "UFC Fight Night: Moicano vs. Duncan",
+      "a": "Jose Delano",
+      "b": "Robert Ruchala",
+      "probability": 0.3859880437429198,
+      "winner": "Jose Delano"
+    },
+    {
+      "date": "2026-04-04",
+      "event": "UFC Fight Night: Moicano vs. Duncan",
+      "a": "Alice Pereira",
+      "b": "Hailey Cowan",
+      "probability": 0.7467501936607469,
+      "winner": "Alice Pereira"
+    },
+    {
+      "date": "2026-04-04",
+      "event": "UFC Fight Night: Moicano vs. Duncan",
+      "a": "Virna Jandiroba",
+      "b": "Tabatha Ricci",
+      "probability": 0.5569885655461991,
+      "winner": "Virna Jandiroba"
+    },
+    {
+      "date": "2026-04-04",
+      "event": "UFC Fight Night: Moicano vs. Duncan",
+      "a": "Guilherme Pat",
+      "b": "Thomas Petersen",
+      "probability": 0.4619775519658609,
+      "winner": "Thomas Petersen"
+    },
+    {
+      "date": "2026-03-28",
+      "event": "UFC Fight Night: Adesanya vs. Pyfer",
+      "a": "Ignacio Bahamondes",
+      "b": "Tofiq Musayev",
+      "probability": 0.8104574462598014,
+      "winner": "Tofiq Musayev"
+    },
+    {
+      "date": "2026-03-28",
+      "event": "UFC Fight Night: Adesanya vs. Pyfer",
+      "a": "Julian Erosa",
+      "b": "Lerryan Douglas",
+      "probability": 0.4699675928624146,
+      "winner": "Lerryan Douglas"
+    },
+    {
+      "date": "2026-03-28",
+      "event": "UFC Fight Night: Adesanya vs. Pyfer",
+      "a": "Mansur Abdul-Malik",
+      "b": "Yousri Belgaroui",
+      "probability": 0.4236054018858754,
+      "winner": "Yousri Belgaroui"
+    },
+    {
+      "date": "2026-03-28",
+      "event": "UFC Fight Night: Adesanya vs. Pyfer",
+      "a": "Navajo Stirling",
+      "b": "Bruno Lopes",
+      "probability": 0.7422134735492897,
+      "winner": "Navajo Stirling"
+    },
+    {
+      "date": "2026-03-28",
+      "event": "UFC Fight Night: Adesanya vs. Pyfer",
+      "a": "Terrance McKinney",
+      "b": "Kyle Nelson",
+      "probability": 0.684766011686844,
+      "winner": "Terrance McKinney"
+    },
+    {
+      "date": "2026-03-28",
+      "event": "UFC Fight Night: Adesanya vs. Pyfer",
+      "a": "Alexa Grasso",
+      "b": "Maycee Barber",
+      "probability": 0.2807343227446164,
+      "winner": "Alexa Grasso"
+    },
+    {
+      "date": "2026-03-28",
+      "event": "UFC Fight Night: Adesanya vs. Pyfer",
+      "a": "Israel Adesanya",
+      "b": "Joe Pyfer",
+      "probability": 0.4439963960927959,
+      "winner": "Joe Pyfer"
+    },
+    {
+      "date": "2026-03-28",
+      "event": "UFC Fight Night: Adesanya vs. Pyfer",
+      "a": "Alexia Thainara",
+      "b": "Bruna Brasil",
+      "probability": 0.7263389678912014,
+      "winner": "Alexia Thainara"
+    },
+    {
+      "date": "2026-03-28",
+      "event": "UFC Fight Night: Adesanya vs. Pyfer",
+      "a": "Chase Hooper",
+      "b": "Lance Gibson Jr.",
+      "probability": 0.5252326446357908,
+      "winner": "Lance Gibson Jr."
+    },
+    {
+      "date": "2026-03-28",
+      "event": "UFC Fight Night: Adesanya vs. Pyfer",
+      "a": "Michael Chiesa",
+      "b": "Niko Price",
+      "probability": 0.7544790620526239,
+      "winner": "Michael Chiesa"
+    },
+    {
+      "date": "2026-03-28",
+      "event": "UFC Fight Night: Adesanya vs. Pyfer",
+      "a": "Casey O'Neill",
+      "b": "Gabriella Fernandes",
+      "probability": 0.7475210443066939,
+      "winner": "Casey O'Neill"
+    },
+    {
+      "date": "2026-03-21",
+      "event": "UFC Fight Night: Evloev vs. Murphy",
+      "a": "Luke Riley",
+      "b": "Michael Aswell",
+      "probability": 0.4801493724665689,
+      "winner": "Luke Riley"
+    },
+    {
+      "date": "2026-03-21",
+      "event": "UFC Fight Night: Evloev vs. Murphy",
+      "a": "Louie Sutherland",
+      "b": "Brando Pericic",
+      "probability": 0.3589625167843635,
+      "winner": "Brando Pericic"
+    },
+    {
+      "date": "2026-03-21",
+      "event": "UFC Fight Night: Evloev vs. Murphy",
+      "a": "Shaqueme Rock",
+      "b": "Abdul-Kareem Al-Selwady",
+      "probability": 0.6443514077752048,
+      "winner": "Abdul-Kareem Al-Selwady"
+    },
+    {
+      "date": "2026-03-21",
+      "event": "UFC Fight Night: Evloev vs. Murphy",
+      "a": "Mario Pinto",
+      "b": "Felipe Franco",
+      "probability": 0.6748093244408243,
+      "winner": "Mario Pinto"
+    },
+    {
+      "date": "2026-03-21",
+      "event": "UFC Fight Night: Evloev vs. Murphy",
+      "a": "Mantas Kondratavicius",
+      "b": "Antonio Trocoli",
+      "probability": 0.7286164159148067,
+      "winner": "Mantas Kondratavicius"
+    },
+    {
+      "date": "2026-03-21",
+      "event": "UFC Fight Night: Evloev vs. Murphy",
+      "a": "Michael Page",
+      "b": "Sam Patterson",
+      "probability": 0.4960423489557172,
+      "winner": "Michael Page"
+    },
+    {
+      "date": "2026-03-21",
+      "event": "UFC Fight Night: Evloev vs. Murphy",
+      "a": "Roman Dolidze",
+      "b": "Christian Leroy Duncan",
+      "probability": 0.2011314165716329,
+      "winner": "Christian Leroy Duncan"
+    },
+    {
+      "date": "2026-03-21",
+      "event": "UFC Fight Night: Evloev vs. Murphy",
+      "a": "Kurtis Campbell",
+      "b": "Danny Silva",
+      "probability": 0.4771405114783503,
+      "winner": "Danny Silva"
+    },
+    {
+      "date": "2026-03-21",
+      "event": "UFC Fight Night: Evloev vs. Murphy",
+      "a": "Iwo Baraniewski",
+      "b": "Austen Lane",
+      "probability": 0.7410736721503234,
+      "winner": "Iwo Baraniewski"
+    },
+    {
+      "date": "2026-03-21",
+      "event": "UFC Fight Night: Evloev vs. Murphy",
+      "a": "Mason Jones",
+      "b": "Axel Sola",
+      "probability": 0.5750077521353041,
+      "winner": "Mason Jones"
+    },
+    {
+      "date": "2026-03-21",
+      "event": "UFC Fight Night: Evloev vs. Murphy",
+      "a": "Nathaniel Wood",
+      "b": "Losene Keita",
+      "probability": 0.616521991258958,
+      "winner": "Nathaniel Wood"
+    },
+    {
+      "date": "2026-03-21",
+      "event": "UFC Fight Night: Evloev vs. Murphy",
+      "a": "Movsar Evloev",
+      "b": "Lerone Murphy",
+      "probability": 0.5470670111440434,
+      "winner": "Movsar Evloev"
+    },
+    {
+      "date": "2026-03-21",
+      "event": "UFC Fight Night: Evloev vs. Murphy",
+      "a": "Shanelle Dyer",
+      "b": "Ravena Oliveira",
+      "probability": 0.5646482478697141,
+      "winner": "Shanelle Dyer"
+    },
+    {
+      "date": "2026-03-14",
+      "event": "UFC Fight Night: Emmett vs. Vallejos",
+      "a": "Charles Johnson",
+      "b": "Bruno Silva",
+      "probability": 0.4860142513817415,
+      "winner": "Charles Johnson"
+    },
+    {
+      "date": "2026-03-14",
+      "event": "UFC Fight Night: Emmett vs. Vallejos",
+      "a": "Josh Emmett",
+      "b": "Kevin Vallejos",
+      "probability": 0.1657286668402392,
+      "winner": "Kevin Vallejos"
+    },
+    {
+      "date": "2026-03-14",
+      "event": "UFC Fight Night: Emmett vs. Vallejos",
+      "a": "Elijah Smith",
+      "b": "SuYoung You",
+      "probability": 0.4253407699713011,
+      "winner": "Elijah Smith"
+    },
+    {
+      "date": "2026-03-14",
+      "event": "UFC Fight Night: Emmett vs. Vallejos",
+      "a": "Chris Curtis",
+      "b": "Myktybek Orolbai",
+      "probability": 0.1651514941793371,
+      "winner": "Myktybek Orolbai"
+    },
+    {
+      "date": "2026-03-14",
+      "event": "UFC Fight Night: Emmett vs. Vallejos",
+      "a": "Marwan Rahiki",
+      "b": "Harry Hardwick",
+      "probability": 0.5698414800687436,
+      "winner": "Marwan Rahiki"
+    },
+    {
+      "date": "2026-03-14",
+      "event": "UFC Fight Night: Emmett vs. Vallejos",
+      "a": "Ion Cutelaba",
+      "b": "Oumar Sy",
+      "probability": 0.2358984806111273,
+      "winner": "Ion Cutelaba"
+    },
+    {
+      "date": "2026-03-14",
+      "event": "UFC Fight Night: Emmett vs. Vallejos",
+      "a": "Brad Tavares",
+      "b": "Eryk Anders",
+      "probability": 0.4850469452024913,
+      "winner": "Eryk Anders"
+    },
+    {
+      "date": "2026-03-14",
+      "event": "UFC Fight Night: Emmett vs. Vallejos",
+      "a": "Bolaji Oki",
+      "b": "Manoel Sousa",
+      "probability": 0.5410626591876623,
+      "winner": "Manoel Sousa"
+    },
+    {
+      "date": "2026-03-14",
+      "event": "UFC Fight Night: Emmett vs. Vallejos",
+      "a": "Bia Mesquita",
+      "b": "Montse Rendon",
+      "probability": 0.6159761728702376,
+      "winner": "Bia Mesquita"
+    },
+    {
+      "date": "2026-03-14",
+      "event": "UFC Fight Night: Emmett vs. Vallejos",
+      "a": "Andre Fili",
+      "b": "Jose Delgado",
+      "probability": 0.2216859934847783,
+      "winner": "Jose Delgado"
+    },
+    {
+      "date": "2026-03-14",
+      "event": "UFC Fight Night: Emmett vs. Vallejos",
+      "a": "Amanda Lemos",
+      "b": "Gillian Robertson",
+      "probability": 0.2668900152041599,
+      "winner": "Gillian Robertson"
+    },
+    {
+      "date": "2026-03-14",
+      "event": "UFC Fight Night: Emmett vs. Vallejos",
+      "a": "Luan Lacerda",
+      "b": "Hecher Sosa",
+      "probability": 0.4263200789174843,
+      "winner": "Hecher Sosa"
+    },
+    {
+      "date": "2026-03-14",
+      "event": "UFC Fight Night: Emmett vs. Vallejos",
+      "a": "Vitor Petrino",
+      "b": "Steven Asplund",
+      "probability": 0.5002274269527719,
+      "winner": "Vitor Petrino"
+    },
+    {
+      "date": "2026-03-14",
+      "event": "UFC Fight Night: Emmett vs. Vallejos",
+      "a": "Piera Rodriguez",
+      "b": "Sam Hughes",
+      "probability": 0.4612082039183125,
+      "winner": "Piera Rodriguez"
+    },
+    {
+      "date": "2026-03-07",
+      "event": "UFC 326: Holloway vs. Oliveira 2",
+      "a": "Cody Durden",
+      "b": "Nyamjargal Tumendemberel",
+      "probability": 0.3921547227404448,
+      "winner": "Nyamjargal Tumendemberel"
+    },
+    {
+      "date": "2026-03-07",
+      "event": "UFC 326: Holloway vs. Oliveira 2",
+      "a": "Max Holloway",
+      "b": "Charles Oliveira",
+      "probability": 0.5361441478775708,
+      "winner": "Charles Oliveira"
+    },
+    {
+      "date": "2026-03-07",
+      "event": "UFC 326: Holloway vs. Oliveira 2",
+      "a": "Drew Dober",
+      "b": "Michael Johnson",
+      "probability": 0.5685436911759667,
+      "winner": "Drew Dober"
+    },
+    {
+      "date": "2026-03-07",
+      "event": "UFC 326: Holloway vs. Oliveira 2",
+      "a": "Cody Garbrandt",
+      "b": "Xiao Long",
+      "probability": 0.4934670933538719,
+      "winner": "Cody Garbrandt"
+    },
+    {
+      "date": "2026-03-07",
+      "event": "UFC 326: Holloway vs. Oliveira 2",
+      "a": "Caio Borralho",
+      "b": "Reinier de Ridder",
+      "probability": 0.4754584977520449,
+      "winner": "Caio Borralho"
+    },
+    {
+      "date": "2026-03-07",
+      "event": "UFC 326: Holloway vs. Oliveira 2",
+      "a": "Rafael Tobias",
+      "b": "Diyar Nurgozhay",
+      "probability": 0.5935419767515236,
+      "winner": "Diyar Nurgozhay"
+    },
+    {
+      "date": "2026-03-07",
+      "event": "UFC 326: Holloway vs. Oliveira 2",
+      "a": "Rob Font",
+      "b": "Raul Rosas Jr.",
+      "probability": 0.3311192033869947,
+      "winner": "Raul Rosas Jr."
+    },
+    {
+      "date": "2026-03-07",
+      "event": "UFC 326: Holloway vs. Oliveira 2",
+      "a": "Luke Fernandez",
+      "b": "Rodolfo Bellato",
+      "probability": 0.4303988632976246,
+      "winner": "Rodolfo Bellato"
+    },
+    {
+      "date": "2026-03-07",
+      "event": "UFC 326: Holloway vs. Oliveira 2",
+      "a": "Sumudaerji",
+      "b": "Jesus Aguilar",
+      "probability": 0.6858681297745765,
+      "winner": "Sumudaerji"
+    },
+    {
+      "date": "2026-03-07",
+      "event": "UFC 326: Holloway vs. Oliveira 2",
+      "a": "Donte Johnson",
+      "b": "Cody Brundage",
+      "probability": 0.6214208256098002,
+      "winner": "Donte Johnson"
+    },
+    {
+      "date": "2026-03-07",
+      "event": "UFC 326: Holloway vs. Oliveira 2",
+      "a": "Ricky Turcios",
+      "b": "Alberto Montes",
+      "probability": 0.4223358630775813,
+      "winner": "Alberto Montes"
+    },
+    {
+      "date": "2026-03-07",
+      "event": "UFC 326: Holloway vs. Oliveira 2",
+      "a": "Gregory Rodrigues",
+      "b": "Brunno Ferreira",
+      "probability": 0.5552457161517748,
+      "winner": "Gregory Rodrigues"
+    },
+    {
+      "date": "2026-02-28",
+      "event": "UFC Fight Night: Moreno vs. Kavanagh",
+      "a": "Damian Pinas",
+      "b": "Wes Schultz",
+      "probability": 0.5668857208564662,
+      "winner": "Damian Pinas"
+    },
+    {
+      "date": "2026-02-28",
+      "event": "UFC Fight Night: Moreno vs. Kavanagh",
+      "a": "Ailin Perez",
+      "b": "Macy Chiasson",
+      "probability": 0.5978965271225979,
+      "winner": "Ailin Perez"
+    },
+    {
+      "date": "2026-02-28",
+      "event": "UFC Fight Night: Moreno vs. Kavanagh",
+      "a": "Daniel Zellhuber",
+      "b": "King Green",
+      "probability": 0.5143423975022907,
+      "winner": "King Green"
+    },
+    {
+      "date": "2026-02-28",
+      "event": "UFC Fight Night: Moreno vs. Kavanagh",
+      "a": "Edgar Chairez",
+      "b": "Felipe Bunes",
+      "probability": 0.5571825160424274,
+      "winner": "Edgar Chairez"
+    },
+    {
+      "date": "2026-02-28",
+      "event": "UFC Fight Night: Moreno vs. Kavanagh",
+      "a": "Douglas Silva de Andrade",
+      "b": "Javier Reyes",
+      "probability": 0.3467111738114853,
+      "winner": "Javier Reyes"
+    },
+    {
+      "date": "2026-02-28",
+      "event": "UFC Fight Night: Moreno vs. Kavanagh",
+      "a": "Erik Silva",
+      "b": "Francis Marshall",
+      "probability": 0.3003389741437802,
+      "winner": "Francis Marshall"
+    },
+    {
+      "date": "2026-02-28",
+      "event": "UFC Fight Night: Moreno vs. Kavanagh",
+      "a": "Ryan Gandra",
+      "b": "Jose Daniel Medina",
+      "probability": 0.6930809533303955,
+      "winner": "Ryan Gandra"
+    },
+    {
+      "date": "2026-02-28",
+      "event": "UFC Fight Night: Moreno vs. Kavanagh",
+      "a": "Santiago Luna",
+      "b": "Angel Pacheco",
+      "probability": 0.8555887383231778,
+      "winner": "Santiago Luna"
+    },
+    {
+      "date": "2026-02-28",
+      "event": "UFC Fight Night: Moreno vs. Kavanagh",
+      "a": "Marlon Vera",
+      "b": "David Martinez",
+      "probability": 0.3729954627314323,
+      "winner": "David Martinez"
+    },
+    {
+      "date": "2026-02-28",
+      "event": "UFC Fight Night: Moreno vs. Kavanagh",
+      "a": "Cristian Quinonez",
+      "b": "Kris Moutinho",
+      "probability": 0.8850008290766802,
+      "winner": "Cristian Quinonez"
+    },
+    {
+      "date": "2026-02-28",
+      "event": "UFC Fight Night: Moreno vs. Kavanagh",
+      "a": "Imanol Rodriguez",
+      "b": "Kevin Borjas",
+      "probability": 0.5347532566334587,
+      "winner": "Imanol Rodriguez"
+    },
+    {
+      "date": "2026-02-28",
+      "event": "UFC Fight Night: Moreno vs. Kavanagh",
+      "a": "Brandon Moreno",
+      "b": "Lone'er Kavanagh",
+      "probability": 0.6178997224179962,
+      "winner": "Lone'er Kavanagh"
+    },
+    {
+      "date": "2026-02-21",
+      "event": "UFC Fight Night: Strickland vs. Hernandez",
+      "a": "Nora Cornolle",
+      "b": "Joselyne Edwards",
+      "probability": 0.46139390229442,
+      "winner": "Joselyne Edwards"
+    },
+    {
+      "date": "2026-02-21",
+      "event": "UFC Fight Night: Strickland vs. Hernandez",
+      "a": "Geoff Neal",
+      "b": "Uros Medic",
+      "probability": 0.5187032446698653,
+      "winner": "Uros Medic"
+    },
+    {
+      "date": "2026-02-21",
+      "event": "UFC Fight Night: Strickland vs. Hernandez",
+      "a": "Dan Ige",
+      "b": "Melquizael Costa",
+      "probability": 0.3026015118994894,
+      "winner": "Melquizael Costa"
+    },
+    {
+      "date": "2026-02-21",
+      "event": "UFC Fight Night: Strickland vs. Hernandez",
+      "a": "Alden Coria",
+      "b": "Luis Gurule",
+      "probability": 0.7391492176347414,
+      "winner": "Alden Coria"
+    },
+    {
+      "date": "2026-02-21",
+      "event": "UFC Fight Night: Strickland vs. Hernandez",
+      "a": "Ramiz Brahimaj",
+      "b": "Punahele Soriano",
+      "probability": 0.4362276871334256,
+      "winner": "Punahele Soriano"
+    },
+    {
+      "date": "2026-02-21",
+      "event": "UFC Fight Night: Strickland vs. Hernandez",
+      "a": "Sean Strickland",
+      "b": "Anthony Hernandez",
+      "probability": 0.1233624518499841,
+      "winner": "Sean Strickland"
+    },
+    {
+      "date": "2026-02-21",
+      "event": "UFC Fight Night: Strickland vs. Hernandez",
+      "a": "Ode Osbourne",
+      "b": "Alibi Idiris",
+      "probability": 0.4996858191241765,
+      "winner": "Alibi Idiris"
+    },
+    {
+      "date": "2026-02-21",
+      "event": "UFC Fight Night: Strickland vs. Hernandez",
+      "a": "Juliana Miller",
+      "b": "Carli Judice",
+      "probability": 0.2173865673708741,
+      "winner": "Carli Judice"
+    },
+    {
+      "date": "2026-02-21",
+      "event": "UFC Fight Night: Strickland vs. Hernandez",
+      "a": "Jordan Leavitt",
+      "b": "Yadier del Valle",
+      "probability": 0.4864357598974237,
+      "winner": "Jordan Leavitt"
+    },
+    {
+      "date": "2026-02-21",
+      "event": "UFC Fight Night: Strickland vs. Hernandez",
+      "a": "Jacobe Smith",
+      "b": "Josiah Harrell",
+      "probability": 0.6298243337686236,
+      "winner": "Jacobe Smith"
+    },
+    {
+      "date": "2026-02-21",
+      "event": "UFC Fight Night: Strickland vs. Hernandez",
+      "a": "Phil Rowe",
+      "b": "Jean-Paul Lebosnoyani",
+      "probability": 0.4646574096711273,
+      "winner": "Jean-Paul Lebosnoyani"
+    },
+    {
+      "date": "2026-02-21",
+      "event": "UFC Fight Night: Strickland vs. Hernandez",
+      "a": "Zachary Reese",
+      "b": "Michel Pereira",
+      "probability": 0.4674306245233299,
+      "winner": "Michel Pereira"
+    },
+    {
+      "date": "2026-02-21",
+      "event": "UFC Fight Night: Strickland vs. Hernandez",
+      "a": "Chidi Njokuani",
+      "b": "Carlos Leal",
+      "probability": 0.3667667494343378,
+      "winner": "Carlos Leal"
+    },
+    {
+      "date": "2026-02-21",
+      "event": "UFC Fight Night: Strickland vs. Hernandez",
+      "a": "Serghei Spivac",
+      "b": "Ante Delija",
+      "probability": 0.5848312228599848,
+      "winner": "Serghei Spivac"
+    },
+    {
+      "date": "2026-02-07",
+      "event": "UFC Fight Night: Bautista vs. Oliveira",
+      "a": "Mario Bautista",
+      "b": "Vinicius Oliveira",
+      "probability": 0.3170287340172683,
+      "winner": "Mario Bautista"
+    },
+    {
+      "date": "2026-02-07",
+      "event": "UFC Fight Night: Bautista vs. Oliveira",
+      "a": "Alex Morono",
+      "b": "Daniil Donchenko",
+      "probability": 0.196693820262947,
+      "winner": "Daniil Donchenko"
+    },
+    {
+      "date": "2026-02-07",
+      "event": "UFC Fight Night: Bautista vs. Oliveira",
+      "a": "Amir Albazi",
+      "b": "Kyoji Horiguchi",
+      "probability": 0.4292380672449865,
+      "winner": "Kyoji Horiguchi"
+    },
+    {
+      "date": "2026-02-07",
+      "event": "UFC Fight Night: Bautista vs. Oliveira",
+      "a": "Bruna Brasil",
+      "b": "Ketlen Souza",
+      "probability": 0.4791708674571271,
+      "winner": "Ketlen Souza"
+    },
+    {
+      "date": "2026-02-07",
+      "event": "UFC Fight Night: Bautista vs. Oliveira",
+      "a": "Nikolay Veretennikov",
+      "b": "Niko Price",
+      "probability": 0.5959463552229889,
+      "winner": "Nikolay Veretennikov"
+    },
+    {
+      "date": "2026-02-07",
+      "event": "UFC Fight Night: Bautista vs. Oliveira",
+      "a": "Jailton Almeida",
+      "b": "Rizvan Kuniev",
+      "probability": 0.6669955173594873,
+      "winner": "Rizvan Kuniev"
+    },
+    {
+      "date": "2026-02-07",
+      "event": "UFC Fight Night: Bautista vs. Oliveira",
+      "a": "Muin Gafurov",
+      "b": "Jakub Wiklacz",
+      "probability": 0.6375024914283586,
+      "winner": "Jakub Wiklacz"
+    },
+    {
+      "date": "2026-02-07",
+      "event": "UFC Fight Night: Bautista vs. Oliveira",
+      "a": "Michal Oleksiejczuk",
+      "b": "Marc-Andre Barriault",
+      "probability": 0.7783152211339104,
+      "winner": "Michal Oleksiejczuk"
+    },
+    {
+      "date": "2026-02-07",
+      "event": "UFC Fight Night: Bautista vs. Oliveira",
+      "a": "Javid Basharat",
+      "b": "Gianni Vazquez",
+      "probability": 0.6753381493275968,
+      "winner": "Javid Basharat"
+    },
+    {
+      "date": "2026-02-07",
+      "event": "UFC Fight Night: Bautista vs. Oliveira",
+      "a": "Wang Cong",
+      "b": "Eduarda Moura",
+      "probability": 0.5443458577853907,
+      "winner": "Wang Cong"
+    },
+    {
+      "date": "2026-02-07",
+      "event": "UFC Fight Night: Bautista vs. Oliveira",
+      "a": "Dustin Jacoby",
+      "b": "Julius Walker",
+      "probability": 0.3156503020437806,
+      "winner": "Dustin Jacoby"
+    },
+    {
+      "date": "2026-02-07",
+      "event": "UFC Fight Night: Bautista vs. Oliveira",
+      "a": "Klaudia Sygula",
+      "b": "Priscila Cachoeira",
+      "probability": 0.8458997871285927,
+      "winner": "Klaudia Sygula"
+    },
+    {
+      "date": "2026-02-07",
+      "event": "UFC Fight Night: Bautista vs. Oliveira",
+      "a": "Jean Matsumoto",
+      "b": "Farid Basharat",
+      "probability": 0.3002582413937789,
+      "winner": "Farid Basharat"
+    },
+    {
+      "date": "2026-01-31",
+      "event": "UFC 325: Volkanovski vs. Lopes 2",
+      "a": "Junior Tafa",
+      "b": "Billy Elekana",
+      "probability": 0.3229390683421632,
+      "winner": "Billy Elekana"
+    },
+    {
+      "date": "2026-01-31",
+      "event": "UFC 325: Volkanovski vs. Lopes 2",
+      "a": "Alexander Volkanovski",
+      "b": "Diego Lopes",
+      "probability": 0.575243725121225,
+      "winner": "Alexander Volkanovski"
+    },
+    {
+      "date": "2026-01-31",
+      "event": "UFC 325: Volkanovski vs. Lopes 2",
+      "a": "Sangwook Kim",
+      "b": "Dom Mar Fan",
+      "probability": 0.3987796450749615,
+      "winner": "Dom Mar Fan"
+    },
+    {
+      "date": "2026-01-31",
+      "event": "UFC 325: Volkanovski vs. Lopes 2",
+      "a": "Dan Hooker",
+      "b": "Benoit Saint Denis",
+      "probability": 0.2173798755077702,
+      "winner": "Benoit Saint Denis"
+    },
+    {
+      "date": "2026-01-31",
+      "event": "UFC 325: Volkanovski vs. Lopes 2",
+      "a": "Jonathan Micallef",
+      "b": "Oban Elliott",
+      "probability": 0.5478534918807128,
+      "winner": "Jonathan Micallef"
+    },
+    {
+      "date": "2026-01-31",
+      "event": "UFC 325: Volkanovski vs. Lopes 2",
+      "a": "Keiichiro Nakamura",
+      "b": "Sebastian Szalay",
+      "probability": 0.6011249044954096,
+      "winner": "Keiichiro Nakamura"
+    },
+    {
+      "date": "2026-01-31",
+      "event": "UFC 325: Volkanovski vs. Lopes 2",
+      "a": "Tai Tuivasa",
+      "b": "Tallison Teixeira",
+      "probability": 0.2334029048687682,
+      "winner": "Tallison Teixeira"
+    },
+    {
+      "date": "2026-01-31",
+      "event": "UFC 325: Volkanovski vs. Lopes 2",
+      "a": "Sulangrangbo",
+      "b": "Lawrence Lui",
+      "probability": 0.5521635141109008,
+      "winner": "Lawrence Lui"
+    },
+    {
+      "date": "2026-01-31",
+      "event": "UFC 325: Volkanovski vs. Lopes 2",
+      "a": "Rafael Fiziev",
+      "b": "Mauricio Ruffy",
+      "probability": 0.5023211720860739,
+      "winner": "Mauricio Ruffy"
+    },
+    {
+      "date": "2026-01-31",
+      "event": "UFC 325: Volkanovski vs. Lopes 2",
+      "a": "Kaan Ofli",
+      "b": "Yizha",
+      "probability": 0.4106742230291093,
+      "winner": "Kaan Ofli"
+    },
+    {
+      "date": "2026-01-31",
+      "event": "UFC 325: Volkanovski vs. Lopes 2",
+      "a": "Cam Rowston",
+      "b": "Cody Brundage",
+      "probability": 0.592707526934081,
+      "winner": "Cam Rowston"
+    },
+    {
+      "date": "2026-01-31",
+      "event": "UFC 325: Volkanovski vs. Lopes 2",
+      "a": "Quillan Salkilld",
+      "b": "Jamie Mullarkey",
+      "probability": 0.8626228415815042,
+      "winner": "Quillan Salkilld"
+    },
+    {
+      "date": "2026-01-31",
+      "event": "UFC 325: Volkanovski vs. Lopes 2",
+      "a": "Jacob Malkoun",
+      "b": "Torrez Finney",
+      "probability": 0.6489448875298812,
+      "winner": "Jacob Malkoun"
+    },
+    {
+      "date": "2026-01-24",
+      "event": "UFC 324: Gaethje vs. Pimblett",
+      "a": "Justin Gaethje",
+      "b": "Paddy Pimblett",
+      "probability": 0.3193933069278478,
+      "winner": "Justin Gaethje"
+    },
+    {
+      "date": "2026-01-24",
+      "event": "UFC 324: Gaethje vs. Pimblett",
+      "a": "Waldo Cortes-Acosta",
+      "b": "Derrick Lewis",
+      "probability": 0.8121359306956116,
+      "winner": "Waldo Cortes-Acosta"
+    },
+    {
+      "date": "2026-01-24",
+      "event": "UFC 324: Gaethje vs. Pimblett",
+      "a": "Natalia Silva",
+      "b": "Rose Namajunas",
+      "probability": 0.5874980095701802,
+      "winner": "Natalia Silva"
+    },
+    {
+      "date": "2026-01-24",
+      "event": "UFC 324: Gaethje vs. Pimblett",
+      "a": "Alex Perez",
+      "b": "Charles Johnson",
+      "probability": 0.4767348159003813,
+      "winner": "Alex Perez"
+    },
+    {
+      "date": "2026-01-24",
+      "event": "UFC 324: Gaethje vs. Pimblett",
+      "a": "Josh Hokit",
+      "b": "Denzel Freeman",
+      "probability": 0.4838004653989146,
+      "winner": "Josh Hokit"
+    },
+    {
+      "date": "2026-01-24",
+      "event": "UFC 324: Gaethje vs. Pimblett",
+      "a": "Arnold Allen",
+      "b": "Jean Silva",
+      "probability": 0.5054319157518471,
+      "winner": "Jean Silva"
+    },
+    {
+      "date": "2026-01-24",
+      "event": "UFC 324: Gaethje vs. Pimblett",
+      "a": "Nikita Krylov",
+      "b": "Modestas Bukauskas",
+      "probability": 0.5829740637101926,
+      "winner": "Nikita Krylov"
+    },
+    {
+      "date": "2026-01-24",
+      "event": "UFC 324: Gaethje vs. Pimblett",
+      "a": "Umar Nurmagomedov",
+      "b": "Deiveson Figueiredo",
+      "probability": 0.8113437208399599,
+      "winner": "Umar Nurmagomedov"
+    },
+    {
+      "date": "2026-01-24",
+      "event": "UFC 324: Gaethje vs. Pimblett",
+      "a": "Ateba Gautier",
+      "b": "Andrey Pulyaev",
+      "probability": 0.732507812042971,
+      "winner": "Ateba Gautier"
+    },
+    {
+      "date": "2026-01-24",
+      "event": "UFC 324: Gaethje vs. Pimblett",
+      "a": "Adam Fugitt",
+      "b": "Ty Miller",
+      "probability": 0.2818106665220903,
+      "winner": "Ty Miller"
+    },
+    {
+      "date": "2026-01-24",
+      "event": "UFC 324: Gaethje vs. Pimblett",
+      "a": "Sean O'Malley",
+      "b": "Song Yadong",
+      "probability": 0.6051275345054873,
+      "winner": "Sean O'Malley"
+    }
+  ]
+}

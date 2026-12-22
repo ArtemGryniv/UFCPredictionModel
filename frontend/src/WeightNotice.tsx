@@ -30,7 +30,7 @@ export function WeightNotice({ result }: { result: Prediction }) {
       <strong>{Math.abs(rule.division_gap)} divisions apart</strong>
       <p>
         {result.fighter_a.weight_class} vs. {result.fighter_b.weight_class}. A manual rule favors{" "}
-        {heavier.label} based on the last recorded standard divisions. Actual fight weights may differ.
+        {heavier.label} based on the last recorded standard divisions.
       </p>
       {originalA != null && originalB != null && (
         <div className="original-odds">
@@ -39,7 +39,6 @@ export function WeightNotice({ result }: { result: Prediction }) {
           <span>{result.fighter_b.label} <b>{winProbability(originalB)}</b></span>
         </div>
       )}
-      <small>Few comparable fights exist. The adjustment is an assumption and has no validated accuracy.</small>
     </aside>
   );
 }

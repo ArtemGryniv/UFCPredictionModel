@@ -29,7 +29,7 @@ it("shows the original estimate and identifies the heavier fighter", () => {
   expect(screen.getByText(/favors B/)).toBeTruthy();
   expect(screen.getByText("70.0%")).toBeTruthy();
   expect(screen.getByText("30.0%")).toBeTruthy();
-  expect(screen.getByText(/assumption/)).toBeTruthy();
+  expect(screen.getByRole("complementary", { name: "Manual weight adjustment" })).toBeTruthy();
 });
 
 it("distinguishes skipped rules without adding warnings to ordinary matchups", () => {

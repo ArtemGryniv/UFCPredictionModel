@@ -1,0 +1,311 @@
+.performance {
+  font-variant-numeric: tabular-nums;
+}
+
+.performance .charts {
+  align-items: start;
+}
+
+.performance .numbers > div {
+  padding-left: 16px;
+  border-left: 2px solid var(--line);
+}
+
+.performance .numbers > div:first-child {
+  border-color: var(--red);
+}
+
+.performance .numbers > div:nth-child(2) {
+  border-color: var(--blue);
+}
+
+.performance .numbers small:last-child {
+  margin: 6px 0 0;
+  font-size: 12px;
+}
+
+.performance .spread, .legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.performance .spread {
+  margin-top: 18px;
+}
+
+.explorer label b, .legend b:first-child, .Incorrect {
+  color: var(--red);
+}
+
+.explorer label b {
+  font-size: 20px;
+}
+
+.explorer input {
+  height: 28px;
+  cursor: pointer;
+  accent-color: var(--red);
+}
+
+.performance input:focus-visible {
+  outline: 2px solid var(--blue) !important;
+}
+
+.readout, .delta {
+  border-radius: 10px;
+  background: #0e1117;
+  margin: 12px 0 18px;
+  padding: 16px;
+}
+
+.readout {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.readout b, .delta b {
+  display: block;
+  font-size: 20px;
+  color: white;
+}
+
+.readout b {
+  margin-bottom: 4px;
+}
+
+.explorer h3 {
+  font-size: 14px;
+  font-weight: 650;
+  margin: 15px 0 6px;
+}
+
+.band {
+  display: grid;
+  grid-template-columns: 64px 1fr 50px 66px;
+  text-align: right;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  width: 100%;
+  padding: 7px 0;
+}
+
+.band span:first-child {
+  text-align: left;
+}
+
+.band span:last-child, .history th, .history td::before {
+  color: var(--muted);
+}
+
+.meter {
+  display: block;
+  height: 7px;
+  background: #2b303a;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.meter i {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+}
+
+.band:hover i, .importance .meter i {
+  background: var(--red);
+}
+
+.benchmarks .delta {
+  margin-top: 34px;
+}
+
+.legend {
+  justify-content: start;
+  gap: 24px;
+  margin: 18px 0;
+}
+
+.legend b:last-child, .performance button:hover, .importance [aria-pressed=true], .toggle, .history button {
+  color: var(--blue);
+}
+
+.importance button {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+
+.importance .spread {
+  margin: 16px 0 6px;
+}
+
+.importance .meter .negative {
+  background: var(--muted);
+}
+
+.importance .toggle, .history button {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 0;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 0.85fr 0.75fr;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.filters > * {
+  min-width: 0;
+  height: 44px;
+  padding: 0 10px;
+  background: #0e1117;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.history table {
+  width: 100%;
+  font-size: 14px;
+  text-align: left;
+}
+
+.history th, .history td {
+  padding: 14px 12px 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.history td:first-child {
+  width: 38%;
+}
+
+.history small {
+  margin: 0;
+  font-size: 12px;
+}
+
+.Correct {
+  color: #69d6b0;
+}
+
+.history button:disabled {
+  color: #858c99;
+  cursor: default;
+}
+
+.method ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0;
+  font-size: 14px;
+}
+
+.method li:not(:last-child)::after {
+  content: "→";
+  margin-left: 12px;
+  color: var(--red);
+}
+
+.method details {
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.method summary {
+  font-weight: 600;
+  cursor: pointer;
+  padding: 18px 0;
+}
+
+.method p {
+  margin-bottom: 12px;
+}
+
+@media (max-width: 950px) {
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .readout {
+    padding: 12px 8px;
+  }
+
+  .readout b {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .performance .numbers > div {
+    padding-left: 8px;
+  }
+
+  .performance .numbers h2 {
+    font-size: 34px;
+  }
+
+  .history thead {
+    display: none;
+  }
+
+  .history :is(table, tbody, tr, td) {
+    display: block;
+  }
+
+  .history tr {
+    border-top: 1px solid var(--line);
+    padding: 12px 0;
+  }
+
+  .history td {
+    border: none;
+    padding: 4px 0;
+  }
+
+  .history td:first-child {
+    width: 100%;
+    margin-bottom: 6px;
+  }
+
+  .history td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: right;
+  }
+
+  .history td::before {
+    content: attr(data-label);
+  }
+
+  .method ol {
+    display: block;
+  }
+
+  .method li:not(:last-child)::after {
+    content: "↓";
+    display: block;
+    margin: 4px 0;
+  }
+}
+
+.performance .chart .recharts-cartesian-axis text {
+  fill: #b4bbca;
+}
+
+.performance .charts > .panel {
+  min-width: 0;
+}
+
+.performance .charts > .benchmarks {
+  align-self: stretch;
+}
