@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeftRight, ArrowRight, RotateCcw, ChevronRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { ArrowRight, RotateCcw, ChevronRight } from "lucide-react";
 import { api, type Fighter, type Prediction } from "./api";
 import { winProbability, dateLabel } from "./format";
 import { FighterSearch } from "./FighterSearch";
@@ -36,10 +35,7 @@ export function Result({ result: r }: { result: Prediction }) {
       </div>
       <p>{a === b ? "Even matchup" : (adjusted ? "Adjusted favorite · " : "Model favorite · ") + favorite}</p>
       <WeightNotice result={r} />
-      <small>
-        Historical estimate · Data through {dateLabel(r.data_through)} ·{" "}
-        <Link to="/metrics">{r.model_version} ↗</Link>
-      </small>
+      <small>Historical estimate · Data through {dateLabel(r.data_through)}</small>
     </section>
   );
 }
@@ -78,11 +74,17 @@ export default function Predictor() {
     setBusy(true);
 
     try {
-      const data = await api.predict(
-        example ? "07f72a2a7591b409" : a!.id,
-        example ? "d967f0128c323de6" : b!.id,
-        controller.signal,
-      );
+      if (example) {
+        const [red, blue] = await Promise.all([
+          api.fighter("275aca31f61ba28c", controller.signal),
+          api.fighter("442c9011034ae1fd", controller.signal),
+        ]);
+
+        if (!controller.signal.aborted) pair(red, blue);
+        return;
+      }
+
+      const data = await api.predict(a!.id, b!.id, controller.signal);
       if (controller.signal.aborted) return;
 
       pair(data.fighter_a, data.fighter_b);
@@ -98,7 +100,6 @@ export default function Predictor() {
   return (
     <>
       <div className="hero">
-        <div className="eyebrow">01 / Matchup lab</div>
         <h1>
           Matchup predictor<span>.</span>
         </h1>
@@ -117,9 +118,6 @@ export default function Predictor() {
               setA(f?.id === b?.id ? null : f);
             }}
           />
-          <button className="swap" disabled={!a || !b} aria-label="Swap fighters" onClick={() => pair(b, a)}>
-            <ArrowLeftRight size={20} />
-          </button>
 
           <FighterSearch
             key={"b" + reset + b?.id}
@@ -135,7 +133,7 @@ export default function Predictor() {
 
         <div className="actions">
           <button className="primary" disabled={!a || !b || a.id === b.id || busy} onClick={() => run()}>
-            {busy ? "Calculating…" : "Predict fight"}
+            {busy && a && b ? "Calculating…" : "Predict fight"}
             <ArrowRight size={20} />
           </button>
 
@@ -146,7 +144,7 @@ export default function Predictor() {
             </button>
           ) : (
             <button className="quiet" disabled={busy} onClick={() => run(true)}>
-              Try Jones vs. Cormier <ChevronRight size={17} />
+              {busy ? "Loading fighters…" : "Try Makhachev vs. Garry"} <ChevronRight size={17} />
             </button>
           )}
         </div>

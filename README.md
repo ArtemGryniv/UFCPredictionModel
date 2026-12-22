@@ -313,7 +313,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:5173 and select two fighters or try the Jones vs. Cormier
+Open http://localhost:5173 and select two fighters or try the Makhachev vs. Garry
 example. Both flows use the real API. The model metrics page is at /metrics.
 If port 8000 is already serving this API, reuse it. For another backend address,
 copy .env.example to .env.local inside frontend and set API_TARGET before starting
@@ -334,7 +334,7 @@ npm run test:e2e
 Vitest covers formatting, missing values, search interactions and stale responses.
 Playwright starts isolated Vite and FastAPI processes on ports 5187 and 8137
 using the repository's .venv/bin/python and the populated local PostgreSQL database. It compares displayed probabilities to
-the HTTP response, checks swaps, navigation, error recovery and horizontal fit,
+the HTTP response, checks reversed matchups, navigation, error recovery and horizontal fit,
 and writes search, result and metrics screenshots under test-results/.
 The Chromium viewport checks cover 375×667, 430×932, 768×1024, 1280×720,
 1440×900 and 1920×1080. Touch input is emulated for the three narrower sizes.
@@ -343,7 +343,7 @@ cross-browser compatibility.
 
 ### UI assumptions and scope
 
-- Red is fighter A and blue is fighter B. Swapping clears the prediction.
+- Red is fighter A and blue is fighter B. Changing either fighter clears the prediction.
 - Ages are completed years, heights are feet/inches, and probabilities are
   rounded to one decimal place. Comparison bars show relative magnitude,
   with each row scaled to its larger value. Larger does not imply better.

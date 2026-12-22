@@ -130,7 +130,7 @@ p, small, .quiet, .profile, footer {
 
 .corner {
   --accent: var(--red);
-  padding: 36px 11% 40px 7%;
+  padding: 36px 7% 40px;
   background: linear-gradient(125deg, #ff55451c, transparent 72%);
   min-width: 0;
   border-radius: 16px 0 0;
@@ -139,7 +139,6 @@ p, small, .quiet, .profile, footer {
 
 .blue {
   --accent: var(--blue);
-  padding-inline: 11% 7%;
   background: linear-gradient(-125deg, #458aff22, transparent 72%);
   border-radius: 0 16px 0 0;
   border-left: 1px solid var(--line);
@@ -177,23 +176,6 @@ button:hover:enabled, nav a:hover {
 :focus-visible {
   outline: 2px solid white;
   outline-offset: 3px;
-}
-
-.swap {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: #20242d;
-  border: 1px solid #464c59;
-  border-radius: 50%;
-  width: 46px;
-  height: 46px;
-}
-
-.swap:disabled {
-  opacity: 1;
-  color: #9097a5;
 }
 
 .picker {
@@ -272,7 +254,7 @@ input {
   font-size: 14px;
 }
 
-.note {
+.panel .note {
   max-width: 78ch;
 }
 
@@ -311,7 +293,7 @@ em {
   margin-top: 10px;
 }
 
-.result h2:last-child em, .names strong:nth-child(3), .result a {
+.result h2:last-child em, .names strong:nth-child(3) {
   color: var(--blue);
 }
 
@@ -458,26 +440,18 @@ em {
   }
 
   .corner {
-    padding: 22px 20px 30px;
+    padding: 22px 20px;
     border-radius: 16px 16px 0 0;
   }
 
   .blue {
     border-radius: 0;
-    padding: 30px 20px 22px;
     border-left: none;
     border-top: 1px solid #466ca3;
   }
 
   .corner .eyebrow {
     margin-bottom: 12px;
-  }
-
-  .swap {
-    position: static;
-    transform: rotate(90deg);
-    margin: -23px auto;
-    z-index: 1;
   }
 
   .actions, .periods {

@@ -26,7 +26,7 @@ for (const [width, height] of [
       hasTouch: width <= 768,
       reducedMotion: "reduce",
     });
-    test("search, compare, swap and evaluate", async ({ page }, info) => {
+    test("search, compare, clear and evaluate", async ({ page }, info) => {
       await page.goto("/");
       await expect(page.locator("footer")).toContainText("Data through");
 
@@ -71,6 +71,13 @@ for (const [width, height] of [
       await expect(factors).toBeVisible();
       await factors.locator("summary").click();
       await expect(factors).toContainText("log odds");
+      await expect(page.locator("main")).not.toContainText("phase7-v1");
+      await expect(page.locator(".result a")).toHaveCount(0);
+      const lines = await page.locator("main > .note").evaluate((node) =>
+        Math.round(node.getBoundingClientRect().height / parseFloat(getComputedStyle(node).lineHeight)),
+      );
+      if (width >= 1280) expect(lines).toBe(1);
+      if (width <= 430) expect(lines).toBeGreaterThan(1);
       await capture("prediction");
       const groups = page.locator(".comparison details");
       await expect(groups).toHaveCount(6);
@@ -80,15 +87,11 @@ for (const [width, height] of [
       }
       await capture("expanded");
 
-      await page.getByLabel("Swap fighters").click();
-      await expect(probs).toHaveCount(0);
-      await expect(factors).toHaveCount(0);
-      await predict.click();
-      await expect(probs).toHaveText([...values].reverse());
-
+      await expect(page.getByRole("button", { name: "Swap fighters" })).toHaveCount(0);
       await page.getByLabel("Clear Red corner").click();
       await expect(predict).toBeDisabled();
       await expect(probs).toHaveCount(0);
+      await expect(factors).toHaveCount(0);
 
       await page.getByText("Model metrics", { exact: true }).click();
 
@@ -110,15 +113,27 @@ test("offline error and recovery", async ({ page }) => {
   await page.getByText("Retry").click();
   await expect(page.locator("footer")).toContainText("Data through");
 
-  await page.getByText("Try Jones vs. Cormier").click();
-  await expect(page.locator("em")).toHaveCount(2);
+  let predictionRequests = 0;
+  page.on("request", (request) => {
+    if (request.url().endsWith("/predictions")) predictionRequests++;
+  });
+  await page.getByText("Try Makhachev vs. Garry").click();
+  await expect(page.locator(".comparison")).toContainText("Islam Makhachev");
+  await expect(page.locator(".comparison")).toContainText("Ian Machado Garry");
+  await expect(page.locator(".result")).toHaveCount(0);
+  expect(predictionRequests).toBe(0);
+  await page.getByRole("button", { name: "Predict fight" }).click();
+  await expect(page.locator(".result h2").first()).toContainText("Islam Makhachev");
+  await expect(page.locator(".result h2").last()).toContainText("Ian Machado Garry");
 });
 
 test("failed prediction can be retried without losing the fighters", async ({ page }) => {
   await page.goto("/");
 
-  await page.getByText("Try Jones vs. Cormier").click();
-  await expect(page.locator("em")).toHaveCount(2);
+  await page.getByText("Try Makhachev vs. Garry").click();
+  await expect(page.locator(".comparison")).toContainText("Islam Makhachev");
+  await expect(page.locator(".comparison")).toContainText("Ian Machado Garry");
+  await expect(page.locator(".result")).toHaveCount(0);
 
   await page.route("**/predictions", (r) =>
     r.fulfill({
@@ -161,8 +176,12 @@ for (const width of [375, 1280]) {
     await layout(page);
     await page.screenshot({ path: info.outputPath("mismatch.png"), fullPage: true, animations: "disabled" });
 
-    await page.getByLabel("Swap fighters").click();
+    await page.getByRole("button", { name: "Reset" }).click();
     await expect(notice).toHaveCount(0);
+    for (const [corner, name] of [["Red", "Alexander Volkanovski"], ["Blue", "Jon Jones"]]) {
+      await page.getByRole("combobox", { name: corner + " corner" }).fill(name);
+      await page.getByRole("option", { name, exact: true }).click();
+    }
     await page.getByRole("button", { name: "Predict fight" }).click();
     await expect(probabilities).toHaveText(adjusted.reverse());
     await expect(page.locator(".original-odds b")).toHaveText(original.reverse());

@@ -168,13 +168,7 @@ function App() {
           <Route path="*" element={<Predictor />} />
         </Routes>
 
-        <footer>
-          {data && (
-            <>
-              Data through {dateLabel(data.data_through)} · {data.model_version}
-            </>
-          )}{" "}
-        </footer>
+        <footer>{data && <>Data through {dateLabel(data.data_through)}</>}</footer>
       </main>
     </>
   );
