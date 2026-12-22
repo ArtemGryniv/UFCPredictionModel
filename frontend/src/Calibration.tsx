@@ -15,6 +15,7 @@ export default function Calibration({ e }: { e: Metrics["evaluation"] }) {
             label={{ value: "Predicted win probability", position: "insideBottom", fill: "#dce1ea" }}
             type="number"
             dataKey="mean_prediction"
+            stroke="#b4bbca"
             domain={[0, 1]}
             tickFormatter={(n) => Math.round(n * 100) + "%"}
           />
@@ -22,6 +23,7 @@ export default function Calibration({ e }: { e: Metrics["evaluation"] }) {
           <YAxis
             width={62}
             label={{ value: "Actual win rate", angle: -90, position: "insideLeft", textAnchor: "middle", fill: "#dce1ea" }}
+            stroke="#b4bbca"
             domain={[0, 1]}
             tickFormatter={(n) => Math.round(n * 100) + "%"}
           />

@@ -1,4 +1,4 @@
-"""Local PostgreSQL configuration shared by Alembic and Python."""
+"""PostgreSQL configuration shared by Alembic and Python."""
 import os
 from pathlib import Path
 
@@ -17,9 +17,10 @@ def database_url():
         "postgresql+psycopg",
         username=settings["POSTGRES_USER"],
         password=settings["POSTGRES_PASSWORD"],
-        host="127.0.0.1",
+        host=settings.get("POSTGRES_HOST") or "127.0.0.1",
         port=int(settings.get("POSTGRES_PORT", 55432)),
         database=settings["POSTGRES_DB"],
+        query={"sslmode": settings["POSTGRES_SSLMODE"]} if settings.get("POSTGRES_SSLMODE") else {},
     )
 
 

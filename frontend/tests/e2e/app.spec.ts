@@ -13,12 +13,16 @@ async function layout(page: Page) {
 }
 
 for (const [width, height] of [
+  [320, 568],
   [375, 667],
+  [390, 844],
   [430, 932],
   [768, 1024],
   [1280, 720],
+  [1366, 768],
   [1440, 900],
   [1920, 1080],
+  [2560, 1440],
 ]) {
   test.describe(String(width), () => {
     test.use({
@@ -106,7 +110,8 @@ for (const [width, height] of [
       await note.click();
       await expect(note).toHaveAttribute("aria-current", "page");
       await expect(page.getByRole("heading", { name: "A Personal Note" })).toBeVisible();
-      await layout(page);
+      await expect(page.locator("footer")).toHaveCount(0);
+      await capture("note");
     });
   });
 }
@@ -233,7 +238,9 @@ test("explore confidence, rankings and historical picks", async ({ page }) => {
   await expect(page.locator(".importance [aria-pressed]")).toHaveCount(48);
   const [expanded, calibration] = await cardHeights();
   expect(expanded).toBeGreaterThan(calibration);
+  await features.last().click();
   await page.getByText("Show top five").click();
+  await expect(page.locator(".importance [aria-pressed=true]")).toHaveCount(1);
   expect(await cardHeights()).toEqual([importanceHeight, calibrationHeight]);
 
   const history = page.locator(".history");
@@ -256,4 +263,26 @@ test("explore confidence, rankings and historical picks", async ({ page }) => {
   await expect(page.getByText(/ROC AUC/)).toBeVisible();
   await page.getByText("Training and testing").click();
   await expect(page.locator(".periods")).toContainText("8,353");
+});
+
+test("personal note links are accessible by keyboard and lead to the expected destinations", async ({ page, browserName }) => {
+  await page.goto("/personal-note");
+  const destinations = [
+    "https://siebelschool.illinois.edu/academics/courses/cs361",
+    "https://github.com/Greco1899/scrape_ufc_stats",
+    "mailto:artem.gryniv17@gmail.com",
+    "https://www.linkedin.com/in/artem-gryniv-b13542359/",
+    "https://github.com/ArtemGryniv/UFCPredictionModel",
+  ];
+
+  await page.getByRole("link", { name: "A Personal Note" }).focus();
+  const links = page.getByRole("article").getByRole("link");
+  await expect(links).toHaveCount(destinations.length);
+  for (const [index, url] of destinations.entries()) {
+    // macOS WebKit uses Option+Tab to include links in keyboard traversal by default.
+    await page.keyboard.press(browserName === "webkit" && process.platform === "darwin" ? "Alt+Tab" : "Tab");
+    const link = links.nth(index);
+    await expect(link).toBeFocused();
+    await expect(link).toHaveAttribute("href", url);
+  }
 });

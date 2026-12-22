@@ -32,6 +32,16 @@ class DownloadTests(unittest.TestCase):
 
 
 class ExportTests(unittest.TestCase):
+    def test_rejects_fighter_url_in_event_export(self):
+        from ingestion.validate import HEADERS, validate_export
+
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            path = directory / "ufc_event_details.csv"
+            path.write_text(HEADERS[path.name] + "\nEvent,http://ufcstats.com/fighter-details/0123456789abcdef,2026-01-01,City")
+            with self.assertRaisesRegex(ValueError, "Invalid URL in ufc_event_details.csv"):
+                validate_export(directory)
+
     def test_rejects_changed_schema_and_truncated_data(self):
         from ingestion.validate import HEADERS, validate_export
 

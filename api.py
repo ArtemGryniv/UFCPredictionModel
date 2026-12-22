@@ -281,7 +281,16 @@ def create_app(*, snapshot_path=None, model_path=None, metadata_path=None,
     @app.exception_handler(RequestValidationError)
     async def validation_error(request: Request, error: RequestValidationError):
         # Do not echo arbitrary request values in error responses.
-        messages = [f"{'.'.join(map(str, item['loc']))}: {item['msg']}" for item in error.errors()]
+        messages = []
+        for item in error.errors():
+            if item["type"] == "extra_forbidden":
+                messages.append("body: Unexpected field.")
+                break
+            if item["type"] == "json_invalid":
+                messages.append("body: Invalid JSON.")
+                break
+            location = ".".join(map(str, item["loc"]))
+            messages.append(f"{location}: {item['msg']}")
         return JSONResponse(status_code=422, content={"detail": {
             "code": "validation_error", "message": "; ".join(messages),
         }})

@@ -19,6 +19,8 @@ class TemporaryDatabase(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         url = database_url()
+        if url.host not in {"127.0.0.1", "localhost", "::1"}:
+            raise RuntimeError("Run disposable database tests on local PostgreSQL only.")
         name = "ufc_test_" + uuid4().hex
         admin = create_engine(url, isolation_level="AUTOCOMMIT")
         cls.addClassCleanup(admin.dispose)

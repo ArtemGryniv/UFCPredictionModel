@@ -33,6 +33,15 @@ def catalog():
 
 
 class ServingAPITests(unittest.TestCase):
+    def test_invalid_body_returns_safe_validation_errors(self):
+        with patch("api.load_database_catalog", return_value=catalog()), TestClient(create_app()) as client:
+            for body in ['{"private-field": "private-value"}', '{"private-field":']:
+                response = client.post(API_PREFIX + "/predictions", content=body,
+                                       headers={"Content-Type": "application/json"})
+                self.assertEqual(response.status_code, 422)
+                self.assertEqual(response.json()["detail"]["code"], "validation_error")
+                self.assertNotIn("private", response.text)
+
     def test_frozen_pipeline_predictions_and_explanations(self):
         data = catalog()
         app = create_app()

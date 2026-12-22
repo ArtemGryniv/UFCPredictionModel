@@ -317,8 +317,10 @@
   }
 }
 
-.performance .chart .recharts-cartesian-axis text {
-  fill: #b4bbca;
+@media (max-width: 380px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
 }
 
 .performance .charts > .panel {

@@ -12,8 +12,8 @@ export default function Timeline() {
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={report.years} margin={{ top: 10, right: 18, left: -16 }}>
             <CartesianGrid stroke="#30343b" vertical={false} />
-            <XAxis dataKey="year" tickMargin={8} />
-            <YAxis domain={[0.5, 0.7]} tickFormatter={percent} />
+            <XAxis stroke="#b4bbca" minTickGap={12} dataKey="year" tickMargin={8} />
+            <YAxis stroke="#b4bbca" domain={[0.5, 0.7]} tickFormatter={percent} />
             <Tooltip
               contentStyle={{ background: "#14181e" }}
               labelFormatter={(year, items) => year + " · " + items[0]?.payload.fights + " fights"}

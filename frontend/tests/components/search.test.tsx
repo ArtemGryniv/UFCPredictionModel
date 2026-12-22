@@ -49,6 +49,11 @@ it("debounces rapid input and supports keyboard selection", async () => {
   await screen.findByRole("option");
 
   expect(search).toHaveBeenCalledTimes(1);
+  await user.keyboard("{ArrowDown}");
+  expect(box.getAttribute("aria-activedescendant")).toBe(screen.getByRole("option").id);
+  await user.keyboard("{Escape}");
+  expect(box.hasAttribute("aria-activedescendant")).toBe(false);
+  expect(box.hasAttribute("aria-controls")).toBe(false);
   await user.keyboard("{ArrowDown}{Enter}");
 
   expect(onSelect).toHaveBeenCalledWith(f);

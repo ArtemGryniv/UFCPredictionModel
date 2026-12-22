@@ -108,9 +108,9 @@ export function FighterSearch({ color, selected, other, onSelect }: FighterSearc
               role="combobox"
               aria-label={label}
               aria-expanded={open}
-              aria-controls={color}
+              aria-controls={open ? color : undefined}
               aria-autocomplete="list"
-              aria-activedescendant={index >= 0 ? color + index : undefined}
+              aria-activedescendant={open && items[index] ? color + index : undefined}
               placeholder="Search fighter name"
               value={query}
               maxLength={100}

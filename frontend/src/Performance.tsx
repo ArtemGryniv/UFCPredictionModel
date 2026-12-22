@@ -15,14 +15,21 @@ const high = summarize(70);
 function Importance() {
   const [expanded, setExpanded] = useState(false);
   const [selected, setSelected] = useState(0);
+  const collapsedCount = 5;
   const feature = report.features[selected];
+
+  function toggleFeatures() {
+    if (expanded && selected >= collapsedCount) setSelected(0);
+    setExpanded(!expanded);
+  }
+
   const change = (value: number) => (value > 0 ? "+" : "") + value.toFixed(4);
 
   return (
     <section className="panel importance">
       <h2>Feature importance</h2>
       <small>Change in log loss when one feature is shuffled. Larger increases mean the model relied more on that input.</small>
-      {report.features.slice(0, expanded ? undefined : 5).map((item, index) => (
+      {report.features.slice(0, expanded ? undefined : collapsedCount).map((item, index) => (
         <button key={item.label} onClick={() => setSelected(index)} aria-pressed={selected === index}>
           <span className="spread">{item.label}<b>{change(item.loss)}</b></span>
           <span className="meter">
@@ -32,7 +39,7 @@ function Importance() {
         </button>
       ))}
       <small aria-live="polite">{change(feature.loss)} mean change · {feature.spread.toFixed(4)} SD across 20 shuffles.</small>
-      <button className="toggle" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>
+      <button className="toggle" onClick={toggleFeatures} aria-expanded={expanded}>
         {expanded ? "Show top five" : "View all " + report.features.length + " features"}
       </button>
     </section>

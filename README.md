@@ -122,7 +122,9 @@ Required files:
 - `ufc_fight_stats.csv`
 - `ufc_fighter_tott.csv`
 
-CSV files and generated datasets are excluded from Git.
+The four raw exports and processed training fixtures are excluded from Git.
+Place the CSVs under `data/` for legacy tests and offline training. The
+versioned experiment reports under `artifacts/` are tracked separately.
 
 ## Legacy saved model and predictions
 
@@ -212,9 +214,11 @@ inclusion, duplicate-name handling, missing profiles, and swapped predictions.
 
 ## FastAPI backend
 
-Use Python 3.12 and install the runtime dependencies:
+From a fresh checkout, create a Python 3.12 environment and install the runtime dependencies:
 
 ```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install --upgrade pip
 .venv/bin/python -m pip install -r requirements.txt
 ```
 
@@ -229,6 +233,10 @@ docker compose up -d --wait db
 .venv/bin/python -m snapshots.run
 .venv/bin/python -m database.expanded_snapshots
 ```
+
+For the first import, use the four exports from one source revision. The
+weekly updater checks for new gaps against existing history and can reject
+historical gaps if run against an empty database.
 
 For an already populated database, start Docker and run
 `docker compose up -d --wait db`. Run the expanded snapshot command above
@@ -292,10 +300,16 @@ Local React origins `http://localhost:5173` and `http://127.0.0.1:5173` are allo
 by default. Set `CORS_ORIGINS` to a comma-separated list of exact origins for
 another environment (or empty to disable cross-origin access). The local frontend uses a Vite proxy.
 
-Install test dependencies and run the Python tests that do not require PostgreSQL.
+For a clean test workspace, put the four original exports in `data/` and
+generate the legacy fixtures once before running the Python suite. The two
+generation commands overwrite the local processed CSV and JSON. Keep existing
+reference files when checking a refactor. Some tests use counts from the
+original export, so newer downloads can produce different results.
 
 ```bash
 .venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python inspect_data.py
+.venv/bin/python fighters.py build
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
@@ -351,10 +365,13 @@ Playwright starts isolated Vite and FastAPI processes on ports 5187 and 8137
 using the repository's .venv/bin/python and the populated local PostgreSQL database. It compares displayed probabilities to
 the HTTP response, checks reversed matchups, navigation, error recovery and horizontal fit,
 and writes search, result and metrics screenshots under test-results/.
-The Chromium viewport checks cover 375×667, 430×932, 768×1024, 1280×720,
-1440×900 and 1920×1080. Touch input is emulated for the three narrower sizes.
-Visual inspection is manual. These checks do not establish physical-device or
-cross-browser compatibility.
+The viewport checks cover 320×568, 375×667, 390×844, 430×932, 768×1024,
+1280×720, 1366×768, 1440×900, 1920×1080 and 2560×1440.
+Touch input is emulated for widths up to 768 pixels.
+For the production build matrix, install desktop Chrome and run
+`npx playwright install firefox webkit`, then `npm run build` and
+`CROSS_BROWSER=1 npm run test:e2e`. This uses the preview server and
+checks all three engines. Viewport emulation does not cover real devices.
 
 ### UI assumptions and scope
 
@@ -372,15 +389,15 @@ cross-browser compatibility.
 - This is local development only. No model changes, hosting, CI or load tests
   are included in the frontend work.
 
-## Phase 2 Plan
+## Before public deployment
 
-- Perform detailed error analysis
-- Add leakage-safe historical striking, takedown, and control statistics
-- Explore recency-weighted performance and opponent strength
-- Compare logistic regression with tree-based models
-- Improve probability calibration
-- Build a reusable pipeline for predicting new matchups
-
+See the [pre-deployment audit](docs/production-readiness.md) for the local
+baseline and remaining hosting checks. Set `POSTGRES_HOST` and `POSTGRES_PORT`
+for the actual database endpoint. Leave `POSTGRES_SSLMODE` blank to inherit
+the driver's settings locally. For a hosted server, configure `verify-full`
+and the trusted CA according to the database provider. Set the API credentials
+separately from migration and ingestion credentials. The Compose account has
+administrative privileges and is for local setup and disposable tests only.
 
 ## Local PostgreSQL setup
 
@@ -423,10 +440,13 @@ that SQLAlchemy's table creation alone would omit.
 
 ### Database tests
 
-With the local database running, run the full Python suite including integration tests.
+With the local database running and the legacy test fixtures prepared above,
+install the optional training packages for CatBoost and XGBoost coverage and
+run the full suite from the project root.
 
 ```bash
-RUN_DB_TESTS=1 .venv/bin/python -m unittest discover -s tests
+.venv/bin/python -m pip install -r requirements-training.txt
+RUN_DB_TESTS=1 scripts/python-training -m unittest discover -s tests
 ```
 
 The integration tests create a randomly named test database, exercise migrations

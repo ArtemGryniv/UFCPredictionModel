@@ -15,6 +15,12 @@ HEADERS = {
     ),
 }
 
+URL_TYPES = {
+    "ufc_event_details.csv": "event",
+    "ufc_fighter_tott.csv": "fighter",
+    "ufc_fight_results.csv": "fight",
+}
+
 
 def validate_export(directory):
     counts = {}
@@ -32,11 +38,12 @@ def validate_export(directory):
                     raise ValueError(f"Incomplete record in {name} at line {rows.line_num}")
                 if "URL" in header:
                     url = row[header.index("URL")]
-                    if not re.fullmatch(r"https?://ufcstats\.com/(fighter|fight|event)-details/[0-9a-f]{16}", url):
+                    kind = URL_TYPES[name]
+                    if not re.fullmatch(rf"https?://ufcstats\.com/{kind}-details/[0-9a-f]{{16}}", url):
                         raise ValueError(f"Invalid URL in {name} at line {rows.line_num}")
 
             if not count:
                 raise ValueError(f"No records in {name}")
             counts[name] = count
-            
+
     return counts
