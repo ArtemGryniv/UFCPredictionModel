@@ -98,6 +98,8 @@ for (const [width, height] of [
       const model = await (await page.request.get("/api/v1/models/current")).json();
       await expect(page.locator(".numbers")).toContainText((100 * model.evaluation.accuracy).toFixed(1) + "%");
       await expect(page.locator(".chart .recharts-line-curve").first()).toBeVisible();
+      await expect(page.getByText("Predicted win probability", { exact: true })).toBeVisible();
+      await expect(page.getByText("Actual win rate", { exact: true })).toBeVisible();
       await capture("metrics");
     });
   });
@@ -192,6 +194,17 @@ for (const width of [375, 1280]) {
 
 test("explore confidence, rankings and historical picks", async ({ page }) => {
   await page.goto("/metrics");
+  await expect(page.getByText("Benchmark comparison")).toHaveCount(0);
+  await expect(page.locator(".band span:first-child")).toHaveText(["50% - 60%", "60% - 70%", "70% - 80%", "80%+"]);
+  const features = page.locator(".importance [aria-pressed]");
+  await features.nth(1).hover();
+  const color = () => features.nth(1).evaluate((node) => getComputedStyle(node).color);
+  const hoverColor = await color();
+  await features.nth(1).click();
+  await expect(features.nth(1)).toHaveAttribute("aria-pressed", "true");
+  expect(await color()).not.toBe(hoverColor);
+  await expect(page.locator(".importance [aria-live]")).not.toContainText("Control time share");
+
   const slider = page.getByRole("slider");
   const readout = page.locator(".readout");
   await expect(readout).toContainText("100 / 132");
@@ -204,9 +217,18 @@ test("explore confidence, rankings and historical picks", async ({ page }) => {
   await expect(slider).toHaveValue("70");
   await expect(page.locator(".chart .recharts-line-curve")).toHaveCount(3);
 
+  const cardHeights = () => page.locator(".charts > .panel").evaluateAll((cards) =>
+    cards.map((card) => card.getBoundingClientRect().height),
+  );
+  const [importanceHeight, calibrationHeight] = await cardHeights();
+  expect(importanceHeight).toBe(calibrationHeight);
+
   await page.getByText("View all 48 features").click();
   await expect(page.locator(".importance [aria-pressed]")).toHaveCount(48);
+  const [expanded, calibration] = await cardHeights();
+  expect(expanded).toBeGreaterThan(calibration);
   await page.getByText("Show top five").click();
+  expect(await cardHeights()).toEqual([importanceHeight, calibrationHeight]);
 
   const history = page.locator(".history");
   await history.getByText("Next →").click();

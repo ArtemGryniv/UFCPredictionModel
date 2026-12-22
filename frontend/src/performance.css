@@ -2,7 +2,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.performance .charts {
+.performance .charts:has(.importance .toggle[aria-expanded="true"]) {
   align-items: start;
 }
 
@@ -54,27 +54,21 @@
   outline: 2px solid var(--blue) !important;
 }
 
-.readout, .delta {
+.readout {
   border-radius: 10px;
   background: #0e1117;
   margin: 12px 0 18px;
   padding: 16px;
-}
-
-.readout {
   display: flex;
   justify-content: space-between;
   color: var(--muted);
   font-size: 12px;
 }
 
-.readout b, .delta b {
+.readout b {
   display: block;
   font-size: 20px;
   color: white;
-}
-
-.readout b {
   margin-bottom: 4px;
 }
 
@@ -86,7 +80,7 @@
 
 .band {
   display: grid;
-  grid-template-columns: 64px 1fr 50px 66px;
+  grid-template-columns: max-content minmax(0, 1fr) 50px 66px;
   text-align: right;
   gap: 8px;
   align-items: center;
@@ -96,6 +90,7 @@
 }
 
 .band span:first-child {
+  min-width: 76px;
   text-align: left;
 }
 
@@ -121,8 +116,21 @@
   background: var(--red);
 }
 
-.benchmarks .delta {
-  margin-top: 34px;
+.explorer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+}
+
+.calibration-chart {
+  height: 280px;
+}
+
+@media (max-width: 760px) {
+  .explorer-grid {
+    grid-template-columns: 100%;
+    gap: 0;
+  }
 }
 
 .legend {
@@ -131,7 +139,7 @@
   margin: 18px 0;
 }
 
-.legend b:last-child, .performance button:hover, .importance [aria-pressed=true], .toggle, .history button {
+.legend b:last-child, .performance button:hover, .toggle, .history button {
   color: var(--blue);
 }
 
@@ -141,8 +149,19 @@
   text-align: left;
 }
 
+.importance button[aria-pressed] {
+  width: calc(100% + 20px);
+  margin-inline: -10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+.importance button[aria-pressed]:is(:hover, :focus-visible) {
+  background: rgb(114 172 255 / 16%);
+}
+
 .importance .spread {
-  margin: 16px 0 6px;
+  margin: 0 0 6px;
 }
 
 .importance .meter .negative {
@@ -306,6 +325,11 @@
   min-width: 0;
 }
 
-.performance .charts > .benchmarks {
-  align-self: stretch;
+.importance button[aria-pressed=false]:hover {
+  color: #b8d7ff;
+}
+
+.importance button[aria-pressed=true] {
+  color: var(--blue);
+  font-weight: 650;
 }

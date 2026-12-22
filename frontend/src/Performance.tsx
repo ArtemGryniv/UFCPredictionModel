@@ -12,33 +12,6 @@ const Timeline = lazy(() => import("./Timeline"));
 const Calibration = lazy(() => import("./Calibration"));
 const high = summarize(70);
 
-function Benchmarks({ evaluation: e }: { evaluation: Metrics["evaluation"] }) {
-  const scores: [string, number][] = [
-    ["Full model", e.accuracy],
-    ["Higher win rate", e.win_rate_heuristic.accuracy],
-    ["Random guessing", e.neutral_baseline.accuracy],
-  ];
-
-  return (
-    <section className="panel benchmarks">
-      <h2>Benchmark comparison</h2>
-      {scores.map(([label, value]) => (
-        <div className="score" key={label}>
-          {label}
-          <b className="float-right">{percent(value)}</b>
-          <div><i style={{ width: percent(value) }} /></div>
-        </div>
-      ))}
-
-      <div className="delta">
-        <b>+{((e.accuracy - e.win_rate_heuristic.accuracy) * 100).toFixed(1)} percentage points</b>
-        <small>over picking the fighter with the higher smoothed UFC win rate on the same {fights.length} fights.</small>
-      </div>
-      <small>Random guessing has an expected accuracy of 50%. An exact 50/50 call earns half credit.</small>
-    </section>
-  );
-}
-
 function Importance() {
   const [expanded, setExpanded] = useState(false);
   const [selected, setSelected] = useState(0);
@@ -58,7 +31,7 @@ function Importance() {
           </span>
         </button>
       ))}
-      <small aria-live="polite">{feature.label} · {change(feature.loss)} mean change · {feature.spread.toFixed(4)} SD across 20 shuffles.</small>
+      <small aria-live="polite">{change(feature.loss)} mean change · {feature.spread.toFixed(4)} SD across 20 shuffles.</small>
       <button className="toggle" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>
         {expanded ? "Show top five" : "View all " + report.features.length + " features"}
       </button>
@@ -82,10 +55,8 @@ function Method({ metrics: m }: { metrics: Metrics }) {
       <details>
         <summary>Technical evaluation metrics</summary>
         <p>Log loss <b>{e.log_loss.toFixed(4)}</b> penalizes confident misses more heavily.
-          Brier score <b>{e.brier_score.toFixed(4)}</b> measures average squared probability error. Lower is better for both.</p>
-        <p>ROC AUC <b>{e.roc_auc.toFixed(4)}</b> measures how well the model ranks winners above losers. Higher is better.</p>
-        <p>Shuffling each input across test fights measures its effect on log loss. Negative values mean shuffling helped on this sample.
-          Related inputs can mask each other’s importance. These rankings do not establish causation.</p>
+          Brier score <b>{e.brier_score.toFixed(4)}</b> measures average squared probability error.</p>
+        <p>ROC AUC <b>{e.roc_auc.toFixed(4)}</b> measures how well the model ranks winners above losers.</p>
       </details>
 
       <details>
@@ -129,7 +100,6 @@ export default function Performance({ metrics: m }: { metrics: Metrics }) {
     <div className="performance">
       <div className="hero">
         <h1>Model performance</h1>
-        <p>How often did the model pick the winner? Test fights from {dateLabel(test.start)} to {dateLabel(test.end)}.</p>
       </div>
 
       <div className="numbers">
@@ -138,16 +108,12 @@ export default function Performance({ metrics: m }: { metrics: Metrics }) {
         ))}
       </div>
 
-      <div className="charts">
-        <Confidence />
-        <Benchmarks evaluation={m.evaluation} />
-      </div>
+      <Confidence />
       <Suspense fallback={<p>Loading validation…</p>}><Timeline /></Suspense>
       <div className="charts">
         <Importance />
         <section className="panel">
           <h2>Calibration</h2>
-          <small>How often did fighters win at each predicted probability?</small>
           <Suspense fallback={<p>Loading calibration…</p>}><Calibration e={m.evaluation} /></Suspense>
           <small>The dashed line shows perfect calibration. Points below it mean fighters won less often than predicted.</small>
         </section>
