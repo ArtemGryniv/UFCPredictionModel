@@ -93,7 +93,7 @@ for (const [width, height] of [
       await expect(probs).toHaveCount(0);
       await expect(factors).toHaveCount(0);
 
-      await page.getByText("Model performance", { exact: true }).click();
+      await page.getByRole("link", { name: "Model Performance" }).click();
 
       const model = await (await page.request.get("/api/v1/models/current")).json();
       await expect(page.locator(".numbers")).toContainText((100 * model.evaluation.accuracy).toFixed(1) + "%");
@@ -101,6 +101,12 @@ for (const [width, height] of [
       await expect(page.getByText("Predicted win probability", { exact: true })).toBeVisible();
       await expect(page.getByText("Actual win rate", { exact: true })).toBeVisible();
       await capture("metrics");
+
+      const note = page.getByRole("link", { name: "A Personal Note" });
+      await note.click();
+      await expect(note).toHaveAttribute("aria-current", "page");
+      await expect(page.getByRole("heading", { name: "A Personal Note" })).toBeVisible();
+      await layout(page);
     });
   });
 }

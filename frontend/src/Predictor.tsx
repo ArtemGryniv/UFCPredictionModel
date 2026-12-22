@@ -100,9 +100,7 @@ export default function Predictor() {
   return (
     <>
       <div className="hero">
-        <h1>
-          Matchup predictor<span>.</span>
-        </h1>
+        <h1>Matchup predictor</h1>
         <p>Choose two fighters to compare their records and estimate win probabilities.</p>
       </div>
 

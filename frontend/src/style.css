@@ -405,10 +405,23 @@ em {
   margin-bottom: 14px;
 }
 
+.personal-note p + p {
+  max-width: 62ch;
+  margin-top: 28px;
+  color: #e0e4eb;
+  line-height: 1.8;
+}
+
 @media (max-width: 760px) {
   header .wrap {
     flex-direction: column;
     padding-top: 15px;
+  }
+
+  nav {
+    gap: clamp(8px, 4vw, 30px);
+    font-size: clamp(12px, 3.5vw, 14px);
+    text-align: center;
   }
 
   nav a {

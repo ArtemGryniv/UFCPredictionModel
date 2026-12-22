@@ -4,6 +4,7 @@ import { BrowserRouter, NavLink, Route, Routes } from "react-router-dom";
 import { api, type Coverage, type Metrics } from "./api";
 import { dateLabel } from "./format";
 import Predictor from "./Predictor";
+import PersonalNote from "./PersonalNote";
 import "@fontsource-variable/inter";
 import "@fontsource/barlow-condensed/700.css";
 import "./style.css";
@@ -65,7 +66,8 @@ function App() {
 
           <nav>
             <NavLink to="/">Predictor</NavLink>
-            <NavLink to="/metrics">Model performance</NavLink>
+            <NavLink to="/metrics">Model Performance</NavLink>
+            <NavLink to="/personal-note">A Personal Note</NavLink>
           </nav>
         </div>
       </header>
@@ -79,6 +81,7 @@ function App() {
 
         <Routes>
           <Route path="/metrics" element={<Model />} />
+          <Route path="/personal-note" element={<PersonalNote />} />
           <Route path="*" element={<Predictor />} />
         </Routes>
 
