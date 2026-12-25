@@ -1,4 +1,5 @@
 """Local-only checks for report generation, profile limits and fail-closed behavior."""
+from argparse import Namespace
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
@@ -7,8 +8,9 @@ import sys
 from tempfile import TemporaryDirectory
 from threading import Thread
 import unittest
+from unittest.mock import patch
 
-from performance.run import ROOT, PROFILES, concurrency, scenario_for
+from performance.run import CAPACITY_RATES, ROOT, PROFILES, capacity, concurrency, scenario_for, stop_reason
 
 
 class BrokenPrediction(BaseHTTPRequestHandler):
@@ -23,6 +25,35 @@ class BrokenPrediction(BaseHTTPRequestHandler):
 
 
 class RunnerTests(unittest.TestCase):
+    def test_capacity_steps(self):
+        self.assertEqual(CAPACITY_RATES, tuple(range(100, 251, 25)))
+        for rate in CAPACITY_RATES:
+            scenario = scenario_for("capacity", rate, False)
+            self.assertEqual(scenario["executor"], "constant-arrival-rate")
+            self.assertEqual(scenario["duration"], "30s")
+            self.assertEqual(scenario["rate"], rate)
+            self.assertEqual(scenario["preAllocatedVUs"], 40)
+
+    @patch("builtins.print")
+    def test_capacity_stops_on_first_degraded_stage(self, _print):
+        args = Namespace(quick=False, max_rate=250)
+        good = dict(dropped=0, error_rate=0, exit_code=0, successes=3000,
+                    successful_rps=100, latency_ms={"med": 5, "p(95)": 6, "p(99)": 10})
+        slow = dict(good, successful_rps=125, latency_ms={"med": 6, "p(95)": 12, "p(99)": 20})
+        with TemporaryDirectory() as tmp, patch("performance.run.time.sleep"), \
+                patch("performance.run.run_stage", side_effect=[good, slow]) as stage:
+            self.assertEqual(capacity(args, Path(tmp)), 1)
+            self.assertEqual(stage.call_count, 2)
+            rows = json.loads((Path(tmp) / "comparison.json").read_text())
+            self.assertEqual([row["offered_rps"] for row in rows], [100, 125])
+            self.assertIsNone(rows[0]["stop_reason"])
+            self.assertIn("p95", rows[1]["stop_reason"])
+
+        for changes in (dict(dropped=1), dict(error_rate=0.0001), dict(exit_code=99),
+                        dict(latency_ms={}), dict(successes=0)):
+            self.assertTrue(stop_reason(dict(good, **changes), 6))
+        self.assertIsNone(stop_reason(good, 2))
+
     def test_limits(self):
         for profile, (rate, duration) in PROFILES.items():
             scenario = scenario_for(profile, rate, False)
@@ -70,6 +101,11 @@ class RunnerTests(unittest.TestCase):
         for flags in (["--port", "0"], ["--soak-rate", "150"], ["--soak-rate", "5"]):
             result = subprocess.run([sys.executable, ROOT / "run.py", "baseline", "health", *flags],
                                     capture_output=True)
+            self.assertEqual(result.returncode, 2)
+
+        for flags in (["capacity", "predictions", "--max-rate", "300"],
+                      ["capacity", "mixed"], ["target", "predictions", "--max-rate", "150"]):
+            result = subprocess.run([sys.executable, ROOT / "run.py", *flags], capture_output=True)
             self.assertEqual(result.returncode, 2)
 
     def test_bad_200_fails_and_stops_early(self):

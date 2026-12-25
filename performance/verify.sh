@@ -8,3 +8,4 @@ done
 for profile in smoke light moderate heavy target stress soak; do
     python3 run.py "$profile" mixed --quick
 done
+python3 run.py capacity predictions --quick
