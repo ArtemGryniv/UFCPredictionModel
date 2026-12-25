@@ -6,17 +6,7 @@ Octagon Analytics estimates each fighter’s chance of winning a UFC matchup usi
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    Data[UFCStats CSV files] --> Import[Python ingestion and validation]
-    Import --> DB[(Azure Database for PostgreSQL)]
-    DB -->|Historical snapshots| Train[Training and calibration]
-    Train -->|Versioned model| API[FastAPI and Uvicorn]
-    DB -->|Published fighter snapshots| API
-    Browser[Browser] <-->|HTTPS| Caddy[Caddy]
-    Caddy -->|Static files| UI[React and TypeScript]
-    Caddy <-->|API requests| API
-```
+![Octagon Analytics architecture showing the data pipeline, model training and web application](docs/architecture.svg)
 
 - **Data pipeline.** The [ingestion code](ingestion/) validates [UFCStats exports](https://github.com/Greco1899/scrape_ufc_stats) and loads events, fighters, bouts and round statistics into PostgreSQL. Dated snapshots let training reconstruct what was known before each bout.
 - **Model.** The [training pipeline](training/) compares fighters across 48 features, including recent form, striking, grappling and opponent-adjusted performance. Walk-forward validation used earlier fights to select and calibrate a logistic regression model for later events.

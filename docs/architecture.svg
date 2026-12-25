@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 344" width="1100" height="344" role="img" aria-labelledby="title desc">
+  <title id="title">Octagon Analytics architecture</title>
+  <desc id="desc">Python validates UFCStats data and stores it in Azure PostgreSQL. FastAPI loads a trained model and published fighter snapshots. Caddy serves the React application and proxies API requests over HTTPS.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse">
+      <path d="M0 0 8 4 0 8Z" fill="#a5b6c9"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="344" rx="14" fill="#0d1117"/>
+  <g fill="none" stroke="#a5b6c9" stroke-width="1.7" marker-end="url(#arrow)">
+    <path d="M150 123H182"/>
+    <path d="M341 123H373"/>
+    <path d="M534 101H552Q562 101 562 91V66Q562 56 572 56H663"/>
+    <path d="M824 56H969Q979 56 979 66V101"/>
+    <path d="M534 144H891"/>
+    <path d="M534 278H663" marker-start="url(#arrow)"/>
+    <path d="M744 239V201Q744 191 754 191H863Q873 191 873 181V171Q873 161 883 161H891" marker-start="url(#arrow)"/>
+    <path d="M824 278H891"/>
+  </g>
+  <g fill="#161e29" stroke="#8193a8" stroke-width="1.5">
+    <rect x="22" y="86" width="128" height="74" rx="7"/>
+    <rect x="184" y="78" width="157" height="90" rx="7"/>
+    <path d="M375 78V168A79.5 15 0 0 0 534 168V78Z" fill="#14283e" stroke="#71b7ff"/>
+    <ellipse cx="454.5" cy="78" rx="79.5" ry="15" fill="#1b3652" stroke="#71b7ff"/>
+    <rect x="665" y="19" width="159" height="74" rx="7"/>
+    <rect x="893" y="103" width="174" height="82" rx="7" fill="#14283e" stroke="#71b7ff"/>
+    <rect x="375" y="241" width="159" height="74" rx="7"/>
+    <rect x="665" y="241" width="159" height="74" rx="7"/>
+    <rect x="893" y="241" width="174" height="74" rx="7"/>
+  </g>
+  <g text-anchor="middle" font-family="Arial, Helvetica, sans-serif" fill="#f0f6fc" font-size="18">
+    <text x="86" y="118">UFCStats<tspan x="86" dy="22">CSV files</tspan></text>
+    <text x="262" y="107">Python<tspan x="262" dy="22">ingestion and</tspan><tspan x="262" dy="22">validation</tspan></text>
+    <text x="455" y="117">Azure Database<tspan x="455" dy="23">for PostgreSQL</tspan></text>
+    <text x="744" y="51">Training and<tspan x="744" dy="22">calibration</tspan></text>
+    <text x="980" y="139">FastAPI and<tspan x="980" dy="22">Uvicorn</tspan></text>
+    <text x="455" y="284">Browser</text>
+    <text x="744" y="284">Caddy</text>
+    <text x="980" y="273">React and<tspan x="980" dy="22">TypeScript</tspan></text>
+    <g fill="#bfcede" font-size="16">
+      <text x="510" y="42">Historical snapshots</text>
+      <text x="905" y="42">Versioned model</text>
+      <text x="712" y="132">Published fighter snapshots</text>
+      <text x="599" y="266">HTTPS</text>
+      <text x="808" y="214">API requests</text>
+      <text x="858" y="247">Static<tspan x="858" dy="18">files</tspan></text>
+    </g>
+  </g>
+</svg>
